@@ -1,0 +1,24 @@
+# Varësitë
+node_modules/
+
+# Rezultatet e build-it
+dist/
+build/
+*.tsbuildinfo
+
+# Variablat e mjedisit dhe sekretet
+.env
+.env.*
+!.env.example
+
+# Log-et dhe testet
+*.log
+npm-debug.log*
+coverage/
+
+# Sistemi operativ dhe editori
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

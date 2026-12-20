@@ -1,0 +1,27 @@
+{
+  "name": "family-tree",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private family tree application",
+  "workspaces": [
+    "apps/web",
+    "apps/worker",
+    "packages/shared"
+  ],
+  "engines": {
+    "node": ">=22 <23",
+    "npm": ">=11 <12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.76.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  }
+}
