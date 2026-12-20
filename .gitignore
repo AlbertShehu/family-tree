@@ -5,6 +5,7 @@ node_modules/
 dist/
 build/
 *.tsbuildinfo
+.wrangler/
 
 # Variablat e mjedisit dhe sekretet
 .env

@@ -3,3 +3,7 @@ package-lock.json
 
 # E gjeneron Supabase CLI. Lexuesi i tij mund të mos pranojë presjet në fund.
 supabase/config.jsonc
+
+# Të dhëna lokale të Supabase CLI (link). Git-i i injoron te
+supabase/.gitignore.
+supabase/.temp/
