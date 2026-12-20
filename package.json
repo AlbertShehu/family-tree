@@ -10,7 +10,7 @@
   ],
   "engines": {
     "node": ">=22 <23",
-    "npm": ">=11 <12"
+    "npm": ">=10.9 <12"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
