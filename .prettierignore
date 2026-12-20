@@ -1,2 +1,5 @@
 # E gjeneron dhe e mirëmban npm vetë
 package-lock.json
+
+# E gjeneron Supabase CLI. Lexuesi i tij mund të mos pranojë presjet në fund.
+supabase/config.jsonc

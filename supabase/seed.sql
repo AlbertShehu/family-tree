@@ -1,0 +1,2 @@
+-- Të dhëna sintetike për zhvillimin lokal dhe CI (NFR-14).
+-- Asnjë e dhënë reale. Plotësohet në Fazën 1.
