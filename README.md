@@ -4,15 +4,15 @@ Aplikacion privat për ruajtjen e historisë familjare ndër breza. Modeli i të
 
 ## Gjendja
 
-Faza 0: themelet e projektit. Ende nuk ka kod aplikacioni.
+Faza 0: themelet e projektit janë ngritur. Aplikacioni web, databaza, testet, CI-ja dhe deploy-i funksionojnë. Funksionalitetet për përdoruesit vijnë nga Faza 1.
 
 ## Teknologjitë
 
-- Frontend: React, Vite, TypeScript
+- Frontend: React, Vite, TypeScript, i publikuar te Cloudflare Workers (static assets)
 - Databaza, autentikimi dhe skedarët: Supabase (PostgreSQL), rajoni Frankfurt
 - Worker: Node.js, Express, TypeScript
 - Migrimet dhe testet e databazës: Supabase CLI, SQL, pgTAP
-- Kontrolli i kodit: TypeScript, ESLint, Prettier
+- Kontrolli i kodit: TypeScript, ESLint, Prettier, GitHub Actions
 
 ## Struktura
 
@@ -20,28 +20,46 @@ Faza 0: themelet e projektit. Ende nuk ka kod aplikacioni.
 - `apps/worker`: worker-i për emailet, fotot dhe punët në prapavijë
 - `packages/shared`: tipet dhe konstantet e përbashkëta
 - `supabase`: migrimet, testet dhe konfigurimi i databazës
+- `.github/workflows`: CI-ja
 
 ## Kërkesat
 
 - Node.js 22, versioni 22.18 ose më i ri
-- npm 11
+- npm 10.9 ose më i ri (vjen me Node 22)
 - Git
-- Docker Desktop, i nevojshëm për Supabase lokal
+- Docker Desktop, i nevojshëm për Supabase lokal. Duhet të jetë i hapur para `npx supabase start`.
 
 ## Instalimi
-
-Klono repo-n dhe hyr në folder:
 
 ```bash
 git clone git@github.com:AlbertShehu/family-tree.git
 cd family-tree
+npm ci
 ```
 
-Instalo varësitë:
+`npm ci` instalon saktësisht versionet e `package-lock.json` dhe nuk e ndryshon atë.
+
+## Databaza lokale
 
 ```bash
-npm install
+npx supabase start     # nis Supabase-in lokal në Docker
+npx supabase db reset  # ndërton databazën nga migrimet dhe seed.sql
+npx supabase test db   # ekzekuton testet pgTAP
+npx supabase stop      # ndal Supabase-in lokal
 ```
+
+- Pas një klonimi të ri, ekzekuto gjithmonë `db reset`. Nëse në kompjuter ka të dhëna nga një kopje tjetër e projektit, `start` i rikthen ato nga Docker-i.
+- Paralajmërimi `Analytics on Windows requires Docker daemon exposed` nuk ka dëm. Analitika lokale thjesht nuk punon.
+- Studio lokale (http://127.0.0.1:54323) nuk ka fjalëkalim. Nise Supabase-in vetëm në rrjete të besuara dhe ndale me `stop` kur mbaron.
+
+## Aplikacioni web
+
+```bash
+npm run dev --workspace=apps/web    # http://localhost:5173
+npm run build --workspace=apps/web  # krijon apps/web/dist
+```
+
+Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web/.env.example`.
 
 ## Komandat
 
@@ -49,8 +67,37 @@ npm install
 - `npm run format:check`: kontrollon formatimin me Prettier
 - `npm run format`: formaton të gjithë skedarët
 
+## Rrjedha e punës
+
+Dega `main` është e mbrojtur. Ndryshimet hyjnë vetëm përmes pull request-it, dhe vetëm kur CI-ja është e gjelbër.
+
+1. `git switch -c <tipi>/<pershkrimi>`, p.sh. `feat/person-form`
+2. Commit-e sipas Conventional Commits: `feat`, `fix`, `test`, `docs`, `chore`, `ci`, me fushë si `(web)` ose `(db)`
+3. `git push -u origin <dega>` dhe hap një pull request te `main`
+4. Prit që CI-ja të dalë e gjelbër: lint, format, build dhe testet e databazës
+5. Bashkoje me **Squash and merge** dhe fshi degën
+6. Lokalisht: `git switch main`, `git pull`, `git branch -D <dega>`
+
+## Deploy
+
+Çdo merge te `main` publikohet automatikisht te Cloudflare Workers: https://family-tree-web.shehus722.workers.dev
+
+Konfigurimi është te `apps/web/wrangler.jsonc`.
+
+## Migrimet në cloud
+
+Projekti në cloud është `family-tree-dev` (Frankfurt). Databaza në cloud ndryshon vetëm përmes migrimeve në këtë repo, kurrë me dorë në panel.
+
+```bash
+npx supabase login
+npx supabase link --project-ref jonbdvtbbljylfjpeoiz
+npx supabase db push --remote --dry-run  # gjithmonë së pari
+npx supabase db push --remote
+```
+
 ## Siguria
 
-- Asnjë sekret, fjalëkalim ose çelës privat nuk ruhet në këtë repo.
+- Asnjë sekret, fjalëkalim ose çelës privat nuk ruhet në këtë repo. GitHub-i bllokon sekretet me push protection.
 - Variablat e mjedisit shkojnë te skedarët `.env.local`, që Git i injoron. Skedarët `.env.example` tregojnë vetëm emrat e variablave.
+- Frontend-i përdor vetëm publishable key-in. Secret key-i nuk del kurrë jashtë serverit.
 - Deri në kontrollin ligjor përdoren vetëm të dhëna sintetike.
