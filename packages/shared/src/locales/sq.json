@@ -32,6 +32,19 @@
       "intro": "Emaili yt konfirmohet kur ruan fjalëkalimin.",
       "submit": "Përfundo regjistrimin"
     },
+    "forgotPassword": {
+      "title": "Rivendos fjalëkalimin",
+      "intro": "Shkruaj emailin e llogarisë. Të dërgojmë një link për të vendosur një fjalëkalim të ri.",
+      "submit": "Dërgo linkun",
+      "remembered": "E kujtove fjalëkalimin?",
+      "sent": "Nëse <strong>{{email}}</strong> ka një llogari, i dërguam një email. Hap linkun në të për të vazhduar. Linku vlen një orë."
+    },
+    "resetPassword": {
+      "title": "Zgjidh fjalëkalimin e ri",
+      "intro": "Pas ndryshimit, dilet nga llogaria në pajisjet e tjera.",
+      "submit": "Ruaj fjalëkalimin",
+      "alreadyDone": "E ke ndryshuar fjalëkalimin?"
+    },
     "invalidLink": {
       "title": "Ky link nuk vlen më",
       "text": "Linku ka skaduar, është përdorur tashmë, ose ke kërkuar një më të ri.",
@@ -43,12 +56,13 @@
       "title": "Hyr",
       "submit": "Hyr",
       "unfinished": "Nëse nuk e ke përfunduar regjistrimin, <registerLink>kërko një link të ri</registerLink>.",
+      "forgotPassword": "E ke harruar fjalëkalimin?",
       "noAccount": "Nuk ke llogari?",
       "createOne": "Krijo një"
     },
     "setPassword": {
       "title": "Vendos fjalëkalimin",
-      "intro": "Emaili u konfirmua, por fjalëkalimi nuk u ruajt. Vendose për të vazhduar.",
+      "intro": "Linku u pranua, por fjalëkalimi nuk u ruajt. Vendose për të vazhduar.",
       "submit": "Ruaj fjalëkalimin"
     }
   },

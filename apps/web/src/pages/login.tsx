@@ -42,6 +42,11 @@ export function LoginPage() {
         />
         <SubmitButton pending={pending}>{t('auth.login.submit')}</SubmitButton>
       </form>
+      <p className="mt-5">
+        <Link to="/forgot-password" className="text-emerald-800 underline">
+          {t('auth.login.forgotPassword')}
+        </Link>
+      </p>
       <TextLink text={t('auth.login.noAccount')} to="/register">
         {t('auth.login.createOne')}
       </TextLink>

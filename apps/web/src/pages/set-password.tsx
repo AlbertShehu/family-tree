@@ -3,7 +3,7 @@ import { NewPasswordForm } from '../components/new-password-form.tsx';
 import { PageTitle } from '../components/page-title.tsx';
 import { savePassword } from '../lib/auth.ts';
 
-/** Kur emaili është konfirmuar, por fjalëkalimi nuk u ruajt, p.sh. sepse ra lidhja. */
+/** Kur linku i emailit u pranua, por fjalëkalimi nuk u ruajt, p.sh. sepse ra lidhja. */
 export function SetPasswordPage() {
   const { t } = useTranslation();
 

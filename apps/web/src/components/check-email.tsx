@@ -28,11 +28,12 @@ function useCountdown(at: number) {
 
 interface CheckEmailProps {
   sent: SentEmail;
+  sentText: 'auth.checkEmail.sent' | 'auth.forgotPassword.sent';
   changeAddressTo: string;
   onResend: () => Promise<TranslationKey | null>;
 }
 
-export function CheckEmail({ sent, changeAddressTo, onResend }: CheckEmailProps) {
+export function CheckEmail({ sent, sentText, changeAddressTo, onResend }: CheckEmailProps) {
   const { t } = useTranslation();
   const seconds = useCountdown(sent.at);
   const [error, setError] = useState<TranslationKey | null>(null);
@@ -53,7 +54,7 @@ export function CheckEmail({ sent, changeAddressTo, onResend }: CheckEmailProps)
     <div className="mx-auto max-w-sm">
       <PageTitle title={t('auth.checkEmail.title')}>
         <Trans
-          i18nKey="auth.checkEmail.sent"
+          i18nKey={sentText}
           values={{ email: sent.email }}
           components={{ strong: <strong className="break-words text-stone-900" /> }}
         />

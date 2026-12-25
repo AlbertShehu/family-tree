@@ -4,23 +4,30 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { NewPasswordForm } from '../components/new-password-form.tsx';
 import { PageTitle } from '../components/page-title.tsx';
 import { TextLink } from '../components/text-link.tsx';
-import { openSignUpLink, savePassword } from '../lib/auth.ts';
-import { readEmailLink } from '../lib/email-link.ts';
+import { openEmailLink, savePassword } from '../lib/auth.ts';
+import { type EmailLink, readEmailLink } from '../lib/email-link.ts';
 import { useHoldPages } from '../lib/session.ts';
 
-function InvalidLink() {
+function InvalidLink({ type = 'signup' }: { type?: EmailLink['type'] | undefined }) {
   const { t } = useTranslation();
 
   return (
     <div className="mx-auto max-w-sm">
       <PageTitle title={t('auth.invalidLink.title')}>{t('auth.invalidLink.text')}</PageTitle>
       <Link
-        to="/register"
+        to={type === 'recovery' ? '/forgot-password' : '/register'}
         className="mt-6 flex h-12 items-center justify-center rounded-lg bg-emerald-800 font-semibold text-white hover:bg-emerald-900"
       >
         {t('auth.invalidLink.requestNew')}
       </Link>
-      <TextLink text={t('auth.invalidLink.alreadyDone')} to="/login">
+      <TextLink
+        text={
+          type === 'recovery'
+            ? t('auth.resetPassword.alreadyDone')
+            : t('auth.invalidLink.alreadyDone')
+        }
+        to="/login"
+      >
         {t('auth.register.logIn')}
       </TextLink>
     </div>
@@ -41,17 +48,17 @@ export function ConfirmPage() {
   const navigate = useNavigate();
   const holdPages = useHoldPages();
   const link = readEmailLink(useLocation().hash);
-  const [rejectedToken, setRejectedToken] = useState<string>();
+  const [rejectedLink, setRejectedLink] = useState<EmailLink>();
 
-  if (link?.type !== 'signup' || link.tokenHash === rejectedToken) {
-    return <InvalidLink />;
+  if (!link || link.tokenHash === rejectedLink?.tokenHash) {
+    return <InvalidLink type={rejectedLink?.type} />;
   }
 
-  async function finish(tokenHash: string, password: string) {
-    const linkError = await openSignUpLink(tokenHash);
+  async function finish(openedLink: EmailLink, password: string) {
+    const linkError = await openEmailLink(openedLink);
     if (linkError === 'invalidLink') {
       clearLinkFromAddress();
-      setRejectedToken(tokenHash);
+      setRejectedLink(openedLink);
       return null;
     }
     if (linkError) {
@@ -67,12 +74,14 @@ export function ConfirmPage() {
     return passwordError;
   }
 
+  const texts = link.type === 'recovery' ? 'auth.resetPassword' : 'auth.confirm';
+
   return (
     <div className="mx-auto max-w-sm">
-      <PageTitle title={t('auth.confirm.title')}>{t('auth.confirm.intro')}</PageTitle>
+      <PageTitle title={t(`${texts}.title`)}>{t(`${texts}.intro`)}</PageTitle>
       <NewPasswordForm
-        submitLabel={t('auth.confirm.submit')}
-        onSave={(password) => holdPages(() => finish(link.tokenHash, password))}
+        submitLabel={t(`${texts}.submit`)}
+        onSave={(password) => holdPages(() => finish(link, password))}
       />
     </div>
   );

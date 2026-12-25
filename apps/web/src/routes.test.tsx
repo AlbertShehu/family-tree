@@ -60,7 +60,9 @@ describe('sesioni nga një link emaili (otp)', () => {
 test.each<[SessionStage, string, string]>([
   ['signedOut', '/login', sq.auth.login.title],
   ['signedOut', '/register', sq.auth.register.title],
+  ['signedOut', '/forgot-password', sq.auth.forgotPassword.title],
   ['signedOut', '/auth/confirm#token_hash=abc123&type=signup', sq.auth.confirm.title],
+  ['signedOut', '/auth/confirm#token_hash=abc123&type=recovery', sq.auth.resetPassword.title],
   ['signedOut', '/auth/confirm#token_hash=abc123&type=email', sq.auth.invalidLink.title],
   ['signedOut', '/auth/confirm', sq.auth.invalidLink.title],
   ['signedOut', '/', '→ /login'],
@@ -69,6 +71,7 @@ test.each<[SessionStage, string, string]>([
   ['signedIn', '/', sq.home.title],
   ['signedIn', '/login', '→ /'],
   ['signedIn', '/register', '→ /'],
+  ['signedIn', '/forgot-password', '→ /'],
   ['signedIn', '/set-password', '→ /'],
   ['signedIn', '/nuk-ekziston', sq.notFound.title],
 ])('%s te %s: %s', (stage, path, expected) => {

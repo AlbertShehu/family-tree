@@ -2,6 +2,7 @@ import { Navigate, type RouteObject } from 'react-router';
 import { Layout } from './layout.tsx';
 import type { SessionStage } from './lib/session.ts';
 import { ConfirmPage } from './pages/confirm.tsx';
+import { ForgotPasswordPage } from './pages/forgot-password.tsx';
 import { HomePage } from './pages/home.tsx';
 import { LoginPage } from './pages/login.tsx';
 import { NotFoundPage } from './pages/not-found.tsx';
@@ -16,6 +17,7 @@ const pages: Record<SessionStage, RouteObject[]> = {
   signedOut: [
     { path: '/login', element: <LoginPage /> },
     { path: '/register', element: <RegisterPage /> },
+    { path: '/forgot-password', element: <ForgotPasswordPage /> },
     { path: '/auth/confirm', element: <ConfirmPage /> },
     { path: '*', element: <Navigate to="/login" replace /> },
   ],
@@ -29,6 +31,7 @@ const pages: Record<SessionStage, RouteObject[]> = {
     { path: '/auth/confirm', element: <ConfirmPage /> },
     { path: '/login', element: <Navigate to="/" replace /> },
     { path: '/register', element: <Navigate to="/" replace /> },
+    { path: '/forgot-password', element: <Navigate to="/" replace /> },
     { path: '/set-password', element: <Navigate to="/" replace /> },
     { path: '*', element: <NotFoundPage /> },
   ],
