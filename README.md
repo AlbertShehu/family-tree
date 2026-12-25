@@ -101,9 +101,22 @@ npx supabase db push --remote --dry-run  # gjithmonë së pari
 npx supabase db push --remote
 ```
 
-Mos ekzekuto `supabase config push`. `config.jsonc` ka vlera lokale, p.sh. `site_url`.
-
 Mos përdor kurrë `--include-seed`. Ai do të krijonte në cloud llogari me fjalëkalim publik.
+
+### Konfigurimi i Auth në cloud
+
+`supabase/config.jsonc` vlen për databazën lokale. Mos ekzekuto `supabase config push` ose `config pull`: i pari do të dërgonte në cloud vlera lokale, p.sh. `site_url`, dhe i dyti do të mbishkruante skedarin.
+
+Këto vlera vendosen me dorë te **Authentication** në panel dhe kontrollohen me `npx supabase config diff`, që vetëm lexon:
+
+| Vlera                     | Cloud                                                |
+| ------------------------- | ---------------------------------------------------- |
+| `enable_confirmations`    | `true`                                               |
+| `minimum_password_length` | 10                                                   |
+| `otp_length`              | 10                                                   |
+| `max_frequency`           | 60 sekonda                                           |
+| `site_url`                | `https://family-tree-web.shehus722.workers.dev`      |
+| `enable_signup`           | `false`, derisa të vijnë shabllonet tona dhe CAPTCHA |
 
 ## Siguria
 
