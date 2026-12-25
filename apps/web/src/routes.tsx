@@ -1,6 +1,7 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { Layout } from './layout.tsx';
 import type { SessionStage } from './lib/session.ts';
+import { CompleteProfilePage } from './pages/complete-profile.tsx';
 import { ConfirmPage } from './pages/confirm.tsx';
 import { ForgotPasswordPage } from './pages/forgot-password.tsx';
 import { HomePage } from './pages/home.tsx';
@@ -9,11 +10,14 @@ import { NotFoundPage } from './pages/not-found.tsx';
 import { RegisterPage } from './pages/register.tsx';
 import { SetPasswordPage } from './pages/set-password.tsx';
 
+/** Gjendjet e hyrjes, dhe needsProfile: hyri me fjalëkalim, por nuk e ka plotësuar profilin. */
+export type AppStage = SessionStage | 'needsProfile';
+
 /**
  * Çdo gjendje ka listën e vet të faqeve. Një faqe që nuk është në listë nuk hapet dot,
  * prandaj një faqe e re mbrohet edhe kur dikush harron ta kontrollojë.
  */
-const pages: Record<SessionStage, RouteObject[]> = {
+const pages: Record<AppStage, RouteObject[]> = {
   signedOut: [
     { path: '/login', element: <LoginPage /> },
     { path: '/register', element: <RegisterPage /> },
@@ -25,6 +29,10 @@ const pages: Record<SessionStage, RouteObject[]> = {
     { path: '/set-password', element: <SetPasswordPage /> },
     { path: '*', element: <Navigate to="/set-password" replace /> },
   ],
+  needsProfile: [
+    { path: '/complete-profile', element: <CompleteProfilePage /> },
+    { path: '*', element: <Navigate to="/complete-profile" replace /> },
+  ],
   signedIn: [
     { path: '/', element: <HomePage /> },
     // Një link emaili hapet edhe kur shfletuesi është i kyçur me një llogari tjetër
@@ -33,10 +41,11 @@ const pages: Record<SessionStage, RouteObject[]> = {
     { path: '/register', element: <Navigate to="/" replace /> },
     { path: '/forgot-password', element: <Navigate to="/" replace /> },
     { path: '/set-password', element: <Navigate to="/" replace /> },
+    { path: '/complete-profile', element: <Navigate to="/" replace /> },
     { path: '*', element: <NotFoundPage /> },
   ],
 };
 
-export function routesFor(stage: SessionStage): RouteObject[] {
+export function routesFor(stage: AppStage): RouteObject[] {
   return [{ element: <Layout canLogOut={stage !== 'signedOut'} />, children: pages[stage] }];
 }

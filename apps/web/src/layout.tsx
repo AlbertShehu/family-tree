@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet } from 'react-router';
-import { logOut } from './lib/auth.ts';
+import { LogOutButton } from './components/log-out-button.tsx';
 
 /** Korniza e përbashkët: koka lart dhe faqja aktuale poshtë saj. */
-export function Layout({ canLogOut }: { canLogOut: boolean }) {
+export function Layout({ canLogOut, children }: { canLogOut: boolean; children?: ReactNode }) {
   const { t } = useTranslation();
 
   return (
@@ -14,19 +15,11 @@ export function Layout({ canLogOut }: { canLogOut: boolean }) {
             {t('app.name')}
           </Link>
           {canLogOut && (
-            <button
-              type="button"
-              onClick={() => void logOut()}
-              className="-mr-3 h-11 px-3 font-medium text-emerald-800 underline"
-            >
-              {t('auth.logOut')}
-            </button>
+            <LogOutButton className="-mr-3 h-11 px-3 font-medium text-emerald-800 underline" />
           )}
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-8">
-        <Outlet />
-      </main>
+      <main className="mx-auto max-w-3xl px-4 py-8">{children ?? <Outlet />}</main>
     </div>
   );
 }
