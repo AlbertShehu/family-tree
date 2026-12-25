@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { BackLink } from '../components/back-link.tsx';
+import { ButtonLink } from '../components/button-link.tsx';
 import { LoadTree } from '../components/load-tree.tsx';
 import { PageTitle } from '../components/page-title.tsx';
 import { formatDate } from '../lib/format-date.ts';
@@ -44,6 +45,17 @@ export function MemberList({ tree, members }: TreeMembers) {
           </li>
         ))}
       </ul>
+      {/* Pronari i fundit i sheh butonat, dhe faqja e veprimit i shpjegon pse nuk lejohet */}
+      {tree.role === 'OWNER' && !tree.deletionDueAt && (
+        <ButtonLink to={`/trees/${tree.id}/become-viewer`} variant="secondary">
+          {t('members.becomeViewer.title')}
+        </ButtonLink>
+      )}
+      {(tree.role === 'VIEWER' || !tree.deletionDueAt) && (
+        <ButtonLink to={`/trees/${tree.id}/leave`} variant="secondary">
+          {t('members.leave.title')}
+        </ButtonLink>
+      )}
     </>
   );
 }

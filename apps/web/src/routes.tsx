@@ -1,9 +1,11 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { Layout } from './layout.tsx';
 import type { SessionStage } from './lib/session.ts';
+import { BecomeViewerPage } from './pages/become-viewer.tsx';
 import { CompleteProfilePage } from './pages/complete-profile.tsx';
 import { ConfirmPage } from './pages/confirm.tsx';
 import { ForgotPasswordPage } from './pages/forgot-password.tsx';
+import { LeaveTreePage } from './pages/leave-tree.tsx';
 import { LoginPage } from './pages/login.tsx';
 import { MembersPage } from './pages/members.tsx';
 import { NewTreePage } from './pages/new-tree.tsx';
@@ -46,6 +48,8 @@ const pages: Record<AppStage, RouteObject[]> = {
     { path: '/trees/:id/rename', element: <RenameTreePage /> },
     { path: '/trees/:id/members', element: <MembersPage /> },
     { path: '/trees/:id/members/:userId/remove', element: <RemoveMemberPage /> },
+    { path: '/trees/:id/become-viewer', element: <BecomeViewerPage /> },
+    { path: '/trees/:id/leave', element: <LeaveTreePage /> },
     { path: '/profile', element: <ProfilePage /> },
     // Një link emaili hapet edhe kur shfletuesi është i kyçur me një llogari tjetër
     { path: '/auth/confirm', element: <ConfirmPage /> },

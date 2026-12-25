@@ -62,3 +62,26 @@ export function removeRefusal(tree: Tree, member: Member | undefined): Translati
   }
   return member.role === 'OWNER' ? 'errors.target_is_owner' : null;
 }
+
+/** Kaloj vetë nga pronar në shikues. */
+export const becomeViewer = async (treeId: string): Promise<TranslationKey | null> =>
+  (await callApi(connectedSupabase().rpc('downgrade_self', { p_tree_id: treeId }))).error ?? null;
+
+/** Largohem vetë nga trungu. */
+export const leaveTree = async (treeId: string): Promise<TranslationKey | null> =>
+  (await callApi(connectedSupabase().rpc('leave_tree', { p_tree_id: treeId }))).error ?? null;
+
+/** Pse nuk e lë dot rolin e pronarit, ose null kur lejohet (FR-67, FR-84). */
+export function becomeViewerRefusal({ tree, members }: TreeMembers): TranslationKey | null {
+  if (tree.role !== 'OWNER') {
+    return 'errors.not_owner';
+  }
+  if (tree.deletionDueAt) {
+    return 'errors.tree_read_only';
+  }
+  return members.filter(({ role }) => role === 'OWNER').length > 1 ? null : 'errors.last_owner';
+}
+
+/** Shikuesi largohet në çdo kohë (FR-73). Për pronarin vlejnë kushtet e lënies së rolit. */
+export const leaveRefusal = (data: TreeMembers): TranslationKey | null =>
+  data.tree.role === 'VIEWER' ? null : becomeViewerRefusal(data);

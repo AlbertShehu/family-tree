@@ -4,9 +4,17 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import './i18n.ts';
-import { type Member, readTreeMembers, revokeViewer } from './lib/members.ts';
+import {
+  becomeViewer,
+  leaveTree,
+  type Member,
+  readTreeMembers,
+  revokeViewer,
+} from './lib/members.ts';
 import { type Account, AccountContext } from './lib/profile.ts';
 import type { Tree } from './lib/trees.ts';
+import { BecomeViewer } from './pages/become-viewer.tsx';
+import { LeaveTree } from './pages/leave-tree.tsx';
 import { MemberList } from './pages/members.tsx';
 import { RemoveMember } from './pages/remove-member.tsx';
 
@@ -67,6 +75,18 @@ describe('lista', () => {
     expect(removeLinks(render(<MemberList tree={viewed} members={members} />, cena))).toEqual([]);
   });
 
+  test.each([
+    ['pronari', owned, ['become-viewer', 'leave']],
+    ['shikuesi', viewed, ['leave']],
+    ['pronari në pritje të fshirjes', pendingDeletion, []],
+    ['shikuesi në pritje të fshirjes', { ...pendingDeletion, role: 'VIEWER' as const }, ['leave']],
+  ])('%s sheh vetëm veprimet e veta', (_, tree, expected) => {
+    const html = render(<MemberList tree={tree} members={members} />);
+    const links = [...html.matchAll(/href="\/trees\/1\/(become-viewer|leave)"/g)];
+
+    expect(links.map(([, action]) => action)).toEqual(expected);
+  });
+
   test('një adresë e gabuar nuk arrin te list_members', async () => {
     rpc.mockResolvedValue({ data: [], error: null, status: 200 });
 
@@ -117,4 +137,46 @@ describe('heqja', () => {
     expect(html).toContain('>&lt;strong&gt;Cena&lt;/strong&gt; &lt;3 {{tree}}</strong>');
     expect(html).toContain('>A &amp; B</strong>');
   });
+});
+
+describe.each([
+  ['kalimi në shikues', BecomeViewer, becomeViewer, 'downgrade_self', sq.members.becomeViewer],
+  ['largimi', LeaveTree, leaveTree, 'leave_tree', sq.members.leave],
+])('%s', (_, Page, action, functionName, texts) => {
+  test('faqja vetëm pyet: hapja e saj nuk thërret asgjë', () => {
+    const html = render(<Page tree={owned} members={members} />);
+
+    expect(html).toContain(`>${texts.submit}</button>`);
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  test('veprimi thërret funksionin e vet për këtë trung', async () => {
+    rpc.mockResolvedValue({ data: null, error: null, status: 204 });
+
+    expect(await action('1')).toBeNull();
+    expect(rpc.mock.calls).toEqual([[functionName, { p_tree_id: '1' }]]);
+  });
+
+  test.each([
+    ['pronari i fundit', owned, [agim, cena], sq.errors.last_owner],
+    ['pronari në pritje të fshirjes', pendingDeletion, members, sq.errors.tree_read_only],
+  ])('%s: shpjegimi, pa buton', (_, tree, treeMembers, reason) => {
+    const html = render(<Page tree={tree} members={treeMembers} />);
+
+    expect(html).toContain(reason);
+    expect(html).not.toContain('<button');
+  });
+});
+
+test('kalimi në shikues thotë qartë se nuk kthehesh vetë pronar', () => {
+  expect(render(<BecomeViewer tree={owned} members={members} />)).toContain(
+    '>Nuk mund të kthehesh vetë pronar.</strong>',
+  );
+});
+
+test('shikuesi nuk kalon në shikues, por largohet edhe në pritje të fshirjes', () => {
+  expect(render(<BecomeViewer tree={viewed} members={members} />)).toContain(sq.errors.not_owner);
+  expect(
+    render(<LeaveTree tree={{ ...pendingDeletion, role: 'VIEWER' }} members={members} />),
+  ).toContain(`>${sq.members.leave.submit}</button>`);
 });
