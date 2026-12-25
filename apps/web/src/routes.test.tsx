@@ -10,13 +10,16 @@ function Pages({ stage }: { stage: SessionStage }) {
   return useRoutes(routesFor(stage));
 }
 
-/** Titulli i faqes që shfaqet, ose adresa ku çon ridrejtimi. */
-function open(stage: SessionStage, path: string) {
-  const html = renderToStaticMarkup(
+const render = (stage: SessionStage, path: string) =>
+  renderToStaticMarkup(
     <MemoryRouter initialEntries={[path]}>
       <Pages stage={stage} />
     </MemoryRouter>,
   );
+
+/** Titulli i faqes që shfaqet, ose adresa ku çon ridrejtimi. */
+function open(stage: SessionStage, path: string) {
+  const html = render(stage, path);
   const title = /<h1[^>]*>([^<]*)<\/h1>/.exec(html)?.[1];
   if (title) {
     return title;
@@ -70,4 +73,12 @@ test.each<[SessionStage, string, string]>([
   ['signedIn', '/nuk-ekziston', sq.notFound.title],
 ])('%s te %s: %s', (stage, path, expected) => {
   expect(open(stage, path)).toBe(expected);
+});
+
+test.each<[SessionStage, string, boolean]>([
+  ['signedOut', '/login', false],
+  ['needsPassword', '/set-password', true],
+  ['signedIn', '/', true],
+])('butoni "Dil" për %s te %s: %s', (stage, path, visible) => {
+  expect(render(stage, path).includes(`>${sq.auth.logOut}</button>`)).toBe(visible);
 });

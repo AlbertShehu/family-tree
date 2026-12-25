@@ -11,6 +11,10 @@ export function authErrorKey({ name, code, status }: AuthFailure): TranslationKe
   switch (code) {
     case 'over_request_rate_limit':
       return 'errors.too_many_requests';
+    // I njëjti tekst për të dyja, që hyrja të mos tregojë nëse emaili ka llogari
+    case 'invalid_credentials':
+    case 'email_not_confirmed':
+      return 'errors.wrong_credentials';
     case 'signup_disabled':
       return 'errors.signup_disabled';
     case 'weak_password':

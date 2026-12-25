@@ -35,5 +35,5 @@ const pages: Record<SessionStage, RouteObject[]> = {
 };
 
 export function routesFor(stage: SessionStage): RouteObject[] {
-  return [{ element: <Layout />, children: pages[stage] }];
+  return [{ element: <Layout canLogOut={stage !== 'signedOut'} />, children: pages[stage] }];
 }

@@ -1,5 +1,5 @@
 import type { TranslationKey } from '@family-tree/shared';
-import { type ComponentProps, useId } from 'react';
+import { type ComponentProps, type ReactNode, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface FieldProps extends ComponentProps<'input'> {
@@ -38,13 +38,18 @@ export function Field({ label, hint, error, ...input }: FieldProps) {
   );
 }
 
-export function FormError({ error }: { error: TranslationKey | null }) {
+interface FormErrorProps {
+  error: TranslationKey | null;
+  children?: ReactNode;
+}
+
+export function FormError({ error, children }: FormErrorProps) {
   const { t } = useTranslation();
 
   return (
     error && (
       <p role="alert" className="rounded-lg border border-red-300 bg-red-50 p-3 text-red-800">
-        {t(error)}
+        {t(error)} {children}
       </p>
     )
   );

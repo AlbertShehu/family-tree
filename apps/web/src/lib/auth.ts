@@ -35,6 +35,19 @@ export async function openSignUpLink(
   return error.code === 'otp_expired' ? 'invalidLink' : authErrorKey(error);
 }
 
+export async function logIn(email: string, password: string): Promise<TranslationKey | null> {
+  const { error } = await connectedSupabase().auth.signInWithPassword({ email, password });
+  return error && authErrorKey(error);
+}
+
+/**
+ * Del vetëm nga kjo pajisje. Sesioni hiqet nga shfletuesi para se të njoftohet serveri,
+ * prandaj dalja punon edhe pa internet.
+ */
+export async function logOut() {
+  await connectedSupabase().auth.signOut({ scope: 'local' });
+}
+
 /** Ruan fjalëkalimin dhe hyn me të, sepse vetëm një sesion "password" e hap aplikacionin. */
 export async function savePassword(password: string): Promise<TranslationKey | null> {
   const { auth } = connectedSupabase();
@@ -51,9 +64,9 @@ export async function savePassword(password: string): Promise<TranslationKey | n
     return authErrorKey(update.error);
   }
 
-  const signIn = await auth.signInWithPassword({ email, password });
-  if (signIn.error) {
-    return authErrorKey(signIn.error);
+  const signInError = await logIn(email, password);
+  if (signInError) {
+    return signInError;
   }
 
   // Mbyll sesionin "otp" që sapo u zëvendësua. Nëse dështon, hyrja mbetet e vlefshme.

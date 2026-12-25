@@ -38,9 +38,11 @@
       "requestNew": "Kërko një link të ri",
       "alreadyDone": "E ke përfunduar regjistrimin?"
     },
+    "logOut": "Dil",
     "login": {
       "title": "Hyr",
-      "intro": "Hyrja vjen së shpejti.",
+      "submit": "Hyr",
+      "unfinished": "Nëse nuk e ke përfunduar regjistrimin, <registerLink>kërko një link të ri</registerLink>.",
       "noAccount": "Nuk ke llogari?",
       "createOne": "Krijo një"
     },
@@ -104,6 +106,7 @@
     "email_not_sent": "Emaili nuk u dërgua. Provo përsëri më vonë.",
     "too_many_requests": "Ke bërë shumë kërkesa. Prit pak minuta dhe provo përsëri.",
     "signup_disabled": "Regjistrimet janë të mbyllura për momentin.",
+    "wrong_credentials": "Emaili ose fjalëkalimi nuk është i saktë.",
     "weak_password": "Ky fjalëkalim nuk pranohet. Zgjidh një më të fortë.",
     "unknown": "Diçka shkoi keq. Provo përsëri."
   }
