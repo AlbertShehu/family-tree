@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, test } from 'vitest';
 import { apiFunctions } from './api-functions';
-import { call, serviceRole, signUpWithProfile } from './helpers';
+import { call, serviceRole, createAccountWithProfile } from './helpers';
 
 const service = serviceRole();
 
@@ -35,7 +35,7 @@ describe('Auth dhe Storage punojnë ende', () => {
   });
 
   test('nuk fshin dot një llogari me profil', async () => {
-    const agim = await signUpWithProfile('Agim');
+    const agim = await createAccountWithProfile('Agim');
 
     expect((await service.auth.admin.deleteUser(agim.userId)).error).not.toBeNull();
     expect(await call(agim.client, 'my_profile')).toEqual([

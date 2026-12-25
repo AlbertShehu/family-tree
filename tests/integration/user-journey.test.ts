@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
-import { call, signUp, visitor } from './helpers';
+import { call, createAccount, visitor } from './helpers';
 
 test('përdoruesi regjistrohet, plotëson profilin dhe krijon një trung', async () => {
-  const agim = await signUp();
+  const agim = await createAccount();
 
   // Pa profil nuk krijohet trung
   expect(await call(agim.client, 'my_profile')).toEqual([]);

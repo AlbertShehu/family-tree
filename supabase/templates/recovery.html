@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vendos një fjalëkalim të ri te Family Tree</title>
+  </head>
+  <body
+    style="
+      margin: 0;
+      padding: 24px;
+      font-family: sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #1c1917;
+    "
+  >
+    <h1 style="margin: 0 0 16px; font-size: 22px">Vendos një fjalëkalim të ri te Family Tree</h1>
+    <p>
+      Dikush kërkoi një fjalëkalim të ri për llogarinë tënde. Nëse ishe ti, hap linkun. Linku vlen
+      një orë.
+    </p>
+    <p>
+      <a
+        href="{{ .SiteURL }}/auth/confirm#token_hash={{ .TokenHash }}&type=recovery"
+        style="
+          display: inline-block;
+          padding: 12px 20px;
+          border-radius: 8px;
+          background: #065f46;
+          color: #ffffff;
+          text-decoration: none;
+        "
+        >Vendos fjalëkalimin e ri</a
+      >
+    </p>
+    <p>Nëse nuk ishe ti, mos bëj asgjë. Fjalëkalimi yt nuk ndryshon.</p>
+  </body>
+</html>

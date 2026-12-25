@@ -1,25 +1,35 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
-import { Layout } from './layout.tsx';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { useTranslation } from 'react-i18next';
+import { BrowserRouter, useRoutes } from 'react-router';
+import { HoldPagesContext, type SessionStage, useSessionStage } from './lib/session.ts';
 import { supabase } from './lib/supabase.ts';
-import { HomePage } from './pages/home.tsx';
-import { NotFoundPage } from './pages/not-found.tsx';
 import { UnderConstructionPage } from './pages/under-construction.tsx';
+import { routesFor } from './routes.tsx';
 
-function App() {
-  if (!supabase) {
-    return <UnderConstructionPage />;
+function Pages({ stage }: { stage: SessionStage }) {
+  return useRoutes(routesFor(stage));
+}
+
+function ConnectedApp({ client }: { client: Pick<SupabaseClient, 'auth'> }) {
+  const { t } = useTranslation();
+  const { stage, holdPages } = useSessionStage(client);
+
+  // Pa këtë, një përdorues i kyçur do të shihte për një çast faqen e hyrjes
+  if (!stage) {
+    return <p className="p-4 text-stone-600">{t('app.loading')}</p>;
   }
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <HoldPagesContext value={holdPages}>
+      <BrowserRouter>
+        <Pages stage={stage} />
+      </BrowserRouter>
+    </HoldPagesContext>
   );
+}
+
+function App() {
+  return supabase ? <ConnectedApp client={supabase} /> : <UnderConstructionPage />;
 }
 
 export default App;

@@ -26,15 +26,14 @@ describe('përkthimet', () => {
   });
 
   test('çdo gabim i skemave ka tekst, edhe kur mungojnë fushat', () => {
-    const { signUpSchema, signInSchema, resetPasswordSchema, requestPasswordResetSchema } = shared;
+    const { emailFormSchema, setPasswordSchema, signInSchema } = shared;
     const { profileSchema, treeSchema } = shared;
     const long = 'a'.repeat(200);
 
     const messages = [
-      signUpSchema,
+      emailFormSchema,
+      setPasswordSchema,
       signInSchema,
-      resetPasswordSchema,
-      requestPasswordResetSchema,
       profileSchema,
       treeSchema,
     ].flatMap((schema) =>

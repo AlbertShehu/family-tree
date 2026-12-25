@@ -24,7 +24,12 @@ function readLocalSupabase() {
     throw new Error(`Testet e integrimit punojnë vetëm lokalisht, jo te ${url}`);
   }
 
-  return { url, publishableKey: read('PUBLISHABLE_KEY'), secretKey: read('SECRET_KEY') };
+  return {
+    url,
+    publishableKey: read('PUBLISHABLE_KEY'),
+    secretKey: read('SECRET_KEY'),
+    mailpitUrl: read('MAILPIT_URL'),
+  };
 }
 
 export const local = readLocalSupabase();
@@ -47,19 +52,27 @@ export function serviceRole() {
   });
 }
 
-/** Regjistron një llogari sintetike. Klienti i kthyer është i kyçur me JWT të vërtetë. */
-export async function signUp() {
+/**
+ * Krijon një llogari sintetike me email të konfirmuar, pa dërguar email.
+ * Klienti i kthyer është i kyçur me JWT të vërtetë. Regjistrimi i vërtetë provohet te auth.test.ts.
+ */
+export async function createAccount() {
   const client = visitor();
   const email = `test-${randomUUID()}@example.test`;
   const password = randomUUID();
 
-  const { data, error } = await client.auth.signUp({ email, password });
+  const created = await serviceRole().auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+  });
+  if (created.error) {
+    throw created.error;
+  }
 
+  const { data, error } = await client.auth.signInWithPassword({ email, password });
   if (error) {
     throw error;
-  }
-  if (!data.user || !data.session) {
-    throw new Error('Regjistrimi nuk ktheu sesion');
   }
 
   return { client, email, password, userId: data.user.id };
@@ -75,9 +88,9 @@ export async function call(client: Client, name: string, args: Record<string, un
   return data as unknown;
 }
 
-/** Regjistron një llogari dhe ia plotëson profilin. */
-export async function signUpWithProfile(displayName: string) {
-  const account = await signUp();
+/** Krijon një llogari dhe ia plotëson profilin. */
+export async function createAccountWithProfile(displayName: string) {
+  const account = await createAccount();
 
   await call(account.client, 'complete_profile', {
     p_display_name: displayName,
@@ -87,6 +100,7 @@ export async function signUpWithProfile(displayName: string) {
 
   return account;
 }
+
 /**
  * Ekzekuton SQL drejtpërdrejt në databazën lokale, vetëm për të përgatitur gjendje
  * që api nuk i krijon dot ende, p.sh. një Owner të dytë pa ftesë.

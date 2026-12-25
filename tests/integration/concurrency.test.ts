@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { call, prepareWithSql, signUpWithProfile } from './helpers';
+import { call, prepareWithSql, createAccountWithProfile } from './helpers';
 
 // Një gabim njëkohësie nuk shfaqet në çdo provë, prandaj çdo rast përsëritet
 const ROUNDS = 15;
@@ -17,8 +17,8 @@ async function race(first: Promise<unknown>, second: Promise<unknown>) {
 }
 
 test('dy Owner-at e fundit nuk largohen dot të dy njëkohësisht', async () => {
-  const agim = await signUpWithProfile('Agim');
-  const besa = await signUpWithProfile('Besa');
+  const agim = await createAccountWithProfile('Agim');
+  const besa = await createAccountWithProfile('Besa');
   const treeId = await call(agim.client, 'create_tree', { p_name: 'Familja' });
 
   prepareWithSql(`
@@ -48,7 +48,7 @@ test('dy Owner-at e fundit nuk largohen dot të dy njëkohësisht', async () => 
 });
 
 test('dy krijime njëkohësisht nuk e kalojnë kufirin prej 3 trungjesh', async () => {
-  const agim = await signUpWithProfile('Agim');
+  const agim = await createAccountWithProfile('Agim');
   await call(agim.client, 'create_tree', { p_name: 'Një' });
   await call(agim.client, 'create_tree', { p_name: 'Dy' });
 

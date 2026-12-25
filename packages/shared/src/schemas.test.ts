@@ -4,10 +4,10 @@ import {
   emailSchema,
   newPasswordSchema,
   profileSchema,
-  resetPasswordSchema,
+  setPasswordSchema,
   signInSchema,
-  signUpSchema,
   treeNameSchema,
+  validate,
 } from './index';
 
 /** Mesazhi i parë i gabimit, ose null kur vlera pranohet. */
@@ -49,14 +49,9 @@ describe('fjalëkalimi i ri', () => {
   test('konfirmimi duhet të përputhet', () => {
     const passwords = { password: 'gjysma e mollës', passwordConfirmation: 'gjysma e dardhës' };
 
-    for (const result of [
-      signUpSchema.safeParse({ email: 'agim@example.test', ...passwords }),
-      resetPasswordSchema.safeParse(passwords),
-    ]) {
-      expect(result.error?.issues).toMatchObject([
-        { path: ['passwordConfirmation'], message: 'validation.password.mismatch' },
-      ]);
-    }
+    expect(validate(setPasswordSchema, passwords)).toEqual({
+      errors: { passwordConfirmation: 'validation.password.mismatch' },
+    });
   });
 
   test('te hyrja pranohet edhe një fjalëkalim i shkurtër', () => {
@@ -81,5 +76,20 @@ describe('profili dhe trungu', () => {
     expect(profileSchema.safeParse(profile).error?.issues).toMatchObject([
       { path: ['confirmsAge'], message: 'validation.age.required' },
     ]);
+  });
+});
+
+describe('kontrolli i një formulari', () => {
+  test('kthen të dhënat e pastruara', () => {
+    const form = { email: ' Agim@Example.test ', password: 'shkurt' };
+    expect(validate(signInSchema, form)).toEqual({
+      data: { email: 'agim@example.test', password: 'shkurt' },
+    });
+  });
+
+  test('kthen vetëm gabimin e parë për çdo fushë', () => {
+    expect(validate(signInSchema, { email: '', password: '' })).toEqual({
+      errors: { email: 'validation.email.invalid', password: 'validation.password.required' },
+    });
   });
 });
