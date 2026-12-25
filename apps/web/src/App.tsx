@@ -1,14 +1,24 @@
-import { useTranslation } from 'react-i18next';
+import { BrowserRouter, Route, Routes } from 'react-router';
+import { Layout } from './layout.tsx';
 import { supabase } from './lib/supabase.ts';
+import { HomePage } from './pages/home.tsx';
+import { NotFoundPage } from './pages/not-found.tsx';
+import { UnderConstructionPage } from './pages/under-construction.tsx';
 
 function App() {
-  const { t } = useTranslation();
+  if (!supabase) {
+    return <UnderConstructionPage />;
+  }
 
   return (
-    <main>
-      <h1>{t('app.name')}</h1>
-      <p>{supabase ? t('home.comingSoon') : t('app.underConstruction')}</p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

@@ -4,7 +4,13 @@
     "underConstruction": "Aplikacioni është në ndërtim e sipër."
   },
   "home": {
+    "title": "Mirë se erdhe",
     "comingSoon": "Regjistrimi dhe hyrja vijnë së shpejti."
+  },
+  "notFound": {
+    "title": "Kjo faqe nuk ekziston",
+    "text": "Adresa mund të jetë shkruar gabim, ose faqja është hequr.",
+    "backHome": "Kthehu te fillimi"
   },
   "validation": {
     "email": {
