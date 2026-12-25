@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { apiFunctions } from './api-functions';
-import { call, local, signUpWithProfile, visitor } from './helpers';
+import { call, local, createAccountWithProfile, visitor } from './helpers';
 
-type Account = Awaited<ReturnType<typeof signUpWithProfile>>;
+type Account = Awaited<ReturnType<typeof createAccountWithProfile>>;
 
 let agim: Account;
 let besa: Account;
@@ -11,8 +11,8 @@ let treeId: unknown;
 
 // Agimi ka një trung. Besa ka llogari dhe profil, por nuk është anëtare.
 beforeAll(async () => {
-  agim = await signUpWithProfile('Agim');
-  besa = await signUpWithProfile('Besa');
+  agim = await createAccountWithProfile('Agim');
+  besa = await createAccountWithProfile('Besa');
   treeId = await call(agim.client, 'create_tree', { p_name: 'Familja e Agimit' });
 });
 

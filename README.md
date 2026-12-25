@@ -51,6 +51,8 @@ npx supabase stop      # ndal Supabase-in lokal
 - Pas një klonimi të ri, ekzekuto gjithmonë `db reset`. Nëse në kompjuter ka të dhëna nga një kopje tjetër e projektit, `start` i rikthen ato nga Docker-i.
 - Paralajmërimi `Analytics on Windows requires Docker daemon exposed` nuk ka dëm. Analitika lokale thjesht nuk punon.
 - Studio lokale (http://127.0.0.1:54323) nuk ka fjalëkalim. Nise Supabase-in vetëm në rrjete të besuara dhe ndale me `stop` kur mbaron.
+- Emailet lokale nuk dalin nga kompjuteri. I sheh te Mailpit: http://127.0.0.1:54324
+- Shabllonet e emaileve janë te `supabase/templates`. Pas çdo ndryshimi atje ose te `config.jsonc`, ekzekuto `stop` dhe `start`.
 - `seed.sql` krijon tri llogari sintetike për provë: `agim@example.test` dhe `besa@example.test` (Owner), `cena@example.test` (Viewer). Fjalëkalimi është `vetem-lokalisht` dhe vlen vetëm në databazën lokale.
 
 ## Aplikacioni web
@@ -98,6 +100,8 @@ npx supabase link --project-ref jonbdvtbbljylfjpeoiz
 npx supabase db push --remote --dry-run  # gjithmonë së pari
 npx supabase db push --remote
 ```
+
+Mos ekzekuto `supabase config push`. `config.jsonc` ka vlera lokale, p.sh. `site_url`.
 
 Mos përdor kurrë `--include-seed`. Ai do të krijonte në cloud llogari me fjalëkalim publik.
 
