@@ -1,0 +1,30 @@
+import type { TranslationKey } from './translation-key';
+
+/** Kodet që kthejnë funksionet e api. Çdo kod ka një tekst te "errors" në sq.json. */
+export const apiErrorCodes = [
+  'not_authenticated',
+  'profile_exists',
+  'profile_not_found',
+  'invalid_display_name',
+  'invalid_language',
+  'age_not_confirmed',
+  'tree_not_found',
+  'invalid_tree_name',
+  'tree_read_only',
+  'owner_limit',
+  'not_owner',
+  'last_owner',
+  'member_not_found',
+  'target_is_owner',
+  'busy_retry',
+] as const;
+
+export type ApiErrorCode = (typeof apiErrorCodes)[number];
+
+const isApiErrorCode = (code: string): code is ApiErrorCode =>
+  (apiErrorCodes as readonly string[]).includes(code);
+
+/** Kthen çelësin e përkthimit për një gabim të api. Çdo gabim i papritur bëhet "unknown". */
+export function apiErrorKey(code: string): TranslationKey {
+  return isApiErrorCode(code) ? `errors.${code}` : 'errors.unknown';
+}

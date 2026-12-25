@@ -18,7 +18,7 @@ Faza 0: themelet e projektit janë ngritur. Aplikacioni web, databaza, testet, C
 
 - `apps/web`: aplikacioni web
 - `apps/worker`: worker-i për emailet, fotot dhe punët në prapavijë
-- `packages/shared`: tipet dhe konstantet e përbashkëta
+- `packages/shared`: skemat e validimit, përkthimet dhe tipet e përbashkëta
 - `supabase`: migrimet, testet dhe konfigurimi i databazës - `tests/integration`: testet e integrimit përmes API-së
 - `.github/workflows`: CI-ja
 
@@ -46,7 +46,6 @@ npx supabase start     # nis Supabase-in lokal në Docker
 npx supabase db reset  # ndërton databazën nga migrimet dhe seed.sql
 npx supabase test db   # ekzekuton testet pgTAP
 npx supabase stop      # ndal Supabase-in lokal
-
 ```
 
 - Pas një klonimi të ri, ekzekuto gjithmonë `db reset`. Nëse në kompjuter ka të dhëna nga një kopje tjetër e projektit, `start` i rikthen ato nga Docker-i.
@@ -68,6 +67,7 @@ Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web
 - `npm run lint`: kontrollon kodin me ESLint
 - `npm run format:check`: kontrollon formatimin me Prettier
 - `npm run format`: formaton të gjithë skedarët
+- `npm run test:unit`: teston skemat, përkthimet dhe përputhjen e tyre me databazën, pa Supabase
 - `npm run test:integration`: teston API-në me llogari sintetike. Kërkon Supabase lokal të ndezur dhe lë llogari prove, që i heq `npx supabase db reset`.
 
 ## Rrjedha e punës
