@@ -7,7 +7,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['**/dist/', '**/build/', '**/coverage/']),
+  globalIgnores(['**/dist/', '**/build/', '**/coverage/', '**/test-results/']),
   eslint.configs.recommended,
   tseslint.configs.recommended,
   {
