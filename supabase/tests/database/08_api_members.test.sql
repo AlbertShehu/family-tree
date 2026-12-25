@@ -144,7 +144,8 @@ update app.trees
 set
   status = 'PENDING_DELETION',
   deletion_requested_at = now(),
-  deletion_due_at = now() + interval '30 days';
+  deletion_due_at = now() + interval '30 days'
+where id = :'trungu';
 
 select throws_ok(
   format('select api.leave_tree(%L)', :'trungu'),
@@ -177,18 +178,22 @@ update app.trees
 set
   status = 'ACTIVE',
   deletion_requested_at = null,
-  deletion_due_at = null;
+  deletion_due_at = null
+where id = :'trungu';
 
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001"}';
 select api.leave_tree(:'trungu');
 
 select results_eq(
-  $$
-    select p.display_name, m.role
-    from app.memberships as m
-    join app.profiles as p on p.user_id = m.user_id
-    where m.status = 'ACTIVE'
-  $$,
+  format(
+    $$
+      select p.display_name, m.role
+      from app.memberships as m
+      join app.profiles as p on p.user_id = m.user_id
+      where m.status = 'ACTIVE' and m.tree_id = %L
+    $$,
+    :'trungu'
+  ),
   $$ values ('Besa', 'OWNER') $$,
   'Owner-i largohet kur mbetet një Owner tjetër'
 );

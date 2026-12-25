@@ -32,12 +32,15 @@ select is(
 );
 
 select results_eq(
-  $$
-    select table_name, actor_user_id
-    from audit.log
-    where operation = 'INSERT'
-    order by at
-  $$,
+  format(
+    $$
+      select table_name, actor_user_id
+      from audit.log
+      where operation = 'INSERT' and tree_id = %L
+      order by at
+    $$,
+    :'familja'
+  ),
   $$
     values
       ('trees', '00000000-0000-0000-0000-000000000001'::uuid),
@@ -64,7 +67,9 @@ select throws_ok(
 
 -- Besa bëhet Viewer te të tri trungjet
 insert into app.memberships (tree_id, user_id, role)
-select id, '00000000-0000-0000-0000-000000000002', 'VIEWER' from app.trees;
+select id, '00000000-0000-0000-0000-000000000002', 'VIEWER'
+from app.trees
+where created_by = '00000000-0000-0000-0000-000000000001';
 
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000002"}';
 
