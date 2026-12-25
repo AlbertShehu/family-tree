@@ -20,6 +20,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
+      - run: npm run test:unit
       - run: npm run build --workspace=apps/web
 
   database:
@@ -32,5 +33,9 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci
       - run: npx supabase start
+      - name: Check that database types are up to date
+        run: |
+          npm run gen:types
+          git diff --exit-code packages/shared/src/database.types.ts
       - run: npx supabase test db
       - run: npm run test:integration

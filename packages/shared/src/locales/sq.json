@@ -1,0 +1,58 @@
+{
+  "app": {
+    "name": "Family Tree",
+    "underConstruction": "Aplikacioni është në ndërtim e sipër."
+  },
+  "home": {
+    "title": "Mirë se erdhe",
+    "comingSoon": "Regjistrimi dhe hyrja vijnë së shpejti."
+  },
+  "notFound": {
+    "title": "Kjo faqe nuk ekziston",
+    "text": "Adresa mund të jetë shkruar gabim, ose faqja është hequr.",
+    "backHome": "Kthehu te fillimi"
+  },
+  "validation": {
+    "email": {
+      "invalid": "Shkruaj një adresë emaili të vlefshme."
+    },
+    "password": {
+      "required": "Shkruaj fjalëkalimin.",
+      "tooShort": "Fjalëkalimi duhet të ketë të paktën 10 karaktere.",
+      "tooLong": "Fjalëkalimi është shumë i gjatë. Shkurtoje pak.",
+      "mismatch": "Fjalëkalimet nuk përputhen."
+    },
+    "displayName": {
+      "required": "Shkruaj emrin që do të shohin anëtarët e tjerë.",
+      "tooLong": "Emri mund të ketë deri në 80 karaktere."
+    },
+    "language": {
+      "invalid": "Zgjidh një gjuhë nga lista."
+    },
+    "age": {
+      "required": "Duhet të konfirmosh që je të paktën 18 vjeç."
+    },
+    "treeName": {
+      "required": "Shkruaj emrin e trungut.",
+      "tooLong": "Emri i trungut mund të ketë deri në 100 karaktere."
+    }
+  },
+  "errors": {
+    "not_authenticated": "Sesioni ka mbaruar. Hyr përsëri.",
+    "profile_exists": "Profili është plotësuar tashmë.",
+    "profile_not_found": "Plotëso së pari profilin.",
+    "invalid_display_name": "Emri nuk është i vlefshëm.",
+    "invalid_language": "Gjuha nuk mbështetet.",
+    "age_not_confirmed": "Duhet të konfirmosh që je të paktën 18 vjeç.",
+    "tree_not_found": "Trungu nuk u gjet ose nuk ke më qasje.",
+    "invalid_tree_name": "Emri i trungut nuk është i vlefshëm.",
+    "tree_read_only": "Trungu është në pritje të fshirjes dhe nuk ndryshohet dot.",
+    "owner_limit": "Ke arritur numrin maksimal të trungjeve si pronar.",
+    "not_owner": "Vetëm një pronar mund ta bëjë këtë veprim.",
+    "last_owner": "Je pronari i fundit. Trungu duhet të ketë gjithmonë një pronar.",
+    "member_not_found": "Ky person nuk është më anëtar i trungut.",
+    "target_is_owner": "Një pronari nuk mund t’i hiqet qasja.",
+    "busy_retry": "Dikush tjetër po e ndryshon trungun. Provo përsëri pas pak.",
+    "unknown": "Diçka shkoi keq. Provo përsëri."
+  }
+}

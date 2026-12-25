@@ -18,14 +18,14 @@ Faza 0: themelet e projektit janë ngritur. Aplikacioni web, databaza, testet, C
 
 - `apps/web`: aplikacioni web
 - `apps/worker`: worker-i për emailet, fotot dhe punët në prapavijë
-- `packages/shared`: tipet dhe konstantet e përbashkëta
+- `packages/shared`: skemat e validimit, përkthimet dhe tipet e përbashkëta
 - `supabase`: migrimet, testet dhe konfigurimi i databazës - `tests/integration`: testet e integrimit përmes API-së
 - `.github/workflows`: CI-ja
 
 ## Kërkesat
 
-- Node.js 22, versioni 22.18 ose më i ri
-- npm 10.9 (vjen me Node 22), ose 11.21 e më i ri. npm 11.5.2 e prish `package-lock.json` gjatë `npm install`.
+- Node.js 22, versioni 22.22 ose më i ri
+- npm 10.9 (vjen me Node 22). Versionet e tjera refuzohen, sepse npm 11.5.2 e prish `package-lock.json`. Instalimi: `npm install -g npm@10.9.9`
 - Git
 - Docker Desktop, i nevojshëm për Supabase lokal. Duhet të jetë i hapur para `npx supabase start`.
 
@@ -46,7 +46,6 @@ npx supabase start     # nis Supabase-in lokal në Docker
 npx supabase db reset  # ndërton databazën nga migrimet dhe seed.sql
 npx supabase test db   # ekzekuton testet pgTAP
 npx supabase stop      # ndal Supabase-in lokal
-
 ```
 
 - Pas një klonimi të ri, ekzekuto gjithmonë `db reset`. Nëse në kompjuter ka të dhëna nga një kopje tjetër e projektit, `start` i rikthen ato nga Docker-i.
@@ -61,13 +60,15 @@ npm run dev --workspace=apps/web    # http://localhost:5173
 npm run build --workspace=apps/web  # krijon apps/web/dist
 ```
 
-Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web/.env.example`.
+Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web/.env.example`. Pa to, faqja tregon vetëm që aplikacioni është në ndërtim. Vlerat lokale i jep `npx supabase status`: `Project URL` dhe `Publishable`.
 
 ## Komandat
 
 - `npm run lint`: kontrollon kodin me ESLint
 - `npm run format:check`: kontrollon formatimin me Prettier
 - `npm run format`: formaton të gjithë skedarët
+- `npm run gen:types`: gjeneron tipet nga databaza lokale. Ekzekutohet pas çdo migrimi që ndryshon `api`
+- `npm run test:unit`: teston skemat, përkthimet dhe përputhjen e tyre me databazën, pa Supabase
 - `npm run test:integration`: teston API-në me llogari sintetike. Kërkon Supabase lokal të ndezur dhe lë llogari prove, që i heq `npx supabase db reset`.
 
 ## Rrjedha e punës
