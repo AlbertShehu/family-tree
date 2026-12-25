@@ -19,13 +19,13 @@ Faza 0: themelet e projektit janë ngritur. Aplikacioni web, databaza, testet, C
 - `apps/web`: aplikacioni web
 - `apps/worker`: worker-i për emailet, fotot dhe punët në prapavijë
 - `packages/shared`: tipet dhe konstantet e përbashkëta
-- `supabase`: migrimet, testet dhe konfigurimi i databazës
+- `supabase`: migrimet, testet dhe konfigurimi i databazës - `tests/integration`: testet e integrimit përmes API-së
 - `.github/workflows`: CI-ja
 
 ## Kërkesat
 
 - Node.js 22, versioni 22.18 ose më i ri
-- npm 10.9 ose më i ri (vjen me Node 22)
+- npm 10.9 (vjen me Node 22), ose 11.21 e më i ri. npm 11.5.2 e prish `package-lock.json` gjatë `npm install`.
 - Git
 - Docker Desktop, i nevojshëm për Supabase lokal. Duhet të jetë i hapur para `npx supabase start`.
 
@@ -66,6 +66,7 @@ Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web
 - `npm run lint`: kontrollon kodin me ESLint
 - `npm run format:check`: kontrollon formatimin me Prettier
 - `npm run format`: formaton të gjithë skedarët
+- `npm run test:integration`: teston API-në me llogari sintetike. Kërkon Supabase lokal të ndezur dhe lë të dhëna, prandaj ekzekutohet pas `supabase test db` dhe pasohet nga `supabase db reset`.
 
 ## Rrjedha e punës
 
