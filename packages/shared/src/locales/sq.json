@@ -2,7 +2,8 @@
   "app": {
     "name": "Family Tree",
     "underConstruction": "Aplikacioni është në ndërtim e sipër.",
-    "loading": "Po ngarkohet…"
+    "loading": "Po ngarkohet…",
+    "retry": "Provo përsëri"
   },
   "auth": {
     "email": "Emaili",
@@ -82,13 +83,41 @@
       "saved": "Emri u ruajt."
     },
     "unavailable": {
-      "title": "Profili nuk u ngarkua",
-      "retry": "Provo përsëri"
+      "title": "Profili nuk u ngarkua"
     }
   },
-  "home": {
-    "title": "Mirë se erdhe",
-    "comingSoon": "Profili dhe trungjet vijnë së shpejti."
+  "date": {
+    "long": "{{day}} {{month}} {{year}}",
+    "months": {
+      "1": "janar",
+      "2": "shkurt",
+      "3": "mars",
+      "4": "prill",
+      "5": "maj",
+      "6": "qershor",
+      "7": "korrik",
+      "8": "gusht",
+      "9": "shtator",
+      "10": "tetor",
+      "11": "nëntor",
+      "12": "dhjetor"
+    }
+  },
+  "roles": {
+    "OWNER": "Pronar",
+    "VIEWER": "Shikues"
+  },
+  "trees": {
+    "title": "Trungjet e mia",
+    "empty": "Nuk ke ende asnjë trung. Krijo të parin, ose prit një ftesë nga familja.",
+    "create": "Krijo një trung",
+    "pendingDeletion": "Fshihet më {{date}}. Vetëm për lexim.",
+    "name": "Emri i trungut",
+    "new": {
+      "title": "Krijo një trung",
+      "nameHint": "E shohin vetëm anëtarët e trungut. Mund ta ndryshosh më vonë.",
+      "submit": "Krijo trungun"
+    }
   },
   "notFound": {
     "title": "Kjo faqe nuk ekziston",
