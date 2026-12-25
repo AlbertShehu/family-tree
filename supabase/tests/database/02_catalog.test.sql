@@ -1,0 +1,120 @@
+begin;
+
+create extension if not exists pgtap with schema extensions;
+
+select plan(8);
+
+-- Tabelat
+select is_empty(
+  $$
+    select c.oid::regclass
+    from pg_class as c
+    where c.relnamespace = 'app'::regnamespace
+      and c.relkind in ('r', 'p')
+      and not c.relrowsecurity
+  $$,
+  'Çdo tabelë në app ka RLS aktive'
+);
+
+select is_empty(
+  $$
+    select c.oid::regclass
+    from pg_class as c
+    join pg_namespace as n on n.oid = c.relnamespace
+    where n.nspname in ('api', 'app', 'system', 'admin', 'audit', 'security')
+      and c.relkind in ('r', 'p', 'v', 'm', 'f')
+      and (
+        has_table_privilege('authenticated', c.oid, 'INSERT, UPDATE, DELETE, TRUNCATE')
+        or has_any_column_privilege('authenticated', c.oid, 'INSERT, UPDATE')
+      )
+  $$,
+  'authenticated nuk shkruan drejtpërdrejt në asnjë tabelë'
+);
+
+select is_empty(
+  $$
+    select c.oid::regclass
+    from pg_class as c
+    join pg_namespace as n on n.oid = c.relnamespace
+    where n.nspname in ('api', 'app', 'system', 'admin', 'audit', 'security')
+      and c.relkind in ('r', 'p', 'v', 'm', 'f')
+      and (
+        has_table_privilege('anon', c.oid, 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE')
+        or has_any_column_privilege('anon', c.oid, 'SELECT, INSERT, UPDATE')
+      )
+  $$,
+  'anon nuk ka asnjë të drejtë mbi tabelat'
+);
+
+select is_empty(
+  $$
+    select c.oid::regclass
+    from pg_class as c
+    where c.relnamespace = 'api'::regnamespace
+      and c.relkind in ('r', 'p', 'v', 'm', 'f')
+  $$,
+  'Skema api nuk përmban tabela ose view'
+);
+
+-- Funksionet
+select is_empty(
+  $$
+    select p.oid::regprocedure
+    from pg_proc as p
+    join pg_namespace as n on n.oid = p.pronamespace
+    where n.nspname in ('api', 'app', 'system', 'admin', 'audit', 'security')
+      and has_function_privilege('anon', p.oid, 'EXECUTE')
+  $$,
+  'anon nuk ekzekuton asnjë funksion'
+);
+
+select is_empty(
+  $$
+    select p.oid::regprocedure
+    from pg_proc as p
+    join pg_namespace as n on n.oid = p.pronamespace
+    cross join aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) as a
+    where n.nspname in ('api', 'app', 'system', 'admin', 'audit', 'security')
+      and a.grantee = 0
+  $$,
+  'Asnjë funksion nuk ka EXECUTE për PUBLIC'
+);
+
+-- Lista e miratuar. Çdo funksion i ri për authenticated shtohet këtu,
+-- në të njëjtën PR me migrimin e tij.
+select is(
+  (
+    select coalesce(
+      array_agg(p.oid::regprocedure::text order by p.oid::regprocedure::text collate "C"),
+      array[]::text[]
+    )
+    from pg_proc as p
+    join pg_namespace as n on n.oid = p.pronamespace
+    where n.nspname in ('api', 'app', 'system', 'admin', 'audit', 'security')
+      and has_function_privilege('authenticated', p.oid, 'EXECUTE')
+  ),
+  array[]::text[],
+  'authenticated ekzekuton vetëm funksionet e miratuara'
+);
+
+select is_empty(
+  $$
+    select p.oid::regprocedure
+    from pg_proc as p
+    join pg_namespace as n on n.oid = p.pronamespace
+    where n.nspname in ('api', 'app', 'system', 'admin', 'audit', 'security')
+      and p.prosecdef
+      and not (
+        coalesce('search_path=""' = any (p.proconfig), false)
+        and (
+          pg_get_userbyid(p.proowner) = 'app_owner'
+          or (n.nspname = 'audit' and pg_get_userbyid(p.proowner) = 'audit_writer')
+        )
+      )
+  $$,
+  'Çdo funksion SECURITY DEFINER ka search_path bosh dhe pronarin e duhur'
+);
+
+select * from finish();
+
+rollback;
