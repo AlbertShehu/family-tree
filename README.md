@@ -46,11 +46,13 @@ npx supabase start     # nis Supabase-in lokal në Docker
 npx supabase db reset  # ndërton databazën nga migrimet dhe seed.sql
 npx supabase test db   # ekzekuton testet pgTAP
 npx supabase stop      # ndal Supabase-in lokal
+
 ```
 
 - Pas një klonimi të ri, ekzekuto gjithmonë `db reset`. Nëse në kompjuter ka të dhëna nga një kopje tjetër e projektit, `start` i rikthen ato nga Docker-i.
 - Paralajmërimi `Analytics on Windows requires Docker daemon exposed` nuk ka dëm. Analitika lokale thjesht nuk punon.
 - Studio lokale (http://127.0.0.1:54323) nuk ka fjalëkalim. Nise Supabase-in vetëm në rrjete të besuara dhe ndale me `stop` kur mbaron.
+- `seed.sql` krijon tri llogari sintetike për provë: `agim@example.test` dhe `besa@example.test` (Owner), `cena@example.test` (Viewer). Fjalëkalimi është `vetem-lokalisht` dhe vlen vetëm në databazën lokale.
 
 ## Aplikacioni web
 
@@ -66,7 +68,7 @@ Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web
 - `npm run lint`: kontrollon kodin me ESLint
 - `npm run format:check`: kontrollon formatimin me Prettier
 - `npm run format`: formaton të gjithë skedarët
-- `npm run test:integration`: teston API-në me llogari sintetike. Kërkon Supabase lokal të ndezur dhe lë të dhëna, prandaj ekzekutohet pas `supabase test db` dhe pasohet nga `supabase db reset`.
+- `npm run test:integration`: teston API-në me llogari sintetike. Kërkon Supabase lokal të ndezur dhe lë llogari prove, që i heq `npx supabase db reset`.
 
 ## Rrjedha e punës
 
@@ -95,6 +97,8 @@ npx supabase link --project-ref jonbdvtbbljylfjpeoiz
 npx supabase db push --remote --dry-run  # gjithmonë së pari
 npx supabase db push --remote
 ```
+
+Mos përdor kurrë `--include-seed`. Ai do të krijonte në cloud llogari me fjalëkalim publik.
 
 ## Siguria
 

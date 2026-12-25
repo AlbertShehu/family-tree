@@ -24,7 +24,11 @@ select is(:'para'::text, '0', 'Pa profil, my_profile nuk kthen asgjë');
 select is(:'pas'::text, 'Agim:sq', 'Profili ruhet, me emrin pa hapësira anash');
 
 select ok(
-  (select age_confirmed_at = now() from app.profiles),
+  (
+    select age_confirmed_at = now()
+    from app.profiles
+    where user_id = '00000000-0000-0000-0000-000000000001'
+  ),
   'Ruhet koha e deklaratës 18+'
 );
 
@@ -73,7 +77,15 @@ select api.update_display_name('Besa Re');
 select api.update_language('en');
 
 select results_eq(
-  $$ select display_name, language from app.profiles order by user_id $$,
+  $$
+    select display_name, language
+    from app.profiles
+    where user_id in (
+      '00000000-0000-0000-0000-000000000001',
+      '00000000-0000-0000-0000-000000000002'
+    )
+    order by user_id
+  $$,
   $$ values ('Agim', 'sq'), ('Besa Re', 'en') $$,
   'Ndryshohet vetëm profili i përdoruesit të kyçur'
 );
