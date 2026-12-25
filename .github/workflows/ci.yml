@@ -39,3 +39,16 @@ jobs:
           git diff --exit-code packages/shared/src/database.types.ts
       - run: npx supabase test db
       - run: npm run test:integration
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
+      # Repo-ja është publike, prandaj këto regjistrime i shkarkon çdo përdorues i GitHub-it për
+      # 7 ditë. Përmbajnë vetëm llogari sintetike dhe token-a të databazës që fshihet me këtë punë.
+      # Nëse kësaj CI-je i shtohet ndonjëherë një sekret, ky vendim duhet rishikuar më parë.
+      - name: Keep traces of failed browser tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-test-traces
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore

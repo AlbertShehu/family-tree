@@ -72,6 +72,7 @@ Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web
 - `npm run gen:types`: gjeneron tipet nga databaza lokale. Ekzekutohet pas çdo migrimi që ndryshon `api`
 - `npm run test:unit`: teston skemat, përkthimet dhe përputhjen e tyre me databazën, pa Supabase
 - `npm run test:integration`: teston API-në me llogari sintetike. Kërkon Supabase lokal të ndezur dhe lë llogari prove, që i heq `npx supabase db reset`.
+- `npm run test:e2e`: ndërton aplikacionin dhe e provon në Chromium me Playwright. Kërkon Supabase lokal të ndezur dhe portin 5173 të lirë, prandaj `npm run dev` duhet të jetë i ndalur. Një herë për çdo version të Playwright-it duhet `npx playwright install --only-shell chromium`. Regjistrimi i një testi të dështuar hapet me `npx playwright show-trace <skedari trace.zip>`.
 
 ## Rrjedha e punës
 
