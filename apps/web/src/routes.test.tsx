@@ -11,6 +11,7 @@ function Pages({ stage }: { stage: AppStage }) {
 }
 
 const agim: Account = {
+  userId: 'agim',
   email: 'agim@example.test',
   profile: { displayName: 'Agim' },
   setProfile: () => {},
@@ -87,6 +88,7 @@ test.each<[AppStage, string, string]>([
   ['signedOut', '/profile', '→ /login'],
   ['signedOut', '/trees/1', '→ /login'],
   ['signedOut', '/trees/1/rename', '→ /login'],
+  ['signedOut', '/trees/1/members/2/remove', '→ /login'],
   ['signedIn', '/', sq.trees.title],
   ['signedIn', '/trees/new', sq.trees.new.title],
   ['signedIn', '/profile', sq.profile.mine.title],
@@ -100,12 +102,15 @@ test.each<[AppStage, string, string]>([
   expect(open(stage, path)).toBe(expected);
 });
 
-test.each(['/trees/1', '/trees/1/rename'])('%s lexon trungun para se të tregojë diçka', (path) => {
-  const html = render('signedIn', path);
+test.each(['/trees/1', '/trees/1/rename', '/trees/1/members', '/trees/1/members/2/remove'])(
+  '%s lexon trungun para se të tregojë diçka',
+  (path) => {
+    const html = render('signedIn', path);
 
-  expect(html).toContain(sq.app.loading);
-  expect(html).not.toMatch(/<h1|<form/);
-});
+    expect(html).toContain(sq.app.loading);
+    expect(html).not.toMatch(/<h1|<form/);
+  },
+);
 
 test.each<[AppStage, string, boolean]>([
   ['signedOut', '/login', false],

@@ -4,7 +4,7 @@ import { ButtonLink } from '../components/button-link.tsx';
 import { DeletionNotice } from '../components/deletion-notice.tsx';
 import { LoadTree } from '../components/load-tree.tsx';
 import { PageTitle } from '../components/page-title.tsx';
-import { renameRefusal, type Tree } from '../lib/trees.ts';
+import { readTree, renameRefusal, type Tree } from '../lib/trees.ts';
 
 export function TreeDetails({ tree }: { tree: Tree }) {
   const { t } = useTranslation();
@@ -14,6 +14,9 @@ export function TreeDetails({ tree }: { tree: Tree }) {
       <BackLink to="/">{t('trees.title')}</BackLink>
       <PageTitle title={tree.name}>{t(`trees.yourRole.${tree.role}`)}</PageTitle>
       <DeletionNotice tree={tree} />
+      <ButtonLink to={`/trees/${tree.id}/members`} variant="secondary">
+        {t('members.title')}
+      </ButtonLink>
       {!renameRefusal(tree) && (
         <ButtonLink to={`/trees/${tree.id}/rename`} variant="secondary">
           {t('trees.rename.open')}
@@ -25,5 +28,5 @@ export function TreeDetails({ tree }: { tree: Tree }) {
 }
 
 export function TreePage() {
-  return <LoadTree>{(tree) => <TreeDetails tree={tree} />}</LoadTree>;
+  return <LoadTree read={readTree}>{(tree) => <TreeDetails tree={tree} />}</LoadTree>;
 }

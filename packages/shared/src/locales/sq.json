@@ -3,7 +3,8 @@
     "name": "Family Tree",
     "underConstruction": "Aplikacioni është në ndërtim e sipër.",
     "loading": "Po ngarkohet…",
-    "retry": "Provo përsëri"
+    "retry": "Provo përsëri",
+    "cancel": "Anulo"
   },
   "auth": {
     "email": "Emaili",
@@ -129,6 +130,18 @@
       "title": "Krijo një trung",
       "nameHint": "E shohin vetëm anëtarët e trungut. Mund ta ndryshosh më vonë.",
       "submit": "Krijo trungun"
+    }
+  },
+  "members": {
+    "title": "Anëtarët",
+    "you": "{{name}} (ti)",
+    "details": "{{role}} · që nga {{date}}",
+    "remove": {
+      "open": "Hiqe",
+      "openFor": "Hiqe {{name}}",
+      "title": "Hiq një anëtar",
+      "question": "<strong>{{member}}</strong> nuk do ta shohë më trungun <strong>{{tree}}</strong>. Që të kthehet, i duhet një ftesë e re.",
+      "submit": "Hiqe nga trungu"
     }
   },
   "notFound": {

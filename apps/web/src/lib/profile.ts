@@ -70,6 +70,7 @@ export const ReloadProfileContext = createContext<() => Promise<void>>(() => Pro
 export const useReloadProfile = () => useContext(ReloadProfileContext);
 
 export interface Account {
+  userId: string;
   email: string;
   profile: Profile;
   setProfile: (profile: Profile) => void;

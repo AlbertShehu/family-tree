@@ -5,10 +5,12 @@ import { CompleteProfilePage } from './pages/complete-profile.tsx';
 import { ConfirmPage } from './pages/confirm.tsx';
 import { ForgotPasswordPage } from './pages/forgot-password.tsx';
 import { LoginPage } from './pages/login.tsx';
+import { MembersPage } from './pages/members.tsx';
 import { NewTreePage } from './pages/new-tree.tsx';
 import { NotFoundPage } from './pages/not-found.tsx';
 import { ProfilePage } from './pages/profile.tsx';
 import { RegisterPage } from './pages/register.tsx';
+import { RemoveMemberPage } from './pages/remove-member.tsx';
 import { RenameTreePage } from './pages/rename-tree.tsx';
 import { SetPasswordPage } from './pages/set-password.tsx';
 import { TreePage } from './pages/tree.tsx';
@@ -42,6 +44,8 @@ const pages: Record<AppStage, RouteObject[]> = {
     { path: '/trees/new', element: <NewTreePage /> },
     { path: '/trees/:id', element: <TreePage /> },
     { path: '/trees/:id/rename', element: <RenameTreePage /> },
+    { path: '/trees/:id/members', element: <MembersPage /> },
+    { path: '/trees/:id/members/:userId/remove', element: <RemoveMemberPage /> },
     { path: '/profile', element: <ProfilePage /> },
     // Një link emaili hapet edhe kur shfletuesi është i kyçur me një llogari tjetër
     { path: '/auth/confirm', element: <ConfirmPage /> },
