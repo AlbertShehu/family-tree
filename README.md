@@ -60,7 +60,7 @@ npm run dev --workspace=apps/web    # http://localhost:5173
 npm run build --workspace=apps/web  # krijon apps/web/dist
 ```
 
-Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web/.env.example`.
+Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web/.env.example`. Pa to, faqja tregon vetëm që aplikacioni është në ndërtim. Vlerat lokale i jep `npx supabase status`: `Project URL` dhe `Publishable`.
 
 ## Komandat
 

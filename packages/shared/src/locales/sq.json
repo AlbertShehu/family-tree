@@ -1,4 +1,11 @@
 {
+  "app": {
+    "name": "Family Tree",
+    "underConstruction": "Aplikacioni është në ndërtim e sipër."
+  },
+  "home": {
+    "comingSoon": "Regjistrimi dhe hyrja vijnë së shpejti."
+  },
   "validation": {
     "email": {
       "invalid": "Shkruaj një adresë emaili të vlefshme."
