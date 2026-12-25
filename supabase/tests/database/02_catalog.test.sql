@@ -93,7 +93,18 @@ select is(
     where n.nspname in ('api', 'app', 'system', 'admin', 'audit', 'security')
       and has_function_privilege('authenticated', p.oid, 'EXECUTE')
   ),
-   array[
+        array[
+    'api.complete_profile(text,text,boolean)',
+    'api.create_tree(text)',
+    'api.downgrade_self(uuid)',
+    'api.leave_tree(uuid)',
+    'api.list_members(uuid)',
+    'api.my_profile()',
+    'api.my_trees()',
+    'api.rename_tree(uuid,text)',
+    'api.revoke_viewer(uuid,uuid)',
+    'api.update_display_name(text)',
+    'api.update_language(text)',
     'app.my_tree_ids()'
   ],
   'authenticated ekzekuton vetëm funksionet e miratuara'
