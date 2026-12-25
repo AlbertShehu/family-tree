@@ -18,7 +18,7 @@ function Pages({ stage }: { stage: AppStage }) {
 }
 
 /** Lexon profilin dhe vendos nëse hapet aplikacioni apo "Plotëso profilin". */
-function SignedInPages({ email }: { email: string }) {
+function SignedInPages({ userId, email }: { userId: string; email: string }) {
   const { state, reload, setProfile } = useProfileState();
 
   if (state.status === 'loading') {
@@ -39,7 +39,7 @@ function SignedInPages({ email }: { email: string }) {
   }
 
   return (
-    <AccountContext value={{ email, profile, setProfile }}>
+    <AccountContext value={{ userId, email, profile, setProfile }}>
       <Pages stage="signedIn" />
     </AccountContext>
   );
@@ -58,7 +58,7 @@ function ConnectedApp({ client }: { client: Pick<SupabaseClient, 'auth'> }) {
       <BrowserRouter>
         {state.stage === 'signedIn' ? (
           // Me key, një llogari tjetër nuk sheh kurrë profilin e llogarisë së mëparshme
-          <SignedInPages key={state.userId} email={state.email ?? ''} />
+          <SignedInPages key={state.userId} userId={state.userId ?? ''} email={state.email ?? ''} />
         ) : (
           <Pages stage={state.stage} />
         )}

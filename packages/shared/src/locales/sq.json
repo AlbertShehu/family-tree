@@ -3,7 +3,8 @@
     "name": "Family Tree",
     "underConstruction": "Aplikacioni është në ndërtim e sipër.",
     "loading": "Po ngarkohet…",
-    "retry": "Provo përsëri"
+    "retry": "Provo përsëri",
+    "cancel": "Anulo"
   },
   "auth": {
     "email": "Emaili",
@@ -129,6 +130,28 @@
       "title": "Krijo një trung",
       "nameHint": "E shohin vetëm anëtarët e trungut. Mund ta ndryshosh më vonë.",
       "submit": "Krijo trungun"
+    }
+  },
+  "members": {
+    "title": "Anëtarët",
+    "you": "{{name}} (ti)",
+    "details": "{{role}} · që nga {{date}}",
+    "remove": {
+      "open": "Hiqe",
+      "openFor": "Hiqe {{name}}",
+      "title": "Hiq një anëtar",
+      "question": "<strong>{{member}}</strong> nuk do ta shohë më trungun <strong>{{tree}}</strong>. Që të kthehet, i duhet një ftesë e re.",
+      "submit": "Hiqe nga trungu"
+    },
+    "becomeViewer": {
+      "title": "Kalo në shikues",
+      "question": "Do ta shohësh trungun <strong>{{tree}}</strong>, por nuk do ta ndryshosh dot. <strong>Nuk mund të kthehesh vetë pronar.</strong> Të duhet një ftesë e re nga një pronar tjetër.",
+      "submit": "Kalo në shikues"
+    },
+    "leave": {
+      "title": "Largohu nga trungu",
+      "question": "Nuk do ta shohësh më trungun <strong>{{tree}}</strong>. Që të kthehesh, të duhet një ftesë e re nga një pronar.",
+      "submit": "Largohu"
     }
   },
   "notFound": {

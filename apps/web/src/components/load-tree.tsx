@@ -1,19 +1,21 @@
 import { type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
-import { readTree, type Tree } from '../lib/trees.ts';
+import type { ApiResult } from '../lib/api.ts';
 import { useLoad } from '../lib/use-load.ts';
 import { BackLink } from './back-link.tsx';
 import { PageTitle } from './page-title.tsx';
 import { RetryButton } from './retry-button.tsx';
 
-interface LoadTreeProps {
-  children: (tree: Tree) => ReactNode;
+interface LoadTreeProps<T> {
+  /** Lexon trungun, vetëm ose bashkë me të dhëna të tjera. Është funksion i një skedari lib/. */
+  read: (id: string) => Promise<ApiResult<T>>;
+  children: (data: T) => ReactNode;
 }
 
-function LoadTreeById({ id, children }: LoadTreeProps & { id: string }) {
+function LoadTreeById<T>({ id, read, children }: LoadTreeProps<T> & { id: string }) {
   const { t } = useTranslation();
-  const { state, reload } = useLoad(useCallback(() => readTree(id), [id]));
+  const { state, reload } = useLoad(useCallback(() => read(id), [read, id]));
 
   if (state.status === 'loading') {
     return <p className="text-stone-600">{t('app.loading')}</p>;
@@ -35,12 +37,12 @@ function LoadTreeById({ id, children }: LoadTreeProps & { id: string }) {
 }
 
 /** Lexon trungun e adresës (:id) dhe ia jep faqes. Pa qasje, faqja nuk vizatohet. */
-export function LoadTree({ children }: LoadTreeProps) {
+export function LoadTree<T>({ read, children }: LoadTreeProps<T>) {
   const { id = '' } = useParams();
 
   return (
     <div className="mx-auto max-w-sm">
-      <LoadTreeById key={id} id={id}>
+      <LoadTreeById key={id} id={id} read={read}>
         {children}
       </LoadTreeById>
     </div>

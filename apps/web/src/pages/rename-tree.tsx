@@ -5,7 +5,7 @@ import { BackLink } from '../components/back-link.tsx';
 import { Field, FormError, SubmitButton } from '../components/form.tsx';
 import { LoadTree } from '../components/load-tree.tsx';
 import { PageTitle } from '../components/page-title.tsx';
-import { renameRefusal, renameTree, type Tree } from '../lib/trees.ts';
+import { readTree, renameRefusal, renameTree, type Tree } from '../lib/trees.ts';
 import { useForm } from '../lib/use-form.ts';
 
 function RenameForm({ tree }: { tree: Tree }) {
@@ -51,5 +51,5 @@ export function RenameTree({ tree }: { tree: Tree }) {
 }
 
 export function RenameTreePage() {
-  return <LoadTree>{(tree) => <RenameTree tree={tree} />}</LoadTree>;
+  return <LoadTree read={readTree}>{(tree) => <RenameTree tree={tree} />}</LoadTree>;
 }
