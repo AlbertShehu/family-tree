@@ -1,9 +1,11 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { Layout } from './layout.tsx';
 import type { SessionStage } from './lib/session.ts';
+import { ConfirmPage } from './pages/confirm.tsx';
 import { HomePage } from './pages/home.tsx';
 import { LoginPage } from './pages/login.tsx';
 import { NotFoundPage } from './pages/not-found.tsx';
+import { RegisterPage } from './pages/register.tsx';
 import { SetPasswordPage } from './pages/set-password.tsx';
 
 /**
@@ -13,6 +15,8 @@ import { SetPasswordPage } from './pages/set-password.tsx';
 const pages: Record<SessionStage, RouteObject[]> = {
   signedOut: [
     { path: '/login', element: <LoginPage /> },
+    { path: '/register', element: <RegisterPage /> },
+    { path: '/auth/confirm', element: <ConfirmPage /> },
     { path: '*', element: <Navigate to="/login" replace /> },
   ],
   needsPassword: [
@@ -21,7 +25,10 @@ const pages: Record<SessionStage, RouteObject[]> = {
   ],
   signedIn: [
     { path: '/', element: <HomePage /> },
+    // Një link emaili hapet edhe kur shfletuesi është i kyçur me një llogari tjetër
+    { path: '/auth/confirm', element: <ConfirmPage /> },
     { path: '/login', element: <Navigate to="/" replace /> },
+    { path: '/register', element: <Navigate to="/" replace /> },
     { path: '/set-password', element: <Navigate to="/" replace /> },
     { path: '*', element: <NotFoundPage /> },
   ],

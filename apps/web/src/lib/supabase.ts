@@ -12,3 +12,11 @@ export const supabase =
     // Linqet e emailit kalojnë vetëm nga /auth/confirm. Një sesion nga adresa nuk pranohet.
     auth: { detectSessionInUrl: false },
   });
+
+/** Për faqet që hapen vetëm kur Supabase është i lidhur. */
+export function connectedSupabase() {
+  if (!supabase) {
+    throw new Error('Mungojnë variablat e mjedisit për Supabase');
+  }
+  return supabase;
+}

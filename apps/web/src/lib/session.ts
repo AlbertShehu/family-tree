@@ -1,5 +1,5 @@
 import type { Session, SupabaseClient } from '@supabase/supabase-js';
-import { useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 /**
  * - signedOut: pa hyrje.
@@ -30,17 +30,43 @@ export function sessionStage(session: Pick<Session, 'access_token'> | null): Ses
   return signInMethods(session.access_token).includes('password') ? 'signedIn' : 'needsPassword';
 }
 
-/** Gjendja aktuale e hyrjes. Është null derisa sesioni i ruajtur të lexohet. */
+type HoldPages = <T>(action: () => Promise<T>) => Promise<T>;
+
+/**
+ * Gjendja aktuale e hyrjes. Është null derisa sesioni i ruajtur të lexohet.
+ *
+ * holdPages i mban faqet siç janë gjatë një veprimi me disa hapa. Pa të, mes konfirmimit
+ * të emailit dhe ruajtjes së fjalëkalimit do të shfaqej për një çast "Vendos fjalëkalimin".
+ */
 export function useSessionStage(client: Pick<SupabaseClient, 'auth'>) {
   const [stage, setStage] = useState<SessionStage | null>(null);
+  const latest = useRef<SessionStage | null>(null);
+  const held = useRef(false);
 
   useEffect(() => {
     // Thirret një herë në fillim, pastaj për çdo hyrje, dalje ose rifreskim, edhe nga një skedë tjetër
     const { data } = client.auth.onAuthStateChange((_event, session) => {
-      setStage(sessionStage(session));
+      latest.current = sessionStage(session);
+      if (!held.current) {
+        setStage(latest.current);
+      }
     });
     return () => data.subscription.unsubscribe();
   }, [client]);
 
-  return stage;
+  const holdPages = useCallback<HoldPages>(async (action) => {
+    held.current = true;
+    try {
+      return await action();
+    } finally {
+      held.current = false;
+      setStage(latest.current);
+    }
+  }, []);
+
+  return { stage, holdPages };
 }
+
+export const HoldPagesContext = createContext<HoldPages>((action) => action());
+
+export const useHoldPages = () => useContext(HoldPagesContext);

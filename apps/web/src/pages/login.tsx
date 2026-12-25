@@ -1,12 +1,16 @@
 import { useTranslation } from 'react-i18next';
+import { PageTitle } from '../components/page-title.tsx';
+import { TextLink } from '../components/text-link.tsx';
 
 export function LoginPage() {
   const { t } = useTranslation();
 
   return (
-    <>
-      <h1 className="text-2xl font-semibold">{t('auth.login.title')}</h1>
-      <p className="mt-2 text-stone-600">{t('auth.login.intro')}</p>
-    </>
+    <div className="mx-auto max-w-sm">
+      <PageTitle title={t('auth.login.title')}>{t('auth.login.intro')}</PageTitle>
+      <TextLink text={t('auth.login.noAccount')} to="/register">
+        {t('auth.login.createOne')}
+      </TextLink>
+    </div>
   );
 }

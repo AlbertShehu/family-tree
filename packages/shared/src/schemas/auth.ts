@@ -20,24 +20,19 @@ export const newPasswordSchema = z
     message('validation.password.tooLong'),
   );
 
-const passwordsMatch = (form: { password: string; passwordConfirmation: string }) =>
-  form.password === form.passwordConfirmation;
+/** Regjistrimi dhe kërkesa për një fjalëkalim të ri: vetëm emaili. */
+export const emailFormSchema = z.object({ email: emailSchema });
 
-const mismatch = {
-  ...message('validation.password.mismatch'),
-  path: ['passwordConfirmation'],
-};
-
-const passwordFields = {
-  password: newPasswordSchema,
-  passwordConfirmation: z.string(message('validation.password.mismatch')),
-};
-
-export const signUpSchema = z
-  .object({ email: emailSchema, ...passwordFields })
-  .refine(passwordsMatch, mismatch);
-
-export const resetPasswordSchema = z.object(passwordFields).refine(passwordsMatch, mismatch);
+/** Vendosja e fjalëkalimit pasi hapet linku i emailit. */
+export const setPasswordSchema = z
+  .object({
+    password: newPasswordSchema,
+    passwordConfirmation: z.string(message('validation.password.mismatch')),
+  })
+  .refine((form) => form.password === form.passwordConfirmation, {
+    ...message('validation.password.mismatch'),
+    path: ['passwordConfirmation'],
+  });
 
 /** Te hyrja nuk kontrollohen rregullat e fjalëkalimit: vendos serveri nëse është i saktë. */
 export const signInSchema = z.object({
@@ -46,5 +41,3 @@ export const signInSchema = z.object({
     .string(message('validation.password.required'))
     .min(1, message('validation.password.required')),
 });
-
-export const requestPasswordResetSchema = z.object({ email: emailSchema });

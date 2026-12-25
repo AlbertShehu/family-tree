@@ -35,7 +35,9 @@ const allPaths = [
 
 describe('sesioni nga një link emaili (otp)', () => {
   test('adresat e aplikacionit gjenden', () => {
-    expect(allPaths).toEqual(expect.arrayContaining(['/', '/login', '/set-password']));
+    expect(allPaths).toEqual(
+      expect.arrayContaining(['/', '/login', '/register', '/auth/confirm', '/set-password']),
+    );
   });
 
   test('"Vendos fjalëkalimin" hapet', () => {
@@ -44,7 +46,7 @@ describe('sesioni nga një link emaili (otp)', () => {
 
   test.each([
     ...allPaths.filter((path) => path !== '/set-password'),
-    '/auth/confirm',
+    '/auth/confirm#token_hash=abc123&type=signup',
     '/trees/1/members',
     '/nuk-ekziston',
   ])('%s nuk hapet dhe çon te "Vendos fjalëkalimin"', (path) => {
@@ -54,11 +56,16 @@ describe('sesioni nga një link emaili (otp)', () => {
 
 test.each<[SessionStage, string, string]>([
   ['signedOut', '/login', sq.auth.login.title],
+  ['signedOut', '/register', sq.auth.register.title],
+  ['signedOut', '/auth/confirm#token_hash=abc123&type=signup', sq.auth.confirm.title],
+  ['signedOut', '/auth/confirm#token_hash=abc123&type=email', sq.auth.invalidLink.title],
+  ['signedOut', '/auth/confirm', sq.auth.invalidLink.title],
   ['signedOut', '/', '→ /login'],
   ['signedOut', '/set-password', '→ /login'],
   ['signedOut', '/trees/1', '→ /login'],
   ['signedIn', '/', sq.home.title],
   ['signedIn', '/login', '→ /'],
+  ['signedIn', '/register', '→ /'],
   ['signedIn', '/set-password', '→ /'],
   ['signedIn', '/nuk-ekziston', sq.notFound.title],
 ])('%s te %s: %s', (stage, path, expected) => {

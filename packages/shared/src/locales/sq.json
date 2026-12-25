@@ -5,13 +5,49 @@
     "loading": "Po ngarkohet…"
   },
   "auth": {
+    "email": "Emaili",
+    "password": "Fjalëkalimi",
+    "passwordHint": "Të paktën 10 karaktere. Mund të shkruash edhe një fjali.",
+    "passwordConfirmation": "Përsërite fjalëkalimin",
+    "register": {
+      "title": "Krijo llogari",
+      "intro": "Shkruaj emailin. Të dërgojmë një link, dhe fjalëkalimin e vendos pasi ta hapësh.",
+      "submit": "Vazhdo",
+      "haveAccount": "Ke llogari?",
+      "logIn": "Hyr"
+    },
+    "checkEmail": {
+      "title": "Kontrollo emailin",
+      "sent": "Dërguam një email te <strong>{{email}}</strong>. Hap linkun në të për të vazhduar. Linku vlen një orë.",
+      "notArrived": "Nuk erdhi? Shiko edhe te Spam dhe kontrollo që adresa është e saktë.",
+      "resend": "Dërgoje përsëri",
+      "resendIn": "Dërgoje përsëri pas {{seconds}} s",
+      "onlyLast": "Vlen vetëm linku i fundit.",
+      "wrongAddress": "Gabove adresën?",
+      "changeAddress": "Shkruaje përsëri",
+      "otherDevice": "E përfundove në një pajisje tjetër?"
+    },
+    "confirm": {
+      "title": "Përfundo regjistrimin",
+      "intro": "Emaili yt konfirmohet kur ruan fjalëkalimin.",
+      "submit": "Përfundo regjistrimin"
+    },
+    "invalidLink": {
+      "title": "Ky link nuk vlen më",
+      "text": "Linku ka skaduar, është përdorur tashmë, ose ke kërkuar një më të ri.",
+      "requestNew": "Kërko një link të ri",
+      "alreadyDone": "E ke përfunduar regjistrimin?"
+    },
     "login": {
       "title": "Hyr",
-      "intro": "Regjistrimi dhe hyrja vijnë së shpejti."
+      "intro": "Hyrja vjen së shpejti.",
+      "noAccount": "Nuk ke llogari?",
+      "createOne": "Krijo një"
     },
     "setPassword": {
       "title": "Vendos fjalëkalimin",
-      "intro": "Emaili u konfirmua, por fjalëkalimi nuk u ruajt. Vendose për të vazhduar."
+      "intro": "Emaili u konfirmua, por fjalëkalimi nuk u ruajt. Vendose për të vazhduar.",
+      "submit": "Ruaj fjalëkalimin"
     }
   },
   "home": {
@@ -64,6 +100,11 @@
     "member_not_found": "Ky person nuk është më anëtar i trungut.",
     "target_is_owner": "Një pronari nuk mund t’i hiqet qasja.",
     "busy_retry": "Dikush tjetër po e ndryshon trungun. Provo përsëri pas pak.",
+    "offline": "Nuk ka lidhje me serverin. Kontrollo internetin dhe provo përsëri.",
+    "email_not_sent": "Emaili nuk u dërgua. Provo përsëri më vonë.",
+    "too_many_requests": "Ke bërë shumë kërkesa. Prit pak minuta dhe provo përsëri.",
+    "signup_disabled": "Regjistrimet janë të mbyllura për momentin.",
+    "weak_password": "Ky fjalëkalim nuk pranohet. Zgjidh një më të fortë.",
     "unknown": "Diçka shkoi keq. Provo përsëri."
   }
 }
