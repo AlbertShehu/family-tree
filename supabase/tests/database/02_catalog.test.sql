@@ -93,7 +93,9 @@ select is(
     where n.nspname in ('api', 'app', 'system', 'admin', 'audit', 'security')
       and has_function_privilege('authenticated', p.oid, 'EXECUTE')
   ),
-  array[]::text[],
+   array[
+    'app.my_tree_ids()'
+  ],
   'authenticated ekzekuton vetëm funksionet e miratuara'
 );
 
