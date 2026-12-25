@@ -4,9 +4,6 @@ package-lock.json
 # E gjeneron Supabase CLI. Lexuesi i tij mund të mos pranojë presjet në fund.
 supabase/config.jsonc
 
-# E gjeneron Supabase CLI me "npm run gen:types"
-packages/shared/src/database.types.ts
-
 # Të dhëna lokale të Supabase CLI (link). Git-i i injoron te
 supabase/.gitignore.
 supabase/.temp/

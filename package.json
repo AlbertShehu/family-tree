@@ -29,7 +29,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "gen:types": "supabase gen types --schema api > packages/shared/src/database.types.ts",
+    "gen:types": "supabase gen types --schema api > packages/shared/src/database.types.ts && prettier --write packages/shared/src/database.types.ts",
     "test:integration": "tsc -p tests/integration && vitest run --config tests/integration/vitest.config.mts",
     "test:unit": "tsc -p packages/shared && vitest run"
   }
