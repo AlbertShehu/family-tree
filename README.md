@@ -25,7 +25,7 @@ Faza 0: themelet e projektit janë ngritur. Aplikacioni web, databaza, testet, C
 ## Kërkesat
 
 - Node.js 22, versioni 22.18 ose më i ri
-- npm 10.9 (vjen me Node 22), ose 11.21 e më i ri. npm 11.5.2 e prish `package-lock.json` gjatë `npm install`.
+- npm 10.9 (vjen me Node 22). Versionet e tjera refuzohen, sepse npm 11.5.2 e prish `package-lock.json`. Instalimi: `npm install -g npm@10.9.9`
 - Git
 - Docker Desktop, i nevojshëm për Supabase lokal. Duhet të jetë i hapur para `npx supabase start`.
 
