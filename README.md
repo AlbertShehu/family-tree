@@ -67,6 +67,7 @@ Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web
 - `npm run lint`: kontrollon kodin me ESLint
 - `npm run format:check`: kontrollon formatimin me Prettier
 - `npm run format`: formaton të gjithë skedarët
+- `npm run gen:types`: gjeneron tipet nga databaza lokale. Ekzekutohet pas çdo migrimi që ndryshon `api`
 - `npm run test:unit`: teston skemat, përkthimet dhe përputhjen e tyre me databazën, pa Supabase
 - `npm run test:integration`: teston API-në me llogari sintetike. Kërkon Supabase lokal të ndezur dhe lë llogari prove, që i heq `npx supabase db reset`.
 
