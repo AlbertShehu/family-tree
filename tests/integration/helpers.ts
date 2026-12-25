@@ -24,7 +24,7 @@ function readLocalSupabase() {
     throw new Error(`Testet e integrimit punojnë vetëm lokalisht, jo te ${url}`);
   }
 
-  return { url, publishableKey: read('PUBLISHABLE_KEY') };
+  return { url, publishableKey: read('PUBLISHABLE_KEY'), secretKey: read('SECRET_KEY') };
 }
 
 export const local = readLocalSupabase();
@@ -38,6 +38,14 @@ export function visitor() {
 }
 
 export type Client = ReturnType<typeof visitor>;
+
+/** Klienti me secret key, si worker-i i ardhshëm. Punon me rolin service_role. */
+export function serviceRole() {
+  return createClient(local.url, local.secretKey, {
+    db: { schema: 'api' },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
 
 /** Regjistron një llogari sintetike. Klienti i kthyer është i kyçur me JWT të vërtetë. */
 export async function signUp() {

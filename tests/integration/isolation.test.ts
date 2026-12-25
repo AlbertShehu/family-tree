@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { beforeAll, describe, expect, test } from 'vitest';
+import { apiFunctions } from './api-functions';
 import { call, local, signUpWithProfile, visitor } from './helpers';
 
 type Account = Awaited<ReturnType<typeof signUpWithProfile>>;
@@ -58,19 +59,7 @@ describe('dyert e mbyllura', () => {
     expect(error?.code).toBe('PGRST202');
   });
 
-  test.each([
-    ['my_profile', {}],
-    ['complete_profile', { p_display_name: 'X', p_language: 'sq', p_confirms_age: true }],
-    ['update_display_name', { p_display_name: 'X' }],
-    ['update_language', { p_language: 'sq' }],
-    ['my_trees', {}],
-    ['create_tree', { p_name: 'X' }],
-    ['rename_tree', { p_tree_id: randomUUID(), p_name: 'X' }],
-    ['list_members', { p_tree_id: randomUUID() }],
-    ['leave_tree', { p_tree_id: randomUUID() }],
-    ['downgrade_self', { p_tree_id: randomUUID() }],
-    ['revoke_viewer', { p_tree_id: randomUUID(), p_user_id: randomUUID() }],
-  ])('vizitori pa hyrje nuk ekzekuton %s', async (name, args) => {
+  test.each(apiFunctions)('vizitori pa hyrje nuk ekzekuton %s', async (name, args) => {
     const { error } = await visitor().rpc(name, args);
     expect(error?.code).toBe('42501');
   });
