@@ -1,11 +1,22 @@
 {
   "app": {
     "name": "Family Tree",
-    "underConstruction": "Aplikacioni është në ndërtim e sipër."
+    "underConstruction": "Aplikacioni është në ndërtim e sipër.",
+    "loading": "Po ngarkohet…"
+  },
+  "auth": {
+    "login": {
+      "title": "Hyr",
+      "intro": "Regjistrimi dhe hyrja vijnë së shpejti."
+    },
+    "setPassword": {
+      "title": "Vendos fjalëkalimin",
+      "intro": "Emaili u konfirmua, por fjalëkalimi nuk u ruajt. Vendose për të vazhduar."
+    }
   },
   "home": {
     "title": "Mirë se erdhe",
-    "comingSoon": "Regjistrimi dhe hyrja vijnë së shpejti."
+    "comingSoon": "Profili dhe trungjet vijnë së shpejti."
   },
   "notFound": {
     "title": "Kjo faqe nuk ekziston",
