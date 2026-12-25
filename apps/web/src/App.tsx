@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, useRoutes } from 'react-router';
-import { ReloadProfileContext, useProfileState } from './lib/profile.ts';
+import { AccountContext, ReloadProfileContext, useProfileState } from './lib/profile.ts';
 import { HoldPagesContext, useSessionState } from './lib/session.ts';
 import { supabase } from './lib/supabase.ts';
 import { ProfileUnavailablePage } from './pages/profile-unavailable.tsx';
@@ -18,8 +18,8 @@ function Pages({ stage }: { stage: AppStage }) {
 }
 
 /** Lexon profilin dhe vendos nëse hapet aplikacioni apo "Plotëso profilin". */
-function SignedInPages() {
-  const { state, reload } = useProfileState();
+function SignedInPages({ email }: { email: string }) {
+  const { state, reload, setProfile } = useProfileState();
 
   if (state.status === 'loading') {
     return <Loading />;
@@ -29,10 +29,19 @@ function SignedInPages() {
     return <ProfileUnavailablePage error={state.error} onRetry={reload} />;
   }
 
+  const { profile } = state;
+  if (!profile) {
+    return (
+      <ReloadProfileContext value={reload}>
+        <Pages stage="needsProfile" />
+      </ReloadProfileContext>
+    );
+  }
+
   return (
-    <ReloadProfileContext value={reload}>
-      <Pages stage={state.profile ? 'signedIn' : 'needsProfile'} />
-    </ReloadProfileContext>
+    <AccountContext value={{ email, profile, setProfile }}>
+      <Pages stage="signedIn" />
+    </AccountContext>
   );
 }
 
@@ -49,7 +58,7 @@ function ConnectedApp({ client }: { client: Pick<SupabaseClient, 'auth'> }) {
       <BrowserRouter>
         {state.stage === 'signedIn' ? (
           // Me key, një llogari tjetër nuk sheh kurrë profilin e llogarisë së mëparshme
-          <SignedInPages key={state.userId} />
+          <SignedInPages key={state.userId} email={state.email ?? ''} />
         ) : (
           <Pages stage={state.stage} />
         )}

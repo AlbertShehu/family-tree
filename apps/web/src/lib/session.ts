@@ -33,6 +33,7 @@ export function sessionStage(session: Pick<Session, 'access_token'> | null): Ses
 export interface SessionState {
   stage: SessionStage;
   userId: string | null;
+  email: string | null;
 }
 
 type HoldPages = <T>(action: () => Promise<T>) => Promise<T>;
@@ -52,14 +53,20 @@ export function useSessionState(client: Pick<SupabaseClient, 'auth'>) {
     const next = latest.current;
     // Rifreskimi i token-it çdo orë nuk ndryshon asgjë te faqet
     setState((shown) =>
-      shown?.stage === next?.stage && shown?.userId === next?.userId ? shown : next,
+      shown?.stage === next?.stage && shown?.userId === next?.userId && shown?.email === next?.email
+        ? shown
+        : next,
     );
   }, []);
 
   useEffect(() => {
     // Thirret një herë në fillim, pastaj për çdo hyrje, dalje ose rifreskim, edhe nga një skedë tjetër
     const { data } = client.auth.onAuthStateChange((_event, session) => {
-      latest.current = { stage: sessionStage(session), userId: session?.user.id ?? null };
+      latest.current = {
+        stage: sessionStage(session),
+        userId: session?.user.id ?? null,
+        email: session?.user.email ?? null,
+      };
       if (!held.current) {
         showLatest();
       }

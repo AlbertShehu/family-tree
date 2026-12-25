@@ -3,17 +3,26 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, matchRoutes, useRoutes } from 'react-router';
 import { describe, expect, test } from 'vitest';
 import './i18n.ts';
+import { type Account, AccountContext } from './lib/profile.ts';
 import { type AppStage, routesFor } from './routes.tsx';
 
 function Pages({ stage }: { stage: AppStage }) {
   return useRoutes(routesFor(stage));
 }
 
+const agim: Account = {
+  email: 'agim@example.test',
+  profile: { displayName: 'Agim' },
+  setProfile: () => {},
+};
+
 const render = (stage: AppStage, path: string) =>
   renderToStaticMarkup(
-    <MemoryRouter initialEntries={[path]}>
-      <Pages stage={stage} />
-    </MemoryRouter>,
+    <AccountContext value={stage === 'signedIn' ? agim : null}>
+      <MemoryRouter initialEntries={[path]}>
+        <Pages stage={stage} />
+      </MemoryRouter>
+    </AccountContext>,
   );
 
 /** Titulli i faqes që shfaqet, ose adresa ku çon ridrejtimi. */
@@ -75,8 +84,10 @@ test.each<[AppStage, string, string]>([
   ['signedOut', '/', '→ /login'],
   ['signedOut', '/set-password', '→ /login'],
   ['signedOut', '/complete-profile', '→ /login'],
+  ['signedOut', '/profile', '→ /login'],
   ['signedOut', '/trees/1', '→ /login'],
   ['signedIn', '/', sq.home.title],
+  ['signedIn', '/profile', sq.profile.mine.title],
   ['signedIn', '/login', '→ /'],
   ['signedIn', '/register', '→ /'],
   ['signedIn', '/forgot-password', '→ /'],
@@ -94,4 +105,20 @@ test.each<[AppStage, string, boolean]>([
   ['signedIn', '/', true],
 ])('butoni "Dil" për %s te %s: %s', (stage, path, visible) => {
   expect(render(stage, path).includes(`>${sq.auth.logOut}</button>`)).toBe(visible);
+});
+
+test('emri lart djathtas çon te profili, vetëm kur aplikacioni është i hapur', () => {
+  const link = /<a [^>]*href="\/profile"[^>]*>Agim<\/a>/;
+
+  expect(render('signedIn', '/')).toMatch(link);
+  expect(render('needsProfile', '/complete-profile')).not.toContain('/profile"');
+  expect(render('needsPassword', '/set-password')).not.toContain('/profile"');
+});
+
+test('"Profili im" tregon emailin vetëm për lexim dhe emrin aktual te fusha', () => {
+  const html = render('signedIn', '/profile');
+
+  expect(html).toContain('agim@example.test');
+  expect(html).not.toMatch(/<input[^>]*agim@example.test/);
+  expect(html).toMatch(/<input[^>]*value="Agim"/);
 });

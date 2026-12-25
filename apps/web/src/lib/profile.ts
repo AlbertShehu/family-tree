@@ -35,6 +35,13 @@ export async function completeProfile(form: {
   return error && error !== 'errors.profile_exists' ? error : null;
 }
 
+export async function updateDisplayName(displayName: string): Promise<TranslationKey | null> {
+  const { error } = await callApi(
+    connectedSupabase().rpc('update_display_name', { p_display_name: displayName }),
+  );
+  return error ?? null;
+}
+
 export type ProfileState =
   | { status: 'loading' }
   | { status: 'failed'; error: TranslationKey }
@@ -52,10 +59,23 @@ export function useProfileState() {
 
   const reload = useCallback(async () => setState(toState(await readProfile())), []);
 
-  return { state, reload };
+  const setProfile = useCallback((profile: Profile) => setState({ status: 'ready', profile }), []);
+
+  return { state, reload, setProfile };
 }
 
 /** Lexon përsëri profilin pas një ndryshimi. */
 export const ReloadProfileContext = createContext<() => Promise<void>>(() => Promise.resolve());
 
 export const useReloadProfile = () => useContext(ReloadProfileContext);
+
+export interface Account {
+  email: string;
+  profile: Profile;
+  setProfile: (profile: Profile) => void;
+}
+
+/** Llogaria e kyçur me profil të plotësuar. Është null te faqet jashtë aplikacionit. */
+export const AccountContext = createContext<Account | null>(null);
+
+export const useAccount = () => useContext(AccountContext);

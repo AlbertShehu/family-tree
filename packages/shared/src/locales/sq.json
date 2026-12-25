@@ -76,6 +76,11 @@
       "ageHelp": "Nëse i ke mbushur 18 vjeç, shëno kutinë. Nëse jo, nuk mund ta përdorësh ende aplikacionin.",
       "submit": "Vazhdo"
     },
+    "mine": {
+      "title": "Profili im",
+      "submit": "Ruaj emrin",
+      "saved": "Emri u ruajt."
+    },
     "unavailable": {
       "title": "Profili nuk u ngarkua",
       "retry": "Provo përsëri"

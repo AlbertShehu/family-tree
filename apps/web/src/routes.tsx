@@ -7,6 +7,7 @@ import { ForgotPasswordPage } from './pages/forgot-password.tsx';
 import { HomePage } from './pages/home.tsx';
 import { LoginPage } from './pages/login.tsx';
 import { NotFoundPage } from './pages/not-found.tsx';
+import { ProfilePage } from './pages/profile.tsx';
 import { RegisterPage } from './pages/register.tsx';
 import { SetPasswordPage } from './pages/set-password.tsx';
 
@@ -35,6 +36,7 @@ const pages: Record<AppStage, RouteObject[]> = {
   ],
   signedIn: [
     { path: '/', element: <HomePage /> },
+    { path: '/profile', element: <ProfilePage /> },
     // Një link emaili hapet edhe kur shfletuesi është i kyçur me një llogari tjetër
     { path: '/auth/confirm', element: <ConfirmPage /> },
     { path: '/login', element: <Navigate to="/" replace /> },
