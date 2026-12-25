@@ -66,6 +66,26 @@
       "submit": "Ruaj fjalëkalimin"
     }
   },
+  "profile": {
+    "displayName": "Emri i shfaqur",
+    "displayNameHint": "E shohin vetëm anëtarët e trungjeve të tua. Emaili yt nuk u shfaqet.",
+    "complete": {
+      "title": "Plotëso profilin",
+      "intro": "Edhe një hap, pastaj hapet aplikacioni.",
+      "confirmsAge": "Deklaroj që jam të paktën 18 vjeç.",
+      "ageHelp": "Nëse i ke mbushur 18 vjeç, shëno kutinë. Nëse jo, nuk mund ta përdorësh ende aplikacionin.",
+      "submit": "Vazhdo"
+    },
+    "mine": {
+      "title": "Profili im",
+      "submit": "Ruaj emrin",
+      "saved": "Emri u ruajt."
+    },
+    "unavailable": {
+      "title": "Profili nuk u ngarkua",
+      "retry": "Provo përsëri"
+    }
+  },
   "home": {
     "title": "Mirë se erdhe",
     "comingSoon": "Profili dhe trungjet vijnë së shpejti."
@@ -93,7 +113,7 @@
       "invalid": "Zgjidh një gjuhë nga lista."
     },
     "age": {
-      "required": "Duhet të konfirmosh që je të paktën 18 vjeç."
+      "required": "Aplikacioni është vetëm për persona 18 vjeç e lart."
     },
     "treeName": {
       "required": "Shkruaj emrin e trungut.",

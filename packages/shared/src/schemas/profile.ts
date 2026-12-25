@@ -12,6 +12,8 @@ export const displayNameSchema = z
   .min(1, message('validation.displayName.required'))
   .max(DISPLAY_NAME_MAX, message('validation.displayName.tooLong'));
 
+export const displayNameFormSchema = z.object({ displayName: displayNameSchema });
+
 export const languageSchema = z.enum(languages, message('validation.language.invalid'));
 
 export const profileSchema = z.object({

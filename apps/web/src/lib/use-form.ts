@@ -6,14 +6,19 @@ type Schema<T> = Parameters<typeof validate<T>>[0];
 /**
  * Kontrollon formularin me skemën dhe pastaj ekzekuton veprimin.
  * Veprimi kthen çelësin e një gabimi, ose null kur gjithçka shkoi mirë.
+ * read duhet vetëm kur fushat nuk janë tekst, p.sh. për një kuti që shënohet.
  */
-export function useForm<T>(schema: Schema<T>, action: (data: T) => Promise<TranslationKey | null>) {
+export function useForm<T>(
+  schema: Schema<T>,
+  action: (data: T) => Promise<TranslationKey | null>,
+  read: (form: FormData) => unknown = Object.fromEntries,
+) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<TranslationKey | null>(null);
   const [pending, setPending] = useState(false);
 
   async function submit(form: HTMLFormElement) {
-    const result = validate(schema, Object.fromEntries(new FormData(form)));
+    const result = validate(schema, read(new FormData(form)));
     setErrors(result.errors ?? {});
     setFormError(null);
 
