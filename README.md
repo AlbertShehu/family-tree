@@ -97,6 +97,7 @@ npx supabase link --project-ref jonbdvtbbljylfjpeoiz
 npx supabase db push --remote --dry-run  # gjithmonë së pari
 npx supabase db push --remote
 ```
+
 Mos përdor kurrë `--include-seed`. Ai do të krijonte në cloud llogari me fjalëkalim publik.
 
 ## Siguria
