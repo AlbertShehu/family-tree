@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
+import { ButtonLink } from '../components/button-link.tsx';
 import { NewPasswordForm } from '../components/new-password-form.tsx';
 import { PageTitle } from '../components/page-title.tsx';
 import { TextLink } from '../components/text-link.tsx';
@@ -14,12 +15,9 @@ function InvalidLink({ type = 'signup' }: { type?: EmailLink['type'] | undefined
   return (
     <div className="mx-auto max-w-sm">
       <PageTitle title={t('auth.invalidLink.title')}>{t('auth.invalidLink.text')}</PageTitle>
-      <Link
-        to={type === 'recovery' ? '/forgot-password' : '/register'}
-        className="mt-6 flex h-12 items-center justify-center rounded-lg bg-emerald-800 font-semibold text-white hover:bg-emerald-900"
-      >
+      <ButtonLink to={type === 'recovery' ? '/forgot-password' : '/register'}>
         {t('auth.invalidLink.requestNew')}
-      </Link>
+      </ButtonLink>
       <TextLink
         text={
           type === 'recovery'

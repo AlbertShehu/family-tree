@@ -86,7 +86,9 @@ test.each<[AppStage, string, string]>([
   ['signedOut', '/complete-profile', '→ /login'],
   ['signedOut', '/profile', '→ /login'],
   ['signedOut', '/trees/1', '→ /login'],
-  ['signedIn', '/', sq.home.title],
+  ['signedOut', '/trees/1/rename', '→ /login'],
+  ['signedIn', '/', sq.trees.title],
+  ['signedIn', '/trees/new', sq.trees.new.title],
   ['signedIn', '/profile', sq.profile.mine.title],
   ['signedIn', '/login', '→ /'],
   ['signedIn', '/register', '→ /'],
@@ -96,6 +98,13 @@ test.each<[AppStage, string, string]>([
   ['signedIn', '/nuk-ekziston', sq.notFound.title],
 ])('%s te %s: %s', (stage, path, expected) => {
   expect(open(stage, path)).toBe(expected);
+});
+
+test.each(['/trees/1', '/trees/1/rename'])('%s lexon trungun para se të tregojë diçka', (path) => {
+  const html = render('signedIn', path);
+
+  expect(html).toContain(sq.app.loading);
+  expect(html).not.toMatch(/<h1|<form/);
 });
 
 test.each<[AppStage, string, boolean]>([

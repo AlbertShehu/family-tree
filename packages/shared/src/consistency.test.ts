@@ -75,4 +75,10 @@ describe('përputhja me databazën', () => {
     const check = /check \(language in \(([^)]+)\)\)/.exec(migrations);
     expect(check?.[1]).toBe(shared.languages.map((language) => `'${language}'`).join(', '));
   });
+
+  test('çdo rol i CHECK constraint-it ka një emër në shqip', () => {
+    const check = /check \(role in \(([^)]+)\)\)/.exec(migrations);
+    const names = Object.keys(sq.roles).map((role) => `'${role}'`);
+    expect(check?.[1]).toBe(names.join(', '));
+  });
 });
