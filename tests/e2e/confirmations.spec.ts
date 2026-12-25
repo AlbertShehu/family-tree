@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import sq from '@family-tree/shared/locales/sq.json';
-import { createFamily, expectTitle, listMembers, recordApiCalls, test } from './helpers';
+import { createFamily, expectTitle, follow, listMembers, recordApiCalls, test } from './helpers';
 
 const { remove, becomeViewer, leave } = sq.members;
 
@@ -29,7 +29,7 @@ for (const { texts, path } of [
     await expect(button).toBeVisible();
     await page.waitForLoadState('networkidle');
 
-    await page.getByRole('link', { name: sq.app.cancel }).click();
+    await follow(page, sq.app.cancel);
     await expectTitle(page, sq.members.title);
 
     expect([...new Set(calls)].sort()).toEqual(['list_members', 'my_profile', 'my_trees']);

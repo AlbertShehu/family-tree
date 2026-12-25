@@ -1,48 +1,87 @@
-import { type BrowserContext, expect, type Page, test as base } from '@playwright/test';
+import {
+  type BrowserContext,
+  type ConsoleMessage,
+  expect,
+  type Page,
+  test as base,
+} from '@playwright/test';
 import sq from '@family-tree/shared/locales/sq.json';
 import {
   call,
   type Client,
   createAccountWithProfile,
+  local,
   prepareWithSql,
 } from '../integration/helpers';
 
-type Account = Awaited<ReturnType<typeof createAccountWithProfile>>;
-
-interface Fixtures {
-  /** Hyn me një llogari në një shfletues të veçantë, si një pajisje më vete. */
-  openAs: (account: Pick<Account, 'email' | 'password'>) => Promise<Page>;
+interface Credentials {
+  email: string;
+  password: string;
 }
 
+interface Fixtures {
+  /** Hap një shfletues bosh, si një pajisje më vete. */
+  openDevice: () => Promise<Page>;
+  /** Hap një pajisje dhe hyn me këtë llogari. */
+  openAs: (account: Credentials) => Promise<Page>;
+}
+
+/**
+ * Një kërkesë e refuzuar nga Supabase del vetë te konsola, edhe kur faqja e tregon gabimin
+ * siç duhet. Një skedar i aplikacionit që mungon mbetet gabim.
+ */
+const isApiFailure = (message: ConsoleMessage) =>
+  message.text().startsWith('Failed to load resource') &&
+  message.location().url.startsWith(local.url);
+
 export const test = base.extend<Fixtures>({
-  openAs: async ({ browser }, use) => {
+  openDevice: async ({ browser }, use) => {
     const contexts: BrowserContext[] = [];
     const problems: string[] = [];
 
-    await use(async ({ email, password }) => {
+    await use(async () => {
       const context = await browser.newContext();
       contexts.push(context);
 
       const page = await context.newPage();
       page.on('pageerror', (error) => problems.push(error.message));
       page.on('console', (message) => {
-        if (['error', 'warning'].includes(message.type())) {
+        if (['error', 'warning'].includes(message.type()) && !isApiFailure(message)) {
           problems.push(message.text());
         }
       });
-
-      await page.goto('/login');
-      await page.getByLabel(sq.auth.email).fill(email);
-      await page.getByLabel(sq.auth.password).fill(password);
-      await page.getByRole('button', { name: sq.auth.login.submit }).click();
-      await expectTitle(page, sq.trees.title);
       return page;
     });
 
     await Promise.all(contexts.map((context) => context.close()));
     expect(problems, 'gabime te konsola e shfletuesit').toEqual([]);
   },
+
+  openAs: async ({ openDevice }, use) => {
+    await use(async (account) => {
+      const page = await openDevice();
+      await page.goto('/login');
+      await logIn(page, account);
+      await expectTitle(page, sq.trees.title);
+      return page;
+    });
+  },
 });
+
+export async function logIn(page: Page, { email, password }: Credentials) {
+  await field(page, sq.auth.email).fill(email);
+  await field(page, sq.auth.password).fill(password);
+  await press(page, sq.auth.login.submit);
+}
+
+// exact, sepse "Fjalëkalimi" gjendet edhe te "Përsërite fjalëkalimin"
+export const field = (page: Page, label: string) => page.getByLabel(label, { exact: true });
+
+export const press = (page: Page, name: string) =>
+  page.getByRole('button', { name, exact: true }).click();
+
+export const follow = (page: Page, name: string) =>
+  page.getByRole('link', { name, exact: true }).click();
 
 export const expectTitle = (page: Page, title: string) =>
   expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
