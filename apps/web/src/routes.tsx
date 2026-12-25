@@ -9,7 +9,9 @@ import { NewTreePage } from './pages/new-tree.tsx';
 import { NotFoundPage } from './pages/not-found.tsx';
 import { ProfilePage } from './pages/profile.tsx';
 import { RegisterPage } from './pages/register.tsx';
+import { RenameTreePage } from './pages/rename-tree.tsx';
 import { SetPasswordPage } from './pages/set-password.tsx';
+import { TreePage } from './pages/tree.tsx';
 import { TreesPage } from './pages/trees.tsx';
 
 /** Gjendjet e hyrjes, dhe needsProfile: hyri me fjalëkalim, por nuk e ka plotësuar profilin. */
@@ -38,6 +40,8 @@ const pages: Record<AppStage, RouteObject[]> = {
   signedIn: [
     { path: '/', element: <TreesPage /> },
     { path: '/trees/new', element: <NewTreePage /> },
+    { path: '/trees/:id', element: <TreePage /> },
+    { path: '/trees/:id/rename', element: <RenameTreePage /> },
     { path: '/profile', element: <ProfilePage /> },
     // Një link emaili hapet edhe kur shfletuesi është i kyçur me një llogari tjetër
     { path: '/auth/confirm', element: <ConfirmPage /> },

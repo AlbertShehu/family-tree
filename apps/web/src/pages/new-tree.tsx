@@ -13,9 +13,9 @@ export function NewTreePage() {
 
   // Kufirin e trungjeve e njeh vetëm databaza (P-09). Kur arrihet, ajo kthen owner_limit.
   const { errors, formError, pending, onSubmit } = useForm(treeSchema, async ({ name }) => {
-    const { error } = await createTree(name);
+    const { data: id, error } = await createTree(name);
     if (!error) {
-      void navigate('/', { replace: true });
+      void navigate(`/trees/${id}`, { replace: true });
     }
     return error ?? null;
   });

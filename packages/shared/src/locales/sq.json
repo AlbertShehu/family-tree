@@ -113,6 +113,18 @@
     "create": "Krijo një trung",
     "pendingDeletion": "Fshihet më {{date}}. Vetëm për lexim.",
     "name": "Emri i trungut",
+    "unavailable": "Trungu nuk u hap",
+    "yourRole": {
+      "OWNER": "Je pronar i këtij trungu.",
+      "VIEWER": "Je shikues i këtij trungu."
+    },
+    "comingSoon": "Personat dhe lidhjet familjare vijnë në fazën tjetër.",
+    "rename": {
+      "open": "Ndrysho emrin",
+      "title": "Ndrysho emrin e trungut",
+      "nameHint": "Emri i ri u shfaqet të gjithë anëtarëve.",
+      "submit": "Ruaj emrin"
+    },
     "new": {
       "title": "Krijo një trung",
       "nameHint": "E shohin vetëm anëtarët e trungut. Mund ta ndryshosh më vonë.",
