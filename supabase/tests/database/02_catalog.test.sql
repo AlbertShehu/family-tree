@@ -105,6 +105,7 @@ select is(
     'api.revoke_viewer(uuid,uuid)',
     'api.update_display_name(text)',
     'api.update_language(text)',
+    'app.my_owned_tree_ids()',
     'app.my_tree_ids()'
   ],
   'authenticated ekzekuton vetëm funksionet e miratuara'
