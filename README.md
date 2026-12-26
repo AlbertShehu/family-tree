@@ -4,7 +4,7 @@ Aplikacion privat për ruajtjen e historisë familjare ndër breza. Modeli i të
 
 ## Gjendja
 
-Faza 1 është në punë. Lokalisht punojnë llogaritë, profili, trungjet dhe anëtarët, me testet e tyre. Në cloud, aplikacioni tregon ende "në ndërtim e sipër" dhe regjistrimet janë të mbyllura, derisa të përfundojë deploy-i i kësaj faze.
+Faza 1 është e ndërtuar: llogaritë, profili, trungjet dhe anëtarët punojnë lokalisht dhe në cloud, me testet e tyre. Regjistrimet në cloud janë të mbyllura, dhe aty ka vetëm llogari prove. Personat dhe lidhjet familjare vijnë në Fazën 2A.
 
 ## Teknologjitë
 
@@ -125,7 +125,10 @@ Këto vlera vendosen me dorë te **Authentication** në panel dhe kontrollohen m
 | `otp_length`              | 10                                              |
 | `max_frequency`           | 60 sekonda                                      |
 | `site_url`                | `https://family-tree-web.shehus722.workers.dev` |
-| `enable_signup`           | `false`, derisa të vijë CAPTCHA                 |
+| `enable_signup`           | `false`. Hapet vetëm për prova                  |
+| `captcha`                 | `true`, Turnstile                               |
+
+CAPTCHA ndizet te **Attack Protection**. Secret key i Turnstile kalon nga paneli i Cloudflare direkt në atë të Supabase dhe nuk ruhet askund tjetër. Widget-i `family-tree-dev` pranon vetëm adresën tonë publike. Turnstile ngec kur DevTools është i hapur, prandaj hyrja në cloud provohet me DevTools të mbyllur.
 
 ### Emailet në cloud
 
