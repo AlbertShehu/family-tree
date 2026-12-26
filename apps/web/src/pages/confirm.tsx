@@ -52,7 +52,7 @@ export function ConfirmPage() {
     return <InvalidLink type={rejectedLink?.type} />;
   }
 
-  async function finish(openedLink: EmailLink, password: string) {
+  async function finish(openedLink: EmailLink, password: string, captchaToken?: string) {
     const linkError = await openEmailLink(openedLink);
     if (linkError === 'invalidLink') {
       clearLinkFromAddress();
@@ -65,7 +65,7 @@ export function ConfirmPage() {
 
     clearLinkFromAddress();
     // Nëse kjo dështon, sesioni mbetet "otp" dhe hapet "Vendos fjalëkalimin"
-    const passwordError = await savePassword(password);
+    const passwordError = await savePassword(password, captchaToken);
     if (!passwordError) {
       void navigate('/', { replace: true });
     }
@@ -79,7 +79,7 @@ export function ConfirmPage() {
       <PageTitle title={t(`${texts}.title`)}>{t(`${texts}.intro`)}</PageTitle>
       <NewPasswordForm
         submitLabel={t(`${texts}.submit`)}
-        onSave={(password) => holdPages(() => finish(link, password))}
+        onSave={(password, captchaToken) => holdPages(() => finish(link, password, captchaToken))}
       />
     </div>
   );

@@ -1,6 +1,7 @@
 import { signInSchema } from '@family-tree/shared';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { useCaptcha } from '../components/captcha.tsx';
 import { Field, FormError, SubmitButton } from '../components/form.tsx';
 import { PageTitle } from '../components/page-title.tsx';
 import { TextLink } from '../components/text-link.tsx';
@@ -9,9 +10,10 @@ import { useForm } from '../lib/use-form.ts';
 
 export function LoginPage() {
   const { t } = useTranslation();
+  const { captcha, withCaptcha } = useCaptcha();
   // Pas hyrjes, faqja ndryshon vetë: gjendja bëhet "signedIn"
   const { errors, formError, pending, onSubmit } = useForm(signInSchema, ({ email, password }) =>
-    logIn(email, password),
+    withCaptcha((token) => logIn(email, password, token)),
   );
 
   return (
@@ -40,6 +42,7 @@ export function LoginPage() {
           label={t('auth.password')}
           error={errors.password}
         />
+        {captcha}
         <SubmitButton pending={pending}>{t('auth.login.submit')}</SubmitButton>
       </form>
       <p className="mt-5">

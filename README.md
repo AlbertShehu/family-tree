@@ -66,6 +66,8 @@ npm run build --workspace=apps/web  # krijon apps/web/dist
 
 Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web/.env.example`. Pa to, faqja tregon vetëm që aplikacioni është në ndërtim. Vlerat lokale i jep `npx supabase status`: `Project URL` dhe `Publishable`.
 
+`VITE_TURNSTILE_SITE_KEY` ndez kontrollin CAPTCHA te hyrja, regjistrimi dhe fjalëkalimi i ri. Lokalisht mbetet bosh, dhe kontrolli është i fikur. Testet në shfletues përdorin një Turnstile të rremë dhe dështojnë kur një kërkesë e mbrojtur nuk ka token të ri.
+
 ## Komandat
 
 - `npm run lint`: kontrollon kodin me ESLint

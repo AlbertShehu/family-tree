@@ -2,6 +2,7 @@ import { emailFormSchema, type TranslationKey } from '@family-tree/shared';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 import { useForm } from '../lib/use-form.ts';
+import { useCaptcha } from './captcha.tsx';
 import { CheckEmail, type SentEmail } from './check-email.tsx';
 import { Field, FormError, SubmitButton } from './form.tsx';
 import { PageTitle } from './page-title.tsx';
@@ -13,7 +14,7 @@ interface EmailRequestProps {
   submitLabel: string;
   logInText: string;
   sentText: 'auth.checkEmail.sent' | 'auth.forgotPassword.sent';
-  request: (email: string) => Promise<TranslationKey | null>;
+  request: (email: string, captchaToken?: string) => Promise<TranslationKey | null>;
 }
 
 function EmailForm({
@@ -25,8 +26,9 @@ function EmailForm({
   onSent,
 }: Omit<EmailRequestProps, 'sentText'> & { onSent: (email: string) => void }) {
   const { t } = useTranslation();
+  const { captcha, withCaptcha } = useCaptcha();
   const { errors, formError, pending, onSubmit } = useForm(emailFormSchema, async ({ email }) => {
-    const error = await request(email);
+    const error = await withCaptcha((token) => request(email, token));
     if (!error) {
       onSent(email);
     }
@@ -45,6 +47,7 @@ function EmailForm({
           label={t('auth.email')}
           error={errors.email}
         />
+        {captcha}
         <SubmitButton pending={pending}>{submitLabel}</SubmitButton>
       </form>
       <TextLink text={logInText} to="/login">
@@ -76,8 +79,8 @@ export function EmailRequest({ sentText, ...form }: EmailRequestProps) {
       sent={sent}
       sentText={sentText}
       changeAddressTo={pathname}
-      onResend={async () => {
-        const error = await form.request(sent.email);
+      onResend={async (captchaToken) => {
+        const error = await form.request(sent.email, captchaToken);
         if (!error) {
           void navigate(pathname, { replace: true, state: { ...sent, at: Date.now() } });
         }

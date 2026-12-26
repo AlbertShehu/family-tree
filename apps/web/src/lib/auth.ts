@@ -16,17 +16,19 @@ function emailRequestError(error: AuthError | null): TranslationKey | null {
   return error.status === 500 ? 'errors.email_not_sent' : authErrorKey(error);
 }
 
-export async function requestSignUp(email: string) {
+export async function requestSignUp(email: string, captchaToken?: string) {
   // Jo signUp: ai do të ruante fjalëkalimin e atij që e regjistron i pari emailin
   const { error } = await connectedSupabase().auth.signInWithOtp({
     email,
-    options: { shouldCreateUser: true },
+    options: { shouldCreateUser: true, captchaToken },
   });
   return emailRequestError(error);
 }
 
-export async function requestPasswordReset(email: string) {
-  const { error } = await connectedSupabase().auth.resetPasswordForEmail(email);
+export async function requestPasswordReset(email: string, captchaToken?: string) {
+  const { error } = await connectedSupabase().auth.resetPasswordForEmail(email, {
+    captchaToken,
+  });
   return emailRequestError(error);
 }
 
@@ -43,8 +45,16 @@ export async function openEmailLink({
   return error.code === 'otp_expired' ? 'invalidLink' : authErrorKey(error);
 }
 
-export async function logIn(email: string, password: string): Promise<TranslationKey | null> {
-  const { error } = await connectedSupabase().auth.signInWithPassword({ email, password });
+export async function logIn(
+  email: string,
+  password: string,
+  captchaToken?: string,
+): Promise<TranslationKey | null> {
+  const { error } = await connectedSupabase().auth.signInWithPassword({
+    email,
+    password,
+    options: { captchaToken },
+  });
   return error && authErrorKey(error);
 }
 
@@ -57,7 +67,10 @@ export async function logOut() {
 }
 
 /** Ruan fjalëkalimin dhe hyn me të, sepse vetëm një sesion "password" e hap aplikacionin. */
-export async function savePassword(password: string): Promise<TranslationKey | null> {
+export async function savePassword(
+  password: string,
+  captchaToken?: string,
+): Promise<TranslationKey | null> {
   const { auth } = connectedSupabase();
 
   const { data } = await auth.getSession();
@@ -73,7 +86,7 @@ export async function savePassword(password: string): Promise<TranslationKey | n
     return authErrorKey(update.error);
   }
 
-  const signInError = await logIn(email, password);
+  const signInError = await logIn(email, password, captchaToken);
   if (signInError) {
     return signInError;
   }

@@ -3,6 +3,7 @@ import { expect, type Page } from '@playwright/test';
 import sq from '@family-tree/shared/locales/sq.json';
 import { call, createAccountWithProfile } from '../integration/helpers';
 import { emailsTo } from '../integration/mailpit';
+import { blockTurnstile, failTurnstile } from './captcha';
 import { expectTitle, field, follow, logIn, press, test } from './helpers';
 
 const newEmail = () => `test-${randomUUID()}@example.test`;
@@ -112,4 +113,53 @@ test('llogaria e dytë në të njëjtin shfletues nuk sheh asgjë nga e para', a
   await page.goto(treePath);
   await expectTitle(page, sq.trees.unavailable);
   await expect(page.getByText('Agim')).toHaveCount(0);
+});
+
+test('"Dërgo përsëri" kërkon një email të ri', async ({ openDevice }) => {
+  const page = await openDevice();
+  await page.clock.install();
+  await page.goto('/register');
+  await requestLink(page, newEmail(), sq.auth.register.submit);
+
+  await page.clock.fastForward('01:01');
+  const resent = page.waitForRequest(/\/auth\/v1\/otp/);
+  await press(page, sq.auth.checkEmail.resend);
+  await resent;
+  await expect(page.getByRole('button', { name: /Dërgoje përsëri pas \d+/ })).toBeVisible();
+});
+
+test('kur Turnstile bllokohet, hyrja nuk dërgohet, dhe prova tjetër punon', async ({
+  openDevice,
+}) => {
+  const agim = await createAccountWithProfile('Agim');
+  const page = await openDevice();
+  const unblock = await blockTurnstile(page);
+  let logins = 0;
+  page.on('request', (request) => {
+    logins += Number(request.url().includes('grant_type=password'));
+  });
+
+  await page.goto('/login');
+  await logIn(page, agim);
+  await expect(page.getByRole('alert')).toContainText(sq.errors.captcha_unavailable);
+  expect(logins).toBe(0);
+
+  await unblock();
+  await press(page, sq.auth.login.submit);
+  await expectTitle(page, sq.trees.title);
+});
+
+test('kur kontrolli nuk kalon, linku i emailit nuk harxhohet', async ({ openDevice }) => {
+  const page = await openDevice();
+  const password = newPassword();
+  await page.goto('/register');
+  await page.goto(await requestLink(page, newEmail(), sq.auth.register.submit));
+
+  await failTurnstile(page, true);
+  await saveNewPassword(page, password, sq.auth.confirm.submit);
+  await expect(page.getByRole('alert')).toContainText(sq.errors.captcha_failed);
+
+  await failTurnstile(page, false);
+  await press(page, sq.auth.confirm.submit);
+  await expectTitle(page, sq.profile.complete.title);
 });

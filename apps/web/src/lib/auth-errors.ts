@@ -15,6 +15,8 @@ export function authErrorKey({ name, code, status }: AuthFailure): TranslationKe
     case 'invalid_credentials':
     case 'email_not_confirmed':
       return 'errors.wrong_credentials';
+    case 'captcha_failed':
+      return 'errors.captcha_failed';
     case 'signup_disabled':
       return 'errors.signup_disabled';
     case 'weak_password':

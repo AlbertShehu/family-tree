@@ -1,17 +1,20 @@
 import { setPasswordSchema, type TranslationKey } from '@family-tree/shared';
 import { useTranslation } from 'react-i18next';
 import { useForm } from '../lib/use-form.ts';
+import { useCaptcha } from './captcha.tsx';
 import { Field, FormError, SubmitButton } from './form.tsx';
 
 interface NewPasswordFormProps {
   submitLabel: string;
-  onSave: (password: string) => Promise<TranslationKey | null>;
+  /** Token-i duhet për hyrjen që bëhet menjëherë pas ruajtjes. */
+  onSave: (password: string, captchaToken?: string) => Promise<TranslationKey | null>;
 }
 
 export function NewPasswordForm({ submitLabel, onSave }: NewPasswordFormProps) {
   const { t } = useTranslation();
+  const { captcha, withCaptcha } = useCaptcha();
   const { errors, formError, pending, onSubmit } = useForm(setPasswordSchema, ({ password }) =>
-    onSave(password),
+    withCaptcha((token) => onSave(password, token)),
   );
 
   return (
@@ -32,6 +35,7 @@ export function NewPasswordForm({ submitLabel, onSave }: NewPasswordFormProps) {
         label={t('auth.passwordConfirmation')}
         error={errors.passwordConfirmation}
       />
+      {captcha}
       <SubmitButton pending={pending}>{submitLabel}</SubmitButton>
     </form>
   );

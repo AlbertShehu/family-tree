@@ -205,6 +205,8 @@
     "too_many_requests": "Ke bërë shumë kërkesa. Prit pak minuta dhe provo përsëri.",
     "signup_disabled": "Regjistrimet janë të mbyllura për momentin.",
     "wrong_credentials": "Emaili ose fjalëkalimi nuk është i saktë.",
+    "captcha_failed": "Kontrolli i sigurisë nuk kaloi. Provo përsëri.",
+    "captcha_unavailable": "Kontrolli i sigurisë nuk u ngarkua. Kontrollo internetin ose bllokuesin e reklamave dhe provo përsëri.",
     "weak_password": "Ky fjalëkalim nuk pranohet. Zgjidh një më të fortë.",
     "unknown": "Diçka shkoi keq. Provo përsëri."
   }

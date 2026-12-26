@@ -38,6 +38,8 @@ export default async function globalSetup() {
   // Këto kanë përparësi ndaj apps/web/.env.local
   process.env.VITE_SUPABASE_URL = local.url;
   process.env.VITE_SUPABASE_PUBLISHABLE_KEY = local.publishableKey;
+  // Ndez kontrollin CAPTCHA te faqja. Skriptin e Turnstile e zëvendëson captcha.ts.
+  process.env.VITE_TURNSTILE_SITE_KEY = 'site-key-prove';
 
   const app = {
     root: join(__dirname, '../../apps/web'),

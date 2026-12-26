@@ -2,6 +2,7 @@ import type { TranslationKey } from '@family-tree/shared';
 import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { RESEND_SECONDS } from '../lib/auth.ts';
+import { useCaptcha } from './captcha.tsx';
 import { FormError } from './form.tsx';
 import { PageTitle } from './page-title.tsx';
 import { TextLink } from './text-link.tsx';
@@ -30,11 +31,12 @@ interface CheckEmailProps {
   sent: SentEmail;
   sentText: 'auth.checkEmail.sent' | 'auth.forgotPassword.sent';
   changeAddressTo: string;
-  onResend: () => Promise<TranslationKey | null>;
+  onResend: (captchaToken?: string) => Promise<TranslationKey | null>;
 }
 
 export function CheckEmail({ sent, sentText, changeAddressTo, onResend }: CheckEmailProps) {
   const { t } = useTranslation();
+  const { captcha, withCaptcha } = useCaptcha();
   const seconds = useCountdown(sent.at);
   const [error, setError] = useState<TranslationKey | null>(null);
   const [pending, setPending] = useState(false);
@@ -42,7 +44,7 @@ export function CheckEmail({ sent, sentText, changeAddressTo, onResend }: CheckE
   async function resend() {
     setPending(true);
     try {
-      setError(await onResend());
+      setError(await withCaptcha(onResend));
     } catch {
       setError('errors.unknown');
     } finally {
@@ -62,6 +64,7 @@ export function CheckEmail({ sent, sentText, changeAddressTo, onResend }: CheckE
       <p className="mt-4 text-stone-600">{t('auth.checkEmail.notArrived')}</p>
       <div className="mt-5 space-y-5">
         <FormError error={error} />
+        {captcha}
         <button
           type="button"
           disabled={pending || seconds > 0}
