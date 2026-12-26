@@ -2,6 +2,7 @@ import { connect } from 'node:net';
 import { join } from 'node:path';
 import { build, preview } from 'vite';
 import { local } from '../integration/helpers';
+import { readHeaders } from './headers';
 
 // Linket e emaileve çojnë te kjo adresë (site_url te supabase/config.jsonc)
 const PORT = 5173;
@@ -48,7 +49,10 @@ export default async function globalSetup() {
     build: { outDir: join(__dirname, 'dist'), emptyOutDir: true },
   };
   await build(app);
-  const server = await preview({ ...app, preview: { port: PORT, strictPort: true } });
+  const server = await preview({
+    ...app,
+    preview: { port: PORT, strictPort: true, headers: readHeaders() },
+  });
 
   return () => server.close();
 }

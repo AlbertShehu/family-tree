@@ -95,6 +95,10 @@ Dega `main` është e mbrojtur. Ndryshimet hyjnë vetëm përmes pull request-it
 
 Konfigurimi është te `apps/web/wrangler.jsonc`.
 
+Header-at e sigurisë, bashkë me CSP-në, janë te `apps/web/public/_headers`. CSP-ja lejon vetëm skedarët tanë, projektin tonë në Supabase dhe Turnstile, prandaj çdo shërbim i ri duhet shtuar aty. Testet në shfletues ekzekutohen me të njëjtën CSP dhe dështojnë kur ajo bllokon diçka. Për t'i parë siç i dërgon Cloudflare: `npx wrangler dev` te `apps/web`, pas build-it.
+
+Variablat e build-it vendosen te Cloudflare, me të njëjtët emra si te `apps/web/.env.example`. Vlerat `VITE_` përfundojnë në shfletues, prandaj aty shkojnë vetëm URL-ja e Supabase, publishable key dhe site key i Turnstile. Asnjë secret key.
+
 ## Migrimet në cloud
 
 Projekti në cloud është `family-tree-dev` (Frankfurt). Databaza në cloud ndryshon vetëm përmes migrimeve në këtë repo, kurrë me dorë në panel.
