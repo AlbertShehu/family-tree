@@ -66,6 +66,8 @@ npm run build --workspace=apps/web  # krijon apps/web/dist
 
 Variablat e mjedisit shkojnë te `apps/web/.env.local`. Emrat janë te `apps/web/.env.example`. Pa to, faqja tregon vetëm që aplikacioni është në ndërtim. Vlerat lokale i jep `npx supabase status`: `Project URL` dhe `Publishable`.
 
+`VITE_TURNSTILE_SITE_KEY` ndez kontrollin CAPTCHA te hyrja, regjistrimi dhe fjalëkalimi i ri. Lokalisht mbetet bosh, dhe kontrolli është i fikur. Testet në shfletues përdorin një Turnstile të rremë dhe dështojnë kur një kërkesë e mbrojtur nuk ka token të ri.
+
 ## Komandat
 
 - `npm run lint`: kontrollon kodin me ESLint
@@ -92,6 +94,10 @@ Dega `main` është e mbrojtur. Ndryshimet hyjnë vetëm përmes pull request-it
 Çdo merge te `main` publikohet automatikisht te Cloudflare Workers: https://family-tree-web.shehus722.workers.dev
 
 Konfigurimi është te `apps/web/wrangler.jsonc`.
+
+Header-at e sigurisë, bashkë me CSP-në, janë te `apps/web/public/_headers`. CSP-ja lejon vetëm skedarët tanë, projektin tonë në Supabase dhe Turnstile, prandaj çdo shërbim i ri duhet shtuar aty. Testet në shfletues ekzekutohen me të njëjtën CSP dhe dështojnë kur ajo bllokon diçka. Për t'i parë siç i dërgon Cloudflare: `npx wrangler dev` te `apps/web`, pas build-it.
+
+Variablat e build-it vendosen te Cloudflare, me të njëjtët emra si te `apps/web/.env.example`. Vlerat `VITE_` përfundojnë në shfletues, prandaj aty shkojnë vetëm URL-ja e Supabase, publishable key dhe site key i Turnstile. Asnjë secret key.
 
 ## Migrimet në cloud
 

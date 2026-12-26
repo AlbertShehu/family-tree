@@ -6,6 +6,7 @@ import {
   test as base,
 } from '@playwright/test';
 import sq from '@family-tree/shared/locales/sq.json';
+import { checkCaptchaTokens, TURNSTILE_ORIGIN, useFakeTurnstile } from './captcha';
 import {
   call,
   type Client,
@@ -27,12 +28,12 @@ interface Fixtures {
 }
 
 /**
- * Një kërkesë e refuzuar nga Supabase del vetë te konsola, edhe kur faqja e tregon gabimin
- * siç duhet. Një skedar i aplikacionit që mungon mbetet gabim.
+ * Një kërkesë e refuzuar nga Supabase ose nga Turnstile del vetë te konsola, edhe kur faqja
+ * e tregon gabimin siç duhet. Një skedar i aplikacionit që mungon mbetet gabim.
  */
-const isApiFailure = (message: ConsoleMessage) =>
+const isServiceFailure = (message: ConsoleMessage) =>
   message.text().startsWith('Failed to load resource') &&
-  message.location().url.startsWith(local.url);
+  [local.url, TURNSTILE_ORIGIN].some((origin) => message.location().url.startsWith(origin));
 
 export const test = base.extend<Fixtures>({
   openDevice: async ({ browser }, use) => {
@@ -43,10 +44,13 @@ export const test = base.extend<Fixtures>({
       const context = await browser.newContext();
       contexts.push(context);
 
+      await useFakeTurnstile(context);
+
       const page = await context.newPage();
+      checkCaptchaTokens(page, (problem) => problems.push(problem));
       page.on('pageerror', (error) => problems.push(error.message));
       page.on('console', (message) => {
-        if (['error', 'warning'].includes(message.type()) && !isApiFailure(message)) {
+        if (['error', 'warning'].includes(message.type()) && !isServiceFailure(message)) {
           problems.push(message.text());
         }
       });
@@ -54,7 +58,7 @@ export const test = base.extend<Fixtures>({
     });
 
     await Promise.all(contexts.map((context) => context.close()));
-    expect(problems, 'gabime te konsola e shfletuesit').toEqual([]);
+    expect(problems, 'gabime te konsola ose kërkesa pa CAPTCHA').toEqual([]);
   },
 
   openAs: async ({ openDevice }, use) => {

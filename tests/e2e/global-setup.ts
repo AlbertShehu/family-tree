@@ -2,6 +2,7 @@ import { connect } from 'node:net';
 import { join } from 'node:path';
 import { build, preview } from 'vite';
 import { local } from '../integration/helpers';
+import { readHeaders } from './headers';
 
 // Linket e emaileve çojnë te kjo adresë (site_url te supabase/config.jsonc)
 const PORT = 5173;
@@ -38,6 +39,8 @@ export default async function globalSetup() {
   // Këto kanë përparësi ndaj apps/web/.env.local
   process.env.VITE_SUPABASE_URL = local.url;
   process.env.VITE_SUPABASE_PUBLISHABLE_KEY = local.publishableKey;
+  // Ndez kontrollin CAPTCHA te faqja. Skriptin e Turnstile e zëvendëson captcha.ts.
+  process.env.VITE_TURNSTILE_SITE_KEY = 'site-key-prove';
 
   const app = {
     root: join(__dirname, '../../apps/web'),
@@ -46,7 +49,10 @@ export default async function globalSetup() {
     build: { outDir: join(__dirname, 'dist'), emptyOutDir: true },
   };
   await build(app);
-  const server = await preview({ ...app, preview: { port: PORT, strictPort: true } });
+  const server = await preview({
+    ...app,
+    preview: { port: PORT, strictPort: true, headers: readHeaders() },
+  });
 
   return () => server.close();
 }
