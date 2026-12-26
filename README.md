@@ -4,7 +4,7 @@ Aplikacion privat për ruajtjen e historisë familjare ndër breza. Modeli i të
 
 ## Gjendja
 
-Faza 0: themelet e projektit janë ngritur. Aplikacioni web, databaza, testet, CI-ja dhe deploy-i funksionojnë. Funksionalitetet për përdoruesit vijnë nga Faza 1.
+Faza 1 është në punë. Lokalisht punojnë llogaritë, profili, trungjet dhe anëtarët, me testet e tyre. Në cloud, aplikacioni tregon ende "në ndërtim e sipër" dhe regjistrimet janë të mbyllura, derisa të përfundojë deploy-i i kësaj faze.
 
 ## Teknologjitë
 
@@ -19,7 +19,9 @@ Faza 0: themelet e projektit janë ngritur. Aplikacioni web, databaza, testet, C
 - `apps/web`: aplikacioni web
 - `apps/worker`: worker-i për emailet, fotot dhe punët në prapavijë
 - `packages/shared`: skemat e validimit, përkthimet dhe tipet e përbashkëta
-- `supabase`: migrimet, testet dhe konfigurimi i databazës - `tests/integration`: testet e integrimit përmes API-së
+- `supabase`: migrimet, testet dhe konfigurimi i databazës
+- `tests/integration`: testet e integrimit përmes API-së
+- `tests/e2e`: testet në shfletues me Playwright
 - `.github/workflows`: CI-ja
 
 ## Kërkesat
@@ -110,14 +112,29 @@ Mos përdor kurrë `--include-seed`. Ai do të krijonte në cloud llogari me fja
 
 Këto vlera vendosen me dorë te **Authentication** në panel dhe kontrollohen me `npx supabase config diff`, që vetëm lexon:
 
-| Vlera                     | Cloud                                                |
-| ------------------------- | ---------------------------------------------------- |
-| `enable_confirmations`    | `true`                                               |
-| `minimum_password_length` | 10                                                   |
-| `otp_length`              | 10                                                   |
-| `max_frequency`           | 60 sekonda                                           |
-| `site_url`                | `https://family-tree-web.shehus722.workers.dev`      |
-| `enable_signup`           | `false`, derisa të vijnë shabllonet tona dhe CAPTCHA |
+| Vlera                     | Cloud                                           |
+| ------------------------- | ----------------------------------------------- |
+| `enable_confirmations`    | `true`                                          |
+| `minimum_password_length` | 10                                              |
+| `otp_length`              | 10                                              |
+| `max_frequency`           | 60 sekonda                                      |
+| `site_url`                | `https://family-tree-web.shehus722.workers.dev` |
+| `enable_signup`           | `false`, derisa të vijë CAPTCHA                 |
+
+### Emailet në cloud
+
+Emailet e Auth dërgohen me SMTP përmes MailerSend. Vlerat vendosen me dorë te **Authentication**, **Emails**, **SMTP Settings**:
+
+| Vlera       | Cloud                                                    |
+| ----------- | -------------------------------------------------------- |
+| Host, porti | `smtp.mailersend.net`, 587                               |
+| Dërguesi    | Family Tree, `no-reply@` te domeni i provës              |
+| Përdoruesi  | `family-tree-auth` te MailerSend, vetëm për këtë projekt |
+| Fjalëkalimi | Vetëm në panelin e Supabase. Kur humb, krijohet i ri     |
+
+- Domeni i provës dërgon deri në 100 emaile, vetëm te dy marrës. Para se të ftohet dikush tjetër duhet domeni ynë.
+- Te domeni në MailerSend, çdo ndjekje qëndron e fikur. "Track clicks" i rishkruan linqet, dhe "Track content" ruan emailin bashkë me token-in.
+- Kur ndryshon një shabllon te `supabase/templates`, kopjohet me dorë te **Templates**, bashkë me subject-in: `confirmation.html` te "Confirm sign up", `recovery.html` te "Reset password" dhe `existing-account.html` te "Magic link". `config diff` i tregon subject-et. Përmbajtja kontrollohet me një email prove.
 
 ## Siguria
 
