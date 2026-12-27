@@ -56,7 +56,7 @@ select is_empty(
 
 -- 2. Parazgjedhjet dhe vlerat e fjalorit
 select results_eq(
-  $$ select gender, life_status, version from app.persons $$,
+  $$ select gender, life_status, version from app.persons where id = '00000000-0000-0000-0000-0000000000f1' $$,
   $$ values ('UNKNOWN', 'UNKNOWN', 1) $$,
   'Personi i ri ka gjini dhe status të panjohur, me version 1'
 );
@@ -134,10 +134,10 @@ select is(
 );
 
 -- 6. Versioni
-update app.persons set version = 50, last_name = 'Kola';
+update app.persons set version = 50, last_name = 'Kola' where id = '00000000-0000-0000-0000-0000000000f1';
 
 select is(
-  (select version from app.persons), 2,
+  (select version from app.persons where id = '00000000-0000-0000-0000-0000000000f1'), 2,
   'Versioni rritet me një, edhe kur dikush e vendos vetë'
 );
 
@@ -147,15 +147,16 @@ select set_config(
 );
 
 update app.persons
-set deleted_at = now(), delete_op_id = '00000000-0000-0000-0000-00000000d0aa';
+set deleted_at = now(), delete_op_id = '00000000-0000-0000-0000-00000000d0aa'
+where id = '00000000-0000-0000-0000-0000000000f1';
 
-update app.persons set deleted_at = null, delete_op_id = null;
+update app.persons set deleted_at = null, delete_op_id = null where id = '00000000-0000-0000-0000-0000000000f1';
 
 select results_eq(
   $$
     select operation, actor_type, op_id
     from audit.log
-    where table_name = 'persons'
+    where table_name = 'persons' and row_id = '00000000-0000-0000-0000-0000000000f1'
     order by at
   $$,
   $$
@@ -172,14 +173,14 @@ select is(
   (
     select array_agg((new ->> 'version')::int order by at)
     from audit.log
-    where table_name = 'persons'
+    where table_name = 'persons' and row_id = '00000000-0000-0000-0000-0000000000f1'
   ),
   array[1, 2, 3, 4],
   'Audit-i ruan versionin e çdo ndryshimi'
 );
 
 select is(
-  (select count(*)::int from audit.log where table_name = 'delete_operations'),
+  (select count(*)::int from audit.log where table_name = 'delete_operations' and row_id::text like '00000000-0000-0000-0000-00000000d0%'),
   2,
   'Operacionet e fshirjes regjistrohen në audit'
 );
