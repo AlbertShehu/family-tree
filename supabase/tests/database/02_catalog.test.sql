@@ -95,6 +95,7 @@ select is(
   ),
         array[
     'api.complete_profile(text,text,boolean)',
+        'api.create_person(uuid,text,text,text,text,text,text[],text,text,integer,integer,integer,boolean,text,integer,integer,integer,boolean,text,text,text)',
     'api.create_tree(text)',
     'api.downgrade_self(uuid)',
     'api.leave_tree(uuid)',
@@ -105,6 +106,7 @@ select is(
     'api.revoke_viewer(uuid,uuid)',
     'api.update_display_name(text)',
     'api.update_language(text)',
+        'api.update_person(uuid,uuid,integer,text,text,text,text,text,text[],text,text,integer,integer,integer,boolean,text,integer,integer,integer,boolean,text,text,text)',
     'app.is_certainly_adult(integer,integer,integer,boolean,date)',
     'app.my_owned_tree_ids()',
     'app.my_tree_ids()',
