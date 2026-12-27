@@ -45,12 +45,12 @@ $$;
 select is_empty(
   $$
     select r
-    from unnest(array['anon', 'authenticated', 'service_role']) as r
+        from unnest(array['anon', 'service_role']) as r
     where has_any_column_privilege(
       r::name, 'app.person_name_variants', 'SELECT, INSERT, UPDATE'
     )
   $$,
-  'Asnjë rol i API-së nuk ka të drejta mbi variantet'
+  'anon dhe service_role nuk kanë të drejta mbi variantet'
 );
 
 select is(

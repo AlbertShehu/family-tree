@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(8);
+select plan(9);
 
 -- Tabelat
 select is_empty(
@@ -105,8 +105,10 @@ select is(
     'api.revoke_viewer(uuid,uuid)',
     'api.update_display_name(text)',
     'api.update_language(text)',
+    'app.is_certainly_adult(integer,integer,integer,boolean,date)',
     'app.my_owned_tree_ids()',
-    'app.my_tree_ids()'
+    'app.my_tree_ids()',
+    'app.visible_person(uuid,uuid)'
   ],
   'authenticated ekzekuton vetëm funksionet e miratuara'
 );
@@ -127,6 +129,22 @@ select is_empty(
       )
   $$,
   'Çdo funksion SECURITY DEFINER ka search_path bosh dhe pronarin e duhur'
+);
+
+-- Maskimi (K-AR-3): leximet i marrin personat vetëm nga app.visible_person().
+-- Funksionet e shkrimit janë SECURITY DEFINER dhe volatile, prandaj nuk hyjnë këtu.
+select is_empty(
+  $$
+    select p.oid::regprocedure
+    from pg_proc as p
+    join pg_namespace as n on n.oid = p.pronamespace
+    where n.nspname in ('api', 'app', 'system', 'admin')
+      and has_function_privilege('authenticated', p.oid, 'EXECUTE')
+      and (not p.prosecdef or p.provolatile <> 'v')
+      and p.prosrc ~ 'app\.(persons|person_name_variants)\M'
+      and p.oid <> 'app.visible_person(uuid,uuid)'::regprocedure
+  $$,
+  'Asnjë funksion tjetër leximi nuk i prek direkt personat ose variantet'
 );
 
 select * from finish();
