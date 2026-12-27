@@ -68,15 +68,9 @@ select tree_id, id, first_name || '-v', created_by
 from app.persons;
 
 -- 1. Struktura
-select is_empty(
-  $$
-    select t
-    from unnest(
-      array['app.persons', 'app.person_name_variants', 'app.delete_operations']
-    ) as t
-    where has_any_column_privilege('authenticated', t, 'SELECT')
-  $$,
-  'authenticated nuk lexon ende asnjë nga tri tabelat'
+select ok(
+  not has_any_column_privilege('authenticated', 'app.delete_operations', 'SELECT'),
+  'authenticated nuk lexon ende operacionet e fshirjes'
 );
 
 select is(
@@ -104,7 +98,7 @@ select is_empty(
 );
 
 -- Vetëm për këtë test: zhduket me rollback
-grant select on app.persons, app.person_name_variants, app.delete_operations to authenticated;
+grant select on app.delete_operations to authenticated;
 
 -- Çfarë sheh përdoruesi i kyçur: personat | variantet | numri i operacioneve
 create function pg_temp.shoh()

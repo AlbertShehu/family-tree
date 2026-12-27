@@ -42,15 +42,16 @@ exception
 end;
 $$;
 
--- 1. Të drejtat: tabelat janë të mbyllura deri te hapi 2
+-- 1. Të drejtat: authenticated lexon vetëm personat, për app.visible_person()
 select is_empty(
   $$
     select t, r
     from unnest(array['app.persons', 'app.delete_operations']) as t
     cross join unnest(array['anon', 'authenticated', 'service_role']) as r
     where has_any_column_privilege(r::name, t, 'SELECT, INSERT, UPDATE')
+      and not (r = 'authenticated' and t = 'app.persons')
   $$,
-  'Asnjë rol i API-së nuk ka të drejta mbi personat dhe operacionet'
+  'Rolet e tjera të API-së nuk kanë të drejta mbi personat, dhe askush mbi operacionet'
 );
 
 -- 2. Parazgjedhjet dhe vlerat e fjalorit
