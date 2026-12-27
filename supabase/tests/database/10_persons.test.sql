@@ -42,7 +42,7 @@ exception
 end;
 $$;
 
--- 1. Të drejtat: tabelat janë të mbyllura deri te hapi 2-- 1. Të drejtat: authenticated lexon vetëm personat, për app.visible_person()
+-- 1. Të drejtat: authenticated lexon vetëm personat, për app.visible_person()
 select is_empty(
   $$
     select t, r

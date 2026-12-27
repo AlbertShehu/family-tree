@@ -45,7 +45,7 @@ $$;
 select is_empty(
   $$
     select r
-        from unnest(array['anon', 'service_role']) as r
+    from unnest(array['anon', 'service_role']) as r
     where has_any_column_privilege(
       r::name, 'app.person_name_variants', 'SELECT, INSERT, UPDATE'
     )
