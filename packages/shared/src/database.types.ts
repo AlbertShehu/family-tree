@@ -13,6 +13,32 @@ export type Database = {
         Args: { p_confirms_age: boolean; p_display_name: string; p_language: string };
         Returns: undefined;
       };
+      create_person: {
+        Args: {
+          p_biography: string;
+          p_birth_approximate: boolean;
+          p_birth_day: number;
+          p_birth_last_name: string;
+          p_birth_month: number;
+          p_birth_place: string;
+          p_birth_year: number;
+          p_death_approximate: boolean;
+          p_death_day: number;
+          p_death_month: number;
+          p_death_year: number;
+          p_father_name: string;
+          p_first_name: string;
+          p_gender: string;
+          p_last_name: string;
+          p_life_status: string;
+          p_llagap: string;
+          p_name_variants: string[];
+          p_notes: string;
+          p_personal_history: string;
+          p_tree_id: string;
+        };
+        Returns: string;
+      };
       create_tree: { Args: { p_name: string }; Returns: string };
       downgrade_self: { Args: { p_tree_id: string }; Returns: undefined };
       leave_tree: { Args: { p_tree_id: string }; Returns: undefined };
@@ -47,6 +73,34 @@ export type Database = {
       revoke_viewer: { Args: { p_tree_id: string; p_user_id: string }; Returns: undefined };
       update_display_name: { Args: { p_display_name: string }; Returns: undefined };
       update_language: { Args: { p_language: string }; Returns: undefined };
+      update_person: {
+        Args: {
+          p_biography: string;
+          p_birth_approximate: boolean;
+          p_birth_day: number;
+          p_birth_last_name: string;
+          p_birth_month: number;
+          p_birth_place: string;
+          p_birth_year: number;
+          p_death_approximate: boolean;
+          p_death_day: number;
+          p_death_month: number;
+          p_death_year: number;
+          p_father_name: string;
+          p_first_name: string;
+          p_gender: string;
+          p_last_name: string;
+          p_life_status: string;
+          p_llagap: string;
+          p_name_variants: string[];
+          p_notes: string;
+          p_person_id: string;
+          p_personal_history: string;
+          p_tree_id: string;
+          p_version: number;
+        };
+        Returns: number;
+      };
     };
     Enums: {
       [_ in never]: never;

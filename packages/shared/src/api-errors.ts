@@ -16,6 +16,14 @@ export const apiErrorCodes = [
   'last_owner',
   'member_not_found',
   'target_is_owner',
+  'person_not_found',
+  'person_in_trash',
+  'person_restricted',
+  'version_conflict',
+  'invalid_person_name',
+  'invalid_person_date',
+  'invalid_person_data',
+  'too_many_variants',
   'busy_retry',
 ] as const;
 
