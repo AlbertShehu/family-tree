@@ -71,6 +71,10 @@ export type Database = {
       };
       rename_tree: { Args: { p_name: string; p_tree_id: string }; Returns: undefined };
       revoke_viewer: { Args: { p_tree_id: string; p_user_id: string }; Returns: undefined };
+      set_restricted: {
+        Args: { p_person_id: string; p_restricted: boolean; p_tree_id: string };
+        Returns: number;
+      };
       update_display_name: { Args: { p_display_name: string }; Returns: undefined };
       update_language: { Args: { p_language: string }; Returns: undefined };
       update_person: {

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { personForm } from './person-form';
 
 /** Të gjitha funksionet e api, me argumente të vlefshme. Çdo funksion i ri shtohet këtu. */
 export const apiFunctions: [name: string, args: Record<string, unknown>][] = [
@@ -13,4 +14,10 @@ export const apiFunctions: [name: string, args: Record<string, unknown>][] = [
   ['leave_tree', { p_tree_id: randomUUID() }],
   ['downgrade_self', { p_tree_id: randomUUID() }],
   ['revoke_viewer', { p_tree_id: randomUUID(), p_user_id: randomUUID() }],
+  ['create_person', { p_tree_id: randomUUID(), ...personForm() }],
+  [
+    'update_person',
+    { p_tree_id: randomUUID(), p_person_id: randomUUID(), p_version: 1, ...personForm() },
+  ],
+  ['set_restricted', { p_tree_id: randomUUID(), p_person_id: randomUUID(), p_restricted: true }],
 ];

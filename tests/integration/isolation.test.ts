@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { apiFunctions } from './api-functions';
 import { call, local, createAccountWithProfile, visitor } from './helpers';
+import { personForm } from './person-form';
 
 type Account = Awaited<ReturnType<typeof createAccountWithProfile>>;
 
@@ -27,6 +28,9 @@ describe('një përdorues tjetër', () => {
     ['leave_tree', {}],
     ['downgrade_self', {}],
     ['revoke_viewer', { p_user_id: randomUUID() }],
+    ['create_person', personForm()],
+    ['update_person', { p_person_id: randomUUID(), p_version: 1, ...personForm() }],
+    ['set_restricted', { p_person_id: randomUUID(), p_restricted: true }],
   ])('nuk ekzekuton dot %s, sikur trungu të mos ekzistonte', async (name, args) => {
     await expect(call(besa.client, name, { p_tree_id: treeId, ...args })).rejects.toThrow(
       'tree_not_found',
