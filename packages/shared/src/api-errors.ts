@@ -36,6 +36,8 @@ export const apiErrorCodes = [
   'link_cycle',
   'link_union_mismatch',
   'invalid_link_data',
+  'operation_not_found',
+  'operation_restored',
   'busy_retry',
 ] as const;
 

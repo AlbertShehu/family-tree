@@ -48,6 +48,16 @@ const deletePerson = (account: Account, personId: unknown, connectionCount: numb
     p_connection_count: connectionCount,
   });
 
+const restore = async (account: Account, operationId: unknown) => {
+  const items = await call(account.client, 'restore_operation', {
+    p_tree_id: treeId,
+    p_operation_id: operationId,
+  });
+  return (items as { item_type: string; result: string }[]).map(
+    (item) => `${item.item_type} ${item.result}`,
+  );
+};
+
 /** Mesazhet e gabimeve. Thirrjet që ia dolën nuk hyjnë në listë. */
 const errors = (results: PromiseSettledResult<unknown>[]) =>
   results.flatMap((result) =>
@@ -78,5 +88,62 @@ test('dy Owner që fshijnë të njëjtin person: vetëm njëri ia del', async ()
     ]);
 
     expect(errors(results), `raundi ${round}`).toEqual(['delete_person: person_in_trash']);
+  }
+});
+
+test('dy Owner që rikthejnë të njëjtin person: vetëm njëri ia del', async () => {
+  for (let round = 1; round <= ROUNDS; round++) {
+    const [gjon, luan] = await createPersons(2);
+    await link(agim, gjon, luan);
+    const operationId = await deletePerson(agim, gjon, 1);
+
+    const results = await Promise.allSettled([
+      restore(agim, operationId),
+      restore(besa, operationId),
+    ]);
+
+    expect(errors(results), `raundi ${round}`).toEqual(['restore_operation: operation_restored']);
+    expect(results).toContainEqual({
+      status: 'fulfilled',
+      value: ['PERSON RESTORED', 'LINK RESTORED'],
+    });
+  }
+});
+
+test('dy partnerët rikthehen njëkohësisht: bashkimi kthehet pikërisht një herë', async () => {
+  for (let round = 1; round <= ROUNDS; round++) {
+    const [gjon, dile] = await createPersons(2);
+    await call(agim.client, 'create_union', {
+      p_tree_id: treeId,
+      p_partner_1_id: gjon,
+      p_partner_2_id: dile,
+      p_type: 'MARRIAGE',
+    });
+    // Bashkimi shkon në kosh bashkë me Gjonin, prandaj Dilja fshihet pa asnjë lidhje
+    const gjonOperation = await deletePerson(agim, gjon, 1);
+    const dileOperation = await deletePerson(besa, dile, 0);
+
+    const items = await Promise.all([restore(agim, gjonOperation), restore(besa, dileOperation)]);
+
+    expect(
+      items.flat().filter((item) => item === 'UNION RESTORED'),
+      `raundi ${round}`,
+    ).toHaveLength(1);
+  }
+});
+
+test('rikthimi dhe një lidhje e kundërt njëkohësisht nuk krijojnë cikël', async () => {
+  for (let round = 1; round <= ROUNDS; round++) {
+    const [gjon, luan] = await createPersons(2);
+    await link(agim, gjon, luan);
+    const operationId = await deletePerson(agim, gjon, 1);
+
+    const results = await Promise.allSettled([restore(agim, operationId), link(besa, luan, gjon)]);
+
+    // Lidhja vjen para rikthimit: Gjoni është në kosh. Vjen pas tij: cikël.
+    expect(errors(results), `raundi ${round}`).toHaveLength(1);
+    expect(['link_parent: person_in_trash', 'link_parent: link_cycle']).toContain(
+      errors(results)[0],
+    );
   }
 });

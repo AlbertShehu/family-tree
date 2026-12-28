@@ -102,6 +102,14 @@ export type Database = {
         }[];
       };
       rename_tree: { Args: { p_name: string; p_tree_id: string }; Returns: undefined };
+      restore_operation: {
+        Args: { p_operation_id: string; p_tree_id: string };
+        Returns: {
+          item_id: string;
+          item_type: string;
+          result: string;
+        }[];
+      };
       revoke_viewer: { Args: { p_tree_id: string; p_user_id: string }; Returns: undefined };
       set_restricted: {
         Args: { p_person_id: string; p_restricted: boolean; p_tree_id: string };
