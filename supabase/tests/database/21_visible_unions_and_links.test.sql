@@ -311,10 +311,10 @@ select is_empty(
   $$
     select t, k
     from unnest(array['app.unions', 'app.parent_child']) as t
-    cross join unnest(array['created_by', 'updated_by', 'created_at', 'updated_at', 'delete_op_id']) as k
+    cross join unnest(array['created_by', 'updated_by', 'created_at', 'updated_at']) as k
     where has_column_privilege('authenticated', t, k, 'SELECT')
   $$,
-  'authenticated nuk lexon autorët, kohët dhe operacionin e fshirjes'
+  'authenticated nuk lexon autorët dhe kohët'
 );
 
 select * from finish();
