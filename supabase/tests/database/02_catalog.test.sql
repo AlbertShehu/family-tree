@@ -117,7 +117,9 @@ select is(
     'app.is_certainly_adult(integer,integer,integer,boolean,date)',
     'app.my_owned_tree_ids()',
     'app.my_tree_ids()',
-    'app.visible_person(uuid,uuid)'
+    'app.visible_link(uuid)',
+    'app.visible_person(uuid,uuid)',
+    'app.visible_union(uuid)'
   ],
   'authenticated ekzekuton vetëm funksionet e miratuara'
 );
@@ -140,20 +142,25 @@ select is_empty(
   'Çdo funksion SECURITY DEFINER ka search_path bosh dhe pronarin e duhur'
 );
 
--- Maskimi (K-AR-3): leximet i marrin personat vetëm nga app.visible_person().
+-- Maskimi (K-AR-3): çdo tabelë lexohet vetëm nga funksioni që e maskon.
 -- Funksionet e shkrimit janë SECURITY DEFINER dhe volatile, prandaj nuk hyjnë këtu.
 select is_empty(
   $$
-    select p.oid::regprocedure
+    select p.oid::regprocedure, m.tabelat
     from pg_proc as p
     join pg_namespace as n on n.oid = p.pronamespace
+    cross join (values
+      ('persons|person_name_variants', array['app.visible_person(uuid,uuid)']),
+      ('unions', array['app.visible_union(uuid)', 'app.visible_link(uuid)']),
+      ('parent_child', array['app.visible_link(uuid)'])
+    ) as m (tabelat, lejohen)
     where n.nspname in ('api', 'app', 'system', 'admin')
       and has_function_privilege('authenticated', p.oid, 'EXECUTE')
       and (not p.prosecdef or p.provolatile <> 'v')
-      and p.prosrc ~ 'app\.(persons|person_name_variants)\M'
-      and p.oid <> 'app.visible_person(uuid,uuid)'::regprocedure
+      and p.prosrc ~ format('app\.(%s)\M', m.tabelat)
+      and p.oid <> all (m.lejohen::regprocedure[])
   $$,
-  'Asnjë funksion tjetër leximi nuk i prek direkt personat ose variantet'
+  'Personat, bashkimet dhe lidhjet lexohen vetëm nga funksionet që maskojnë'
 );
 
 select * from finish();
