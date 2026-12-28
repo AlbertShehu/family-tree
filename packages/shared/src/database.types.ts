@@ -110,10 +110,36 @@ export type Database = {
           result: string;
         }[];
       };
+      restore_preview: {
+        Args: { p_operation_id: string; p_tree_id: string };
+        Returns: {
+          item_id: string;
+          item_type: string;
+          result: string;
+        }[];
+      };
       revoke_viewer: { Args: { p_tree_id: string; p_user_id: string }; Returns: undefined };
       set_restricted: {
         Args: { p_person_id: string; p_restricted: boolean; p_tree_id: string };
         Returns: number;
+      };
+      trash: {
+        Args: { p_tree_id: string };
+        Returns: {
+          deleted_at: string;
+          deleted_by_name: string;
+          expires_at: string;
+          first_name: string;
+          is_waiting: boolean;
+          item_id: string;
+          item_type: string;
+          last_name: string;
+          operation_id: string;
+          other_first_name: string;
+          other_last_name: string;
+          other_person_id: string;
+          person_id: string;
+        }[];
       };
       update_display_name: { Args: { p_display_name: string }; Returns: undefined };
       update_language: { Args: { p_language: string }; Returns: undefined };

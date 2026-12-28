@@ -147,3 +147,27 @@ test('rikthimi dhe një lidhje e kundërt njëkohësisht nuk krijojnë cikël', 
     );
   }
 });
+
+test('koshi, përmbledhja dhe rikthimi: përmbledhja nuk ndryshon asgjë', async () => {
+  // Një trung i vetin, që koshi të ketë vetëm këtë fshirje
+  const own = { p_tree_id: await call(agim.client, 'create_tree', { p_name: 'Koshi' }) };
+  const personId = await call(agim.client, 'create_person', { ...own, ...personForm() });
+  const operationId = await call(agim.client, 'delete_person', {
+    ...own,
+    p_person_id: personId,
+    p_version: 1,
+    p_connection_count: 0,
+  });
+
+  const restored = [{ item_type: 'PERSON', item_id: personId, result: 'RESTORED' }];
+  const operation = { ...own, p_operation_id: operationId };
+
+  expect(await call(agim.client, 'restore_preview', operation)).toEqual(restored);
+  expect(await call(agim.client, 'trash', own)).toMatchObject([
+    { operation_id: operationId, item_id: personId, deleted_by_name: 'Agim', is_waiting: false },
+  ]);
+  expect(await call(besa.client, 'trash', own)).toEqual([]);
+
+  expect(await call(agim.client, 'restore_operation', operation)).toEqual(restored);
+  expect(await call(agim.client, 'trash', own)).toEqual([]);
+});

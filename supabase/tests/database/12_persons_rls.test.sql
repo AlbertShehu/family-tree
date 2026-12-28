@@ -69,8 +69,8 @@ from app.persons;
 
 -- 1. Struktura
 select ok(
-  not has_any_column_privilege('authenticated', 'app.delete_operations', 'SELECT'),
-  'authenticated nuk lexon ende operacionet e fshirjes'
+  not has_any_column_privilege('authenticated', 'app.delete_operations', 'INSERT, UPDATE'),
+  'authenticated nuk shkruan te operacionet e fshirjes'
 );
 
 select is(
