@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(17);
+select plan(21);
 
 -- Të dhëna sintetike, që zhduken me rollback:
 --   Agimi (1): Owner te trungu A
@@ -151,7 +151,7 @@ select is_empty(
     from rezultati as r
     left join origjinali as o using (id)
     where r.kush = 'owner'
-      and jsonb_strip_nulls(r.rreshti) is distinct from
+      and jsonb_strip_nulls(r.rreshti) - 'is_union_masked' is distinct from
         o.gjithmone || o.private || '{"version": 1, "is_masked": false}'
   $$,
   'Owner-i sheh çdo fushë'
@@ -162,7 +162,7 @@ select is_empty(
     from rezultati as r
     left join origjinali as o using (id)
     where r.kush = 'viewer' and o.i_dukshem is not true
-      and jsonb_strip_nulls(r.rreshti) is distinct from o.gjithmone || '{"is_masked": true}'
+      and jsonb_strip_nulls(r.rreshti) - 'is_union_masked' is distinct from o.gjithmone || '{"is_masked": true}'
   $$,
   'Kur një person nuk duket i plotë, Viewer-i sheh vetëm që lidhja ekziston'
 );
@@ -172,7 +172,7 @@ select is_empty(
     from rezultati as r
     join origjinali as o using (id)
     where r.kush = 'viewer' and o.i_dukshem
-      and jsonb_strip_nulls(r.rreshti) is distinct from
+      and jsonb_strip_nulls(r.rreshti) - 'is_union_masked' is distinct from
         o.gjithmone || o.private || '{"is_masked": false}'
   $$,
   'Kur të dy duken të plotë, Viewer-i sheh gjithçka përveç versionit'
@@ -181,6 +181,15 @@ select results_eq(
   $$ select i_dukshem, count(*)::int from origjinali group by i_dukshem order by i_dukshem $$,
   $$ values (false, 70), (true, 2) $$,
   'Vetëm një bashkim dhe një lidhje nga 72 duken të plota'
+);
+select is_empty(
+  $$
+    select r.kush, r.rreshti
+    from rezultati as r
+    where r.tabela = 'parent_child'
+      and r.rreshti -> 'is_union_masked' is distinct from r.rreshti -> 'is_masked'
+  $$,
+  'Bashkimi me një partner të dukshëm fshihet vetëm bashkë me lidhjen'
 );
 
 -- 2. Rastet e veçanta. Të gjithë këta kanë vdekur, prandaj asgjë nuk maskohet:
@@ -220,7 +229,7 @@ begin
   );
   return coalesce(
     (
-      select concat_ws(' ', v.type, coalesce(right(v.union_id::text, 2), 'pa'), v.is_masked)
+      select concat_ws(' ', v.type, coalesce(right(v.union_id::text, 2), 'pa'), v.is_masked, v.is_union_masked)
       from app.visible_link('00000000-0000-0000-0000-0000000000aa') as v
       where v.id = format('00000000-0000-0000-0000-0000000000e%s', p_child)::uuid
     ),
@@ -258,9 +267,28 @@ select pg_temp.lidhja(1, 5) as ne_kosh \gset
 reset role;
 
 select is(:'unknown'::text, 'UNKNOWN f', 'UNKNOWN dallohet nga një lloj i fshehur');
-select is(:'me_bashkim'::text, 'GENETIC c1 f', 'Lidhja me bashkim');
-select is(:'pa_bashkim'::text, 'GENETIC pa f', 'Pa bashkim dallohet nga një bashkim i fshehur');
+select is(:'me_bashkim'::text, 'GENETIC c1 f f', 'Lidhja me bashkim');
+select is(:'pa_bashkim'::text, 'GENETIC pa f f', 'Pa bashkim dallohet nga një bashkim i fshehur');
 select is(:'ne_kosh'::text, 'asgjë', 'Lidhja në kosh nuk kthehet, as për Owner-in');
+
+-- Dilja është gjallë. Luani (3) është nga bashkimi me të, Vera (4) nuk ka bashkim.
+update app.persons set life_status = 'ALIVE' where id = pg_temp.p(2);
+
+set local role authenticated;
+select pg_temp.lidhja(2, 3) as me_partner_te_gjalle \gset
+select pg_temp.lidhja(2, 4) as pa_partner \gset
+select pg_temp.lidhja(1, 3) as owner_partner_i_gjalle \gset
+reset role;
+update app.persons set life_status = 'DECEASED' where id = pg_temp.p(2);
+
+select is(
+  :'me_partner_te_gjalle'::text, 'GENETIC pa f t', 'Bashkimi me një partner të gjallë është i fshehur'
+);
+select is(
+  :'pa_partner'::text, :'me_partner_te_gjalle'::text,
+  'Viewer-i nuk dallon cili fëmijë është nga partneri i gjallë'
+);
+select is(:'owner_partner_i_gjalle'::text, 'GENETIC c1 f f', 'Owner-i e sheh atë bashkim');
 
 -- Dilja është në kosh, por bashkimi ende jo
 update app.persons set deleted_at = now(), delete_op_id = :'op' where id = pg_temp.p(2);
@@ -281,8 +309,8 @@ reset role;
 
 select is(:'partner_ne_kosh'::text, 'asgjë', 'Bashkimi me një partner në kosh nuk kthehet');
 select is(:'bashkimi_ne_kosh'::text, 'asgjë', 'Bashkimi në kosh nuk kthehet, as për Owner-in');
-select is(:'owner_lidhja'::text, 'GENETIC c1 f', 'Owner-i e merr bashkimin në kosh, që ta ruajë grupimin');
-select is(:'viewer_lidhja'::text, 'GENETIC pa f', 'Viewer-i nuk e merr një bashkim që është në kosh');
+select is(:'owner_lidhja'::text, 'GENETIC c1 f f', 'Owner-i e merr bashkimin në kosh, që ta ruajë grupimin');
+select is(:'viewer_lidhja'::text, 'GENETIC pa f f', 'Viewer-i nuk e merr një bashkim që është në kosh');
 
 -- Fëmija në kosh, me lidhjen ende aktive
 update app.persons set deleted_at = now(), delete_op_id = :'op' where id = pg_temp.p(4);
@@ -296,7 +324,7 @@ update app.persons set restricted_by_owner = true where id = pg_temp.p(3);
 set local role authenticated;
 select pg_temp.lidhja(2, 3) as i_kufizuar \gset
 reset role;
-select is(:'i_kufizuar'::text, 'pa t', 'Kufizimi e fsheh menjëherë llojin e lidhjes');
+select is(:'i_kufizuar'::text, 'pa t t', 'Kufizimi e fsheh menjëherë llojin e lidhjes');
 
 update app.trees
 set status = 'DELETING', deletion_requested_at = now(), deletion_due_at = now()
