@@ -102,6 +102,7 @@ select is(
     'api.delete_person(uuid,uuid,integer,integer)',
     'api.delete_union(uuid,uuid,integer,integer)',
     'api.downgrade_self(uuid)',
+    'api.get_person(uuid,uuid)',
     'api.leave_tree(uuid)',
     'api.link_parent(uuid,uuid,uuid,text,text,uuid)',
     'api.list_members(uuid)',
@@ -112,6 +113,7 @@ select is(
     'api.restore_preview(uuid,uuid)',
     'api.revoke_viewer(uuid,uuid)',
     'api.set_restricted(uuid,uuid,boolean)',
+    'api.siblings(uuid,uuid)',
     'api.trash(uuid)',
     'api.update_display_name(text)',
     'api.update_language(text)',
@@ -122,9 +124,9 @@ select is(
     'app.my_owned_tree_ids()',
     'app.my_tree_ids()',
     'app.trash_expires_at(timestamp with time zone)',
-    'app.visible_link(uuid)',
-    'app.visible_person(uuid,uuid)',
-    'app.visible_union(uuid)'
+    'app.visible_link(uuid,uuid[])',
+    'app.visible_person(uuid,uuid[])',
+    'app.visible_union(uuid,uuid[])'
   ],
   'authenticated ekzekuton vetëm funksionet e miratuara'
 );
@@ -156,9 +158,9 @@ select is_empty(
     from pg_proc as p
     join pg_namespace as n on n.oid = p.pronamespace
     cross join (values
-      ('persons|person_name_variants', array['app.visible_person(uuid,uuid)', 'api.trash(uuid)']),
-      ('unions', array['app.visible_union(uuid)', 'app.visible_link(uuid)', 'api.trash(uuid)']),
-      ('parent_child', array['app.visible_link(uuid)', 'api.trash(uuid)'])
+      ('persons|person_name_variants', array['app.visible_person(uuid,uuid[])', 'api.trash(uuid)']),
+      ('unions', array['app.visible_union(uuid,uuid[])', 'app.visible_link(uuid,uuid[])', 'api.trash(uuid)']),
+      ('parent_child', array['app.visible_link(uuid,uuid[])', 'api.trash(uuid)'])
     ) as m (tabelat, lejohen)
     where n.nspname in ('api', 'app', 'system', 'admin')
       and has_function_privilege('authenticated', p.oid, 'EXECUTE')

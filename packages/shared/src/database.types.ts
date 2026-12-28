@@ -62,6 +62,7 @@ export type Database = {
         Returns: string;
       };
       downgrade_self: { Args: { p_tree_id: string }; Returns: undefined };
+      get_person: { Args: { p_person_id: string; p_tree_id: string }; Returns: Json };
       leave_tree: { Args: { p_tree_id: string }; Returns: undefined };
       link_parent: {
         Args: {
@@ -122,6 +123,19 @@ export type Database = {
       set_restricted: {
         Args: { p_person_id: string; p_restricted: boolean; p_tree_id: string };
         Returns: number;
+      };
+      siblings: {
+        Args: { p_person_id: string; p_tree_id: string };
+        Returns: {
+          birth_year: number;
+          death_year: number;
+          first_name: string;
+          gender: string;
+          is_masked: boolean;
+          last_name: string;
+          person_id: string;
+          relation: string;
+        }[];
       };
       trash: {
         Args: { p_tree_id: string };

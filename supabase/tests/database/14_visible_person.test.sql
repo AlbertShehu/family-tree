@@ -242,7 +242,7 @@ returns text
 language sql
 as $$
   select coalesce(string_agg(v.first_name || ':' || coalesce(v.notes, '-'), ','), 'asgjë')
-  from app.visible_person(p_tree_id, p_person_id) as v;
+  from app.visible_person(p_tree_id, array[p_person_id]) as v;
 $$;
 
 grant execute on function pg_temp.emri(uuid, uuid) to authenticated;
