@@ -48,6 +48,15 @@ export type Database = {
         Args: { p_link_id: string; p_tree_id: string; p_version: number };
         Returns: string;
       };
+      delete_person: {
+        Args: {
+          p_connection_count: number;
+          p_person_id: string;
+          p_tree_id: string;
+          p_version: number;
+        };
+        Returns: string;
+      };
       delete_union: {
         Args: { p_link_count: number; p_tree_id: string; p_union_id: string; p_version: number };
         Returns: string;

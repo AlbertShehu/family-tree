@@ -99,6 +99,7 @@ select is(
     'api.create_tree(text)',
     'api.create_union(uuid,uuid,uuid,text)',
     'api.delete_link(uuid,uuid,integer)',
+    'api.delete_person(uuid,uuid,integer,integer)',
     'api.delete_union(uuid,uuid,integer,integer)',
     'api.downgrade_self(uuid)',
     'api.leave_tree(uuid)',
