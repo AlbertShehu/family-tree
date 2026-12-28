@@ -44,8 +44,27 @@ export type Database = {
         Args: { p_partner_1_id: string; p_partner_2_id: string; p_tree_id: string; p_type: string };
         Returns: string;
       };
+      delete_link: {
+        Args: { p_link_id: string; p_tree_id: string; p_version: number };
+        Returns: string;
+      };
+      delete_union: {
+        Args: { p_link_count: number; p_tree_id: string; p_union_id: string; p_version: number };
+        Returns: string;
+      };
       downgrade_self: { Args: { p_tree_id: string }; Returns: undefined };
       leave_tree: { Args: { p_tree_id: string }; Returns: undefined };
+      link_parent: {
+        Args: {
+          p_certainty: string;
+          p_child_id: string;
+          p_parent_id: string;
+          p_tree_id: string;
+          p_type: string;
+          p_union_id: string;
+        };
+        Returns: string;
+      };
       list_members: {
         Args: { p_tree_id: string };
         Returns: {
@@ -81,6 +100,17 @@ export type Database = {
       };
       update_display_name: { Args: { p_display_name: string }; Returns: undefined };
       update_language: { Args: { p_language: string }; Returns: undefined };
+      update_link: {
+        Args: {
+          p_certainty: string;
+          p_link_id: string;
+          p_tree_id: string;
+          p_type: string;
+          p_union_id: string;
+          p_version: number;
+        };
+        Returns: number;
+      };
       update_person: {
         Args: {
           p_biography: string;
