@@ -19,6 +19,7 @@ export const apiErrorCodes = [
   'person_not_found',
   'person_in_trash',
   'person_restricted',
+  'relative_restricted',
   'version_conflict',
   'invalid_person_name',
   'invalid_person_date',

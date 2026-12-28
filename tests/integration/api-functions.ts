@@ -19,6 +19,10 @@ export const apiFunctions: [name: string, args: Record<string, unknown>][] = [
     'update_person',
     { p_tree_id: randomUUID(), p_person_id: randomUUID(), p_version: 1, ...personForm() },
   ],
+  [
+    'delete_person',
+    { p_tree_id: randomUUID(), p_person_id: randomUUID(), p_version: 1, p_connection_count: 0 },
+  ],
   ['set_restricted', { p_tree_id: randomUUID(), p_person_id: randomUUID(), p_restricted: true }],
   [
     'create_union',

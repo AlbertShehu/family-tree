@@ -202,6 +202,7 @@
     "person_not_found": "Personi nuk u gjet.",
     "person_in_trash": "Personi është në kosh. Riktheje para se ta ndryshosh.",
     "person_restricted": "Personi është i kufizuar nga operatori dhe nuk ndryshohet dot.",
+    "relative_restricted": "Ky person është i lidhur me dikë që e ka kufizuar operatori, prandaj nuk fshihet dot tani. Kufizimin e heq vetëm operatori.",
     "version_conflict": "Dikush tjetër i ka ndryshuar këto të dhëna ndërkohë. Ndryshimet e tua nuk u ruajtën.",
     "invalid_person_name": "Shkruaj të paktën emrin ose mbiemrin. Një emër ka deri në 100 karaktere.",
     "invalid_person_date": "Kontrollo datat e lindjes dhe të vdekjes.",
