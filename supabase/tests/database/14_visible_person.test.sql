@@ -153,7 +153,9 @@ select is_empty(
     join origjinali as o using (id)
     left join rezultati as v on v.id = r.id and v.kush = 'owner'
     where v.rreshti is distinct from
-      o.rreshti || jsonb_build_object('viewer_access', r.access, 'is_masked', false)
+      o.rreshti || jsonb_build_object(
+        'viewer_access', r.access, 'is_masked', false, 'are_parents_hidden', false
+      )
   $$,
   'Owner-i sheh çdo fushë, dhe si e sheh Viewer-i secilin person'
 );
@@ -169,7 +171,10 @@ as $$
   left join rezultati as v on v.id = r.id and v.kush = 'viewer'
   where r.access = p_access
     and jsonb_strip_nulls(v.rreshti) is distinct from
-      jsonb_build_object('is_masked', p_access <> 'FULL')
+      jsonb_build_object(
+        'is_masked', p_access <> 'FULL',
+        'are_parents_hidden', r.nga_owner or r.nga_operatori
+      )
       || (
         select jsonb_object_agg(f.key, f.value)
         from jsonb_each(jsonb_strip_nulls(o.rreshti)) as f

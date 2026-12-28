@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(21);
+select plan(22);
 
 -- Të dhëna sintetike, që zhduken me rollback:
 --   Agimi (1): Owner te trungu A
@@ -114,9 +114,21 @@ select results_eq(
   $$
     values
       ('owner', 'parent_child', 36), ('owner', 'unions', 36),
-      ('viewer', 'parent_child', 36), ('viewer', 'unions', 36)
+      ('viewer', 'parent_child', 24), ('viewer', 'unions', 36)
   $$,
-  'Matrica ka 144 kombinime. I huaji dhe i larguari nuk shohin asgjë'
+  'Matrica ka 144 kombinime. Viewer-i nuk sheh 12 prej tyre, i huaji dhe i larguari asnjë'
+);
+select results_eq(
+  $$
+    select f.lloji, count(*)::int
+    from app.parent_child as l
+    join njerez as f on f.id = l.child_id
+    where l.id not in (select r.id from rezultati as r where r.kush = 'viewer')
+    group by f.lloji
+    order by f.lloji
+  $$,
+  $$ values ('i vdekur, kufizuar nga operatori', 6), ('i vdekur, kufizuar nga owner', 6) $$,
+  'Mungojnë vetëm lidhjet e fëmijëve të kufizuar, me çdo lloj prindi'
 );
 
 -- Çdo rresht siç është në tabelë, dhe nëse Viewer-i duhet ta shohë të plotë
@@ -324,7 +336,7 @@ update app.persons set restricted_by_owner = true where id = pg_temp.p(3);
 set local role authenticated;
 select pg_temp.lidhja(2, 3) as i_kufizuar \gset
 reset role;
-select is(:'i_kufizuar'::text, 'pa t t', 'Kufizimi e fsheh menjëherë llojin e lidhjes');
+select is(:'i_kufizuar'::text, 'asgjë', 'Kufizimi e fsheh menjëherë lidhjen me prindin');
 
 update app.trees
 set status = 'DELETING', deletion_requested_at = now(), deletion_due_at = now()
