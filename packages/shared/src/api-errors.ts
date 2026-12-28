@@ -24,6 +24,10 @@ export const apiErrorCodes = [
   'invalid_person_date',
   'invalid_person_data',
   'too_many_variants',
+  'union_not_found',
+  'union_in_trash',
+  'union_exists',
+  'invalid_union_data',
   'busy_retry',
 ] as const;
 
