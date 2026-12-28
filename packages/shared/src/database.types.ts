@@ -40,6 +40,10 @@ export type Database = {
         Returns: string;
       };
       create_tree: { Args: { p_name: string }; Returns: string };
+      create_union: {
+        Args: { p_partner_1_id: string; p_partner_2_id: string; p_tree_id: string; p_type: string };
+        Returns: string;
+      };
       downgrade_self: { Args: { p_tree_id: string }; Returns: undefined };
       leave_tree: { Args: { p_tree_id: string }; Returns: undefined };
       list_members: {
@@ -103,6 +107,10 @@ export type Database = {
           p_tree_id: string;
           p_version: number;
         };
+        Returns: number;
+      };
+      update_union: {
+        Args: { p_tree_id: string; p_type: string; p_union_id: string; p_version: number };
         Returns: number;
       };
     };
