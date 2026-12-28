@@ -108,6 +108,7 @@ select is(
     'api.my_profile()',
     'api.my_trees()',
     'api.rename_tree(uuid,text)',
+    'api.restore_operation(uuid,uuid)',
     'api.revoke_viewer(uuid,uuid)',
     'api.set_restricted(uuid,uuid,boolean)',
     'api.update_display_name(text)',

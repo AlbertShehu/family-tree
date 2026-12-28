@@ -219,6 +219,8 @@
     "link_cycle": "Kjo lidhje nuk është e mundur: fëmija është tashmë paraardhës i prindit.",
     "link_union_mismatch": "Prindi nuk është partner në bashkimin e zgjedhur.",
     "invalid_link_data": "Zgjidh dy persona të ndryshëm, llojin dhe sigurinë e lidhjes.",
+    "operation_not_found": "Ky element nuk është më në kosh.",
+    "operation_restored": "Ky element është rikthyer tashmë.",
     "busy_retry": "Dikush tjetër po e ndryshon trungun. Provo përsëri pas pak.",
     "offline": "Nuk ka lidhje me serverin. Kontrollo internetin dhe provo përsëri.",
     "email_not_sent": "Emaili nuk u dërgua. Provo përsëri më vonë.",
