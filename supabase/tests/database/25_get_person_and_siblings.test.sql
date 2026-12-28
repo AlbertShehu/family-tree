@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(24);
+select plan(29);
 
 -- Të dhëna sintetike, që zhduken me rollback:
 --   Agimi (1): Owner te trungu A
@@ -237,7 +237,7 @@ select is(
   ),
   '{
     "first_name": "Kol", "last_name": "Kola", "gender": "MALE", "birth_year": 1950,
-    "birth_approximate": false, "is_masked": true
+    "birth_approximate": false, "is_masked": true, "are_parents_hidden": false
   }'::jsonb,
   'Profili i një të gjalli ka vetëm fushat e SEC-34'
 );
@@ -272,31 +272,69 @@ select is(
   (select count(p)::int from profilet where kush = 'i huaj'), 0, 'I huaji nuk merr asnjë profil'
 );
 
-update app.persons set restricted_by_operator = true where id = pg_temp.p('Luan');
 update app.persons set deleted_at = now(), delete_op_id = :'op' where id = pg_temp.p('Vera');
 
 set local role authenticated;
 select coalesce(pg_temp.profili(1, 'Vera')::text, 'bosh') as ne_kosh \gset
 select coalesce(pg_temp.profili(1, 'Askush')::text, 'bosh') as nuk_ekziston \gset
-insert into profilet values ('viewer', 'Luan i kufizuar', pg_temp.profili(2, 'Luan'));
-select pg_temp.vellezer(2, 'Luan') as viewer_luan_i_kufizuar \gset
 reset role;
 
 select is(:'ne_kosh'::text, 'bosh', 'Personi në kosh nuk ka profil');
 select is(:'nuk_ekziston'::text, 'bosh', 'Personi që nuk ekziston duket njësoj');
 
--- 6. Kufizimi i fsheh fushat dhe llojin, por jo prindërit (SEC-35)
+-- 6. Kufizimi i fsheh Viewer-it të gjithë prindërit (SEC-35). Luani ka dy prindër,
+-- Pali asnjë. Njëri kufizohet nga operatori, tjetri nga Owner-i.
+update app.persons set restricted_by_operator = true where id = pg_temp.p('Luan');
+update app.persons set restricted_by_owner = true where id = pg_temp.p('Pal');
+
+set local role authenticated;
+insert into profilet
+select k.kush || ', kufizim', e.emri, pg_temp.profili(k.nr, e.emri)
+from (values ('owner', 1), ('viewer', 2)) as k (kush, nr)
+cross join unnest(array['Gjon', 'Luan', 'Pal', 'Kol']) as e (emri);
+select pg_temp.vellezer(2, 'Luan') as viewer_luan_i_kufizuar \gset
+select pg_temp.vellezer(2, 'Arta') as viewer_arta \gset
+reset role;
+
+select results_eq(
+  $$
+    select emri, p -> 'person' ->> 'are_parents_hidden', pg_temp.te_afermit(p, 'parents')
+    from profilet where kush = 'viewer, kufizim' and emri in ('Luan', 'Pal') order by emri
+  $$,
+  $$ values ('Luan', 'true', 'asnjë'), ('Pal', 'true', 'asnjë') $$,
+  'Me dy prindër ose me asnjë, profili i një të kufizuari duket njësoj'
+);
 select is(
   (
-    select (p -> 'person' ->> 'gender') is null and pg_temp.te_afermit(p, 'parents') = 'Dile Gjon'
-    from profilet where emri = 'Luan i kufizuar'
+    select pg_temp.te_afermit(p, 'parents')
+    from profilet where kush = 'owner, kufizim' and emri = 'Luan'
   ),
-  true, 'I kufizuari: pa gjini dhe pa lloj lidhjeje, por prindërit mbeten'
+  'Dile/GENETIC/CONFIRMED/c1 Gjon/GENETIC/CONFIRMED/c1', 'Owner-i i sheh prindërit si më parë'
 );
 select is(
-  :'viewer_luan_i_kufizuar'::text, 'Arta* Kol* Lek*',
-  'Vëllezërit e një të kufizuari nuk konfirmohen'
+  (
+    select pg_temp.te_afermit(p, 'children')
+    from profilet where kush = 'viewer, kufizim' and emri = 'Gjon'
+  ),
+  'Arta/ADOPTIVE/CONFIRMED Kol Lek Ndue/STEP/CONFIRMED Zef/GENETIC/POSSIBLE',
+  'I kufizuari nuk del as te fëmijët e prindit'
 );
+select is(
+  (
+    select pg_temp.te_afermit(p, 'children')
+    from profilet where kush = 'viewer, kufizim' and emri = 'Pal'
+  ),
+  'Kol', 'Fëmijët e një të kufizuari mbeten të dukshëm'
+);
+select is(
+  (
+    select pg_temp.te_afermit(p, 'parents')
+    from profilet where kush = 'viewer, kufizim' and emri = 'Kol'
+  ),
+  'Dile Gjon Marta Pal', 'Një prind i kufizuar mbetet i dukshëm te fëmija i tij'
+);
+select is(:'viewer_luan_i_kufizuar'::text, 'asnjë', 'I kufizuari nuk ka vëllezër për Viewer-in');
+select is(:'viewer_arta'::text, 'Kol* Lek*', 'As vëllezërit nuk e tregojnë të kufizuarin');
 
 select * from finish();
 
