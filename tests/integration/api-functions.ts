@@ -33,4 +33,31 @@ export const apiFunctions: [name: string, args: Record<string, unknown>][] = [
     'update_union',
     { p_tree_id: randomUUID(), p_union_id: randomUUID(), p_version: 1, p_type: 'UNKNOWN' },
   ],
+  [
+    'delete_union',
+    { p_tree_id: randomUUID(), p_union_id: randomUUID(), p_version: 1, p_link_count: 0 },
+  ],
+  [
+    'link_parent',
+    {
+      p_tree_id: randomUUID(),
+      p_parent_id: randomUUID(),
+      p_child_id: randomUUID(),
+      p_type: 'GENETIC',
+      p_certainty: 'CONFIRMED',
+      p_union_id: null,
+    },
+  ],
+  [
+    'update_link',
+    {
+      p_tree_id: randomUUID(),
+      p_link_id: randomUUID(),
+      p_version: 1,
+      p_type: 'GENETIC',
+      p_certainty: 'CONFIRMED',
+      p_union_id: null,
+    },
+  ],
+  ['delete_link', { p_tree_id: randomUUID(), p_link_id: randomUUID(), p_version: 1 }],
 ];

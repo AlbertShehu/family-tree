@@ -28,6 +28,13 @@ export const apiErrorCodes = [
   'union_in_trash',
   'union_exists',
   'invalid_union_data',
+  'union_child_restricted',
+  'link_not_found',
+  'link_in_trash',
+  'link_exists',
+  'link_cycle',
+  'link_union_mismatch',
+  'invalid_link_data',
   'busy_retry',
 ] as const;
 
