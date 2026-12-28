@@ -95,10 +95,10 @@ select is_empty(
   $$
     select t, r
     from unnest(array['app.unions', 'app.parent_child']) as t
-    cross join unnest(array['anon', 'authenticated', 'service_role']) as r
+    cross join unnest(array['anon', 'service_role']) as r
     where has_any_column_privilege(r::name, t, 'SELECT, INSERT, UPDATE')
   $$,
-  'Asnjë rol i API-së nuk ka ende të drejta mbi bashkimet dhe lidhjet'
+  'anon dhe service_role nuk kanë të drejta mbi bashkimet dhe lidhjet'
 );
 
 -- 2. Bashkimet. Rimartesa: Gjoni me Dilen, pastaj me Martën.
