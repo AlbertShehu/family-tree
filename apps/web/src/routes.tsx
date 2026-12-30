@@ -10,6 +10,8 @@ import { LoginPage } from './pages/login.tsx';
 import { MembersPage } from './pages/members.tsx';
 import { NewTreePage } from './pages/new-tree.tsx';
 import { NotFoundPage } from './pages/not-found.tsx';
+import { PersonPage } from './pages/person.tsx';
+import { PersonsPage } from './pages/persons.tsx';
 import { ProfilePage } from './pages/profile.tsx';
 import { RegisterPage } from './pages/register.tsx';
 import { RemoveMemberPage } from './pages/remove-member.tsx';
@@ -46,6 +48,8 @@ const pages: Record<AppStage, RouteObject[]> = {
     { path: '/trees/new', element: <NewTreePage /> },
     { path: '/trees/:id', element: <TreePage /> },
     { path: '/trees/:id/rename', element: <RenameTreePage /> },
+    { path: '/trees/:id/persons', element: <PersonsPage /> },
+    { path: '/trees/:id/persons/:personId', element: <PersonPage /> },
     { path: '/trees/:id/members', element: <MembersPage /> },
     { path: '/trees/:id/members/:userId/remove', element: <RemoveMemberPage /> },
     { path: '/trees/:id/become-viewer', element: <BecomeViewerPage /> },

@@ -14,6 +14,7 @@ export function TreeDetails({ tree }: { tree: Tree }) {
       <BackLink to="/">{t('trees.title')}</BackLink>
       <PageTitle title={tree.name}>{t(`trees.yourRole.${tree.role}`)}</PageTitle>
       <DeletionNotice tree={tree} />
+      <ButtonLink to={`/trees/${tree.id}/persons`}>{t('persons.title')}</ButtonLink>
       <ButtonLink to={`/trees/${tree.id}/members`} variant="secondary">
         {t('members.title')}
       </ButtonLink>

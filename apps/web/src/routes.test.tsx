@@ -88,6 +88,8 @@ test.each<[AppStage, string, string]>([
   ['signedOut', '/profile', '→ /login'],
   ['signedOut', '/trees/1', '→ /login'],
   ['signedOut', '/trees/1/rename', '→ /login'],
+  ['signedOut', '/trees/1/persons', '→ /login'],
+  ['signedOut', '/trees/1/persons/2', '→ /login'],
   ['signedOut', '/trees/1/members/2/remove', '→ /login'],
   ['signedOut', '/trees/1/become-viewer', '→ /login'],
   ['signedOut', '/trees/1/leave', '→ /login'],
@@ -107,6 +109,8 @@ test.each<[AppStage, string, string]>([
 test.each([
   '/trees/1',
   '/trees/1/rename',
+  '/trees/1/persons',
+  '/trees/1/persons/2',
   '/trees/1/members',
   '/trees/1/members/2/remove',
   '/trees/1/become-viewer',

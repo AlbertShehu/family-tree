@@ -4,12 +4,16 @@ import type { TFunction } from 'i18next';
 type Month = keyof typeof sq.date.months;
 
 /**
- * Data me emrin e muajit, në orën e pajisjes. Muajt vijnë nga përkthimet,
- * sepse Chrome nuk e njeh shqipen te Intl dhe i shkruan në gjuhën e vet.
+ * Emri i një muaji, 1 deri 12. Vjen nga përkthimet, sepse Chrome nuk e njeh shqipen
+ * te Intl dhe i shkruan muajt në gjuhën e vet.
  */
+export const monthName = (t: TFunction, month: number) =>
+  t(`date.months.${String(month) as Month}`);
+
+/** Data me emrin e muajit, në orën e pajisjes. */
 export const formatDate = (t: TFunction, date: Date) =>
   t('date.long', {
     day: date.getDate(),
-    month: t(`date.months.${String(date.getMonth() + 1) as Month}`),
+    month: monthName(t, date.getMonth() + 1),
     year: date.getFullYear(),
   });
