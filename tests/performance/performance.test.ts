@@ -46,6 +46,7 @@ const percentile = (sorted: number[], share: number) =>
 test.each([
   ['get_tree, 3 hapa', 'get_tree', { p_steps: 3 }, 2000],
   ['get_tree, 10 hapa', 'get_tree', { p_steps: 10 }, 2000],
+  ['get_line, 10 breza', 'get_line', { p_line: 'MALE', p_generations: 10 }, 1000],
   ['get_person', 'get_person', {}, 1000],
   ['siblings', 'siblings', {}, 1000],
 ])('%s', async (label, name, args, limit) => {
@@ -72,7 +73,7 @@ test.each([
       times.push(performance.now() - start);
 
       expect(data, `personi ${index}`).not.toBeNull();
-      if (name === 'get_tree') {
+      if (name === 'get_tree' || name === 'get_line') {
         persons += (data as { persons: unknown[] }).persons.length;
       }
     }

@@ -102,6 +102,7 @@ select is(
     'api.delete_person(uuid,uuid,integer,integer)',
     'api.delete_union(uuid,uuid,integer,integer)',
     'api.downgrade_self(uuid)',
+    'api.get_line(uuid,uuid,text,integer,text[],text[],boolean)',
     'api.get_person(uuid,uuid)',
     'api.get_tree(uuid,uuid,integer)',
     'api.leave_tree(uuid)',
