@@ -62,6 +62,18 @@ export type Database = {
         Returns: string;
       };
       downgrade_self: { Args: { p_tree_id: string }; Returns: undefined };
+      get_line: {
+        Args: {
+          p_certainties?: string[];
+          p_generations?: number;
+          p_include_other_genders?: boolean;
+          p_line: string;
+          p_person_id: string;
+          p_tree_id: string;
+          p_types?: string[];
+        };
+        Returns: Json;
+      };
       get_person: { Args: { p_person_id: string; p_tree_id: string }; Returns: Json };
       get_tree: {
         Args: { p_person_id: string; p_steps?: number; p_tree_id: string };
