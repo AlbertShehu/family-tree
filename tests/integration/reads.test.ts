@@ -82,12 +82,13 @@ async function readAll(account: Account, personId: unknown, query: string) {
     tree: (await read('get_tree', { p_person_id: personId, p_steps: 3 })) as Graph | null,
     line: (await read('get_line', { p_person_id: personId, p_line: 'MALE' })) as Graph | null,
     found: (await read('search_persons', { p_query: query })) as Item[],
+    listed: (await read('list_persons', {})) as Item[],
   };
 }
 
-test('një familje e re gjendet nga trungu, linja, profili dhe kërkimi', async () => {
+test('një familje e re gjendet nga trungu, linja, profili, kërkimi dhe lista', async () => {
   for (const account of [agim, drita]) {
-    const { profile, tree, line, found } = await readAll(account, luan, 'kodra');
+    const { profile, tree, line, found, listed } = await readAll(account, luan, 'kodra');
 
     expect(names(tree!.persons)).toEqual(['Dilë', 'Gjon', 'Luan', 'Zef']);
     expect(tree!.links).toHaveLength(3);
@@ -95,6 +96,7 @@ test('një familje e re gjendet nga trungu, linja, profili dhe kërkimi', async 
     expect(names(profile!.parents.map((parent) => parent.person))).toEqual(['Dilë', 'Gjon']);
     // Gjoni gjendet me llagapin
     expect(names(found)).toEqual(['Gjon']);
+    expect(names(listed)).toEqual(['Dilë', 'Gjon', 'Luan', 'Zef']);
   }
 });
 
@@ -180,6 +182,7 @@ test('një Viewer i hequr nuk lexon më asgjë, edhe me sesionin e hapur', async
     tree: null,
     line: null,
     found: [],
+    listed: [],
   });
   expect(await call(drita.client, 'my_trees')).toEqual([]);
 });
