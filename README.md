@@ -57,6 +57,7 @@ npx supabase stop      # ndal Supabase-in lokal
 - Emailet lokale nuk dalin nga kompjuteri. I sheh te Mailpit: http://127.0.0.1:54324
 - Shabllonet e emaileve janë te `supabase/templates`. Pas çdo ndryshimi atje ose te `config.jsonc`, ekzekuto `stop` dhe `start`.
 - `seed.sql` krijon tri llogari sintetike për provë: `agim@example.test` dhe `besa@example.test` (Owner), `cena@example.test` (Viewer). Fjalëkalimi është `vetem-lokalisht` dhe vlen vetëm në databazën lokale.
+- `Familja Prove` ka 27 persona të sajuar me të gjitha rastet që duhen provuar: të vdekur, të rritur, të mitur, moshë e panjohur, të kufizuar, dy martesa, katër prindër dhe një person në kosh. Agimi i sheh si Owner, Cena si Viewer.
 
 ## Aplikacioni web
 

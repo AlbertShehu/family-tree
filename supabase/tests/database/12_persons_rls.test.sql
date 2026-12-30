@@ -65,7 +65,12 @@ where id = '00000000-0000-0000-0000-0000000000f2';
 -- Çdo person ka një variant: emri i tij me "-v" në fund
 insert into app.person_name_variants (tree_id, person_id, name, created_by)
 select tree_id, id, first_name || '-v', created_by
-from app.persons;
+from app.persons
+where tree_id in (
+  '00000000-0000-0000-0000-0000000000aa',
+  '00000000-0000-0000-0000-0000000000bb',
+  '00000000-0000-0000-0000-0000000000dd'
+);
 
 -- 1. Struktura
 select ok(
