@@ -114,6 +114,7 @@ select is(
     'api.restore_operation(uuid,uuid)',
     'api.restore_preview(uuid,uuid)',
     'api.revoke_viewer(uuid,uuid)',
+    'api.search_persons(uuid,text)',
     'api.set_restricted(uuid,uuid,boolean)',
     'api.siblings(uuid,uuid)',
     'api.trash(uuid)',

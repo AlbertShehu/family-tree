@@ -39,6 +39,9 @@ function personId(nr: number) {
   return hash.replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
 }
 
+// Një emër i shpeshtë, me gabim, dy fjalë, babai, një fillim i shkurtër dhe një që nuk ekziston
+const queries = ['Gjon', 'Muler', 'Shkelzen Bajraktarri', 'Pjeter', 'Ma', 'Askushi Fare'];
+
 const percentile = (sorted: number[], share: number) =>
   Math.round(sorted[Math.ceil(sorted.length * share) - 1]!);
 
@@ -49,6 +52,7 @@ test.each([
   ['get_line, 10 breza', 'get_line', { p_line: 'MALE', p_generations: 10 }, 1000],
   ['get_person', 'get_person', {}, 1000],
   ['siblings', 'siblings', {}, 1000],
+  ['search_persons', 'search_persons', {}, 500],
 ])('%s', async (label, name, args, limit) => {
   for (const [role, account] of [
     ['Owner', owner],
@@ -58,7 +62,9 @@ test.each([
     const request = (index: number) =>
       call(account.client, name, {
         p_tree_id: treeId,
-        p_person_id: personId(index * 100 + 50),
+        ...(name === 'search_persons'
+          ? { p_query: queries[index % queries.length] }
+          : { p_person_id: personId(index * 100 + 50) }),
         ...args,
       });
 
