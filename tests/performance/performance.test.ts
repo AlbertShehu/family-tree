@@ -33,9 +33,11 @@ afterAll(() => {
   console.table(results);
 });
 
-/** ID-ja e një personi, e llogaritur si te family.sql */
-function personId(nr: number) {
-  const hash = createHash('md5').update(`${treeId}-${nr}`).digest('hex');
+/** Çdo i 100-ti person, nga të gjithë brezat. ID-ja llogaritet si te family.sql. */
+function person(index: number) {
+  const hash = createHash('md5')
+    .update(`${treeId}-${index * 100 + 50}`)
+    .digest('hex');
   return hash.replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
 }
 
@@ -46,27 +48,28 @@ const percentile = (sorted: number[], share: number) =>
   Math.round(sorted[Math.ceil(sorted.length * share) - 1]!);
 
 // Kufijtë janë objektivat e P-11 për gjithë faqen, prandaj serveri duhet të jetë nën ta
-test.each([
-  ['get_tree, 3 hapa', 'get_tree', { p_steps: 3 }, 2000],
-  ['get_tree, 10 hapa', 'get_tree', { p_steps: 10 }, 2000],
-  ['get_line, 10 breza', 'get_line', { p_line: 'MALE', p_generations: 10 }, 1000],
-  ['get_person', 'get_person', {}, 1000],
-  ['siblings', 'siblings', {}, 1000],
-  ['search_persons', 'search_persons', {}, 500],
+test.each<[label: string, name: string, args: (index: number) => object, limit: number]>([
+  ['get_tree, 3 hapa', 'get_tree', (i) => ({ p_person_id: person(i), p_steps: 3 }), 2000],
+  ['get_tree, 10 hapa', 'get_tree', (i) => ({ p_person_id: person(i), p_steps: 10 }), 2000],
+  [
+    'get_line, 10 breza',
+    'get_line',
+    (i) => ({ p_person_id: person(i), p_line: 'MALE', p_generations: 10 }),
+    1000,
+  ],
+  ['get_person', 'get_person', (i) => ({ p_person_id: person(i) }), 1000],
+  ['siblings', 'siblings', (i) => ({ p_person_id: person(i) }), 1000],
+  ['search_persons', 'search_persons', (i) => ({ p_query: queries[i % queries.length] }), 500],
+  ['history, trungu', 'history', () => ({}), 1000],
+  ['history, një person', 'history', (i) => ({ p_item_id: person(i) }), 1000],
+  ['changes_since', 'changes_since', (i) => ({ p_item_id: person(i), p_version: 0 }), 1000],
 ])('%s', async (label, name, args, limit) => {
   for (const [role, account] of [
     ['Owner', owner],
     ['Viewer', viewer],
   ] as const) {
-    // Çdo i 100-ti person, nga të gjithë brezat
     const request = (index: number) =>
-      call(account.client, name, {
-        p_tree_id: treeId,
-        ...(name === 'search_persons'
-          ? { p_query: queries[index % queries.length] }
-          : { p_person_id: personId(index * 100 + 50) }),
-        ...args,
-      });
+      call(account.client, name, { p_tree_id: treeId, ...args(index) });
 
     // Thirrja e parë hap lidhjen dhe nuk matet
     await request(0);

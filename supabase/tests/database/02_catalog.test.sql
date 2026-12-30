@@ -94,6 +94,7 @@ select is(
       and has_function_privilege('authenticated', p.oid, 'EXECUTE')
   ),
         array[
+    'api.changes_since(uuid,uuid,integer)',
     'api.complete_profile(text,text,boolean)',
     'api.create_person(uuid,text,text,text,text,text,text[],text,text,integer,integer,integer,boolean,text,integer,integer,integer,boolean,text,text,text)',
     'api.create_tree(text)',
@@ -105,6 +106,7 @@ select is(
     'api.get_line(uuid,uuid,text,integer,text[],text[],boolean)',
     'api.get_person(uuid,uuid)',
     'api.get_tree(uuid,uuid,integer)',
+    'api.history(uuid,uuid,timestamp with time zone,uuid)',
     'api.leave_tree(uuid)',
     'api.link_parent(uuid,uuid,uuid,text,text,uuid)',
     'api.list_members(uuid)',
@@ -145,7 +147,10 @@ select is_empty(
         coalesce('search_path=""' = any (p.proconfig), false)
         and (
           pg_get_userbyid(p.proowner) = 'app_owner'
-          or (n.nspname = 'audit' and pg_get_userbyid(p.proowner) = 'audit_writer')
+          or (
+            n.nspname = 'audit'
+            and pg_get_userbyid(p.proowner) in ('audit_writer', 'audit_reader')
+          )
         )
       )
   $$,
