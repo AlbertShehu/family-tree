@@ -9,6 +9,22 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      changes_since: {
+        Args: { p_item_id: string; p_tree_id: string; p_version: number };
+        Returns: {
+          account_name: string;
+          action: string;
+          actor_name: string;
+          actor_type: string;
+          at: string;
+          changes: Json;
+          id: string;
+          item_id: string;
+          item_type: string;
+          operation_id: string;
+          persons: Json;
+        }[];
+      };
       complete_profile: {
         Args: { p_confirms_age: boolean; p_display_name: string; p_language: string };
         Returns: undefined;
@@ -78,6 +94,22 @@ export type Database = {
       get_tree: {
         Args: { p_person_id: string; p_steps?: number; p_tree_id: string };
         Returns: Json;
+      };
+      history: {
+        Args: { p_before_at?: string; p_before_id?: string; p_item_id?: string; p_tree_id: string };
+        Returns: {
+          account_name: string;
+          action: string;
+          actor_name: string;
+          actor_type: string;
+          at: string;
+          changes: Json;
+          id: string;
+          item_id: string;
+          item_type: string;
+          operation_id: string;
+          persons: Json;
+        }[];
       };
       leave_tree: { Args: { p_tree_id: string }; Returns: undefined };
       link_parent: {

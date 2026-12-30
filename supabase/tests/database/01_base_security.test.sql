@@ -29,17 +29,17 @@ select is(
   (
     select count(*)::int
     from pg_roles
-    where rolname in ('app_owner', 'audit_writer', 'app_system', 'app_admin')
+    where rolname in ('app_owner', 'audit_writer', 'audit_reader', 'app_system', 'app_admin')
   ),
-  4,
-  'Të katër rolet ekzistojnë'
+  5,
+  'Të pesë rolet ekzistojnë'
 );
 
 select is_empty(
   $$
     select rolname
     from pg_roles
-    where rolname in ('app_owner', 'audit_writer', 'app_system', 'app_admin')
+    where rolname in ('app_owner', 'audit_writer', 'audit_reader', 'app_system', 'app_admin')
       and (rolcanlogin or rolsuper or rolbypassrls)
   $$,
   'Asnjë rol nuk ka login, superuser ose bypassrls'

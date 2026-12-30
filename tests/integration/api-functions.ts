@@ -27,6 +27,8 @@ export const apiFunctions: [name: string, args: Record<string, unknown>][] = [
   ['get_tree', { p_tree_id: randomUUID(), p_person_id: randomUUID(), p_steps: 3 }],
   ['get_line', { p_tree_id: randomUUID(), p_person_id: randomUUID(), p_line: 'MALE' }],
   ['search_persons', { p_tree_id: randomUUID(), p_query: 'Gjon' }],
+  ['history', { p_tree_id: randomUUID() }],
+  ['changes_since', { p_tree_id: randomUUID(), p_item_id: randomUUID(), p_version: 1 }],
   ['siblings', { p_tree_id: randomUUID(), p_person_id: randomUUID() }],
   ['restore_operation', { p_tree_id: randomUUID(), p_operation_id: randomUUID() }],
   ['restore_preview', { p_tree_id: randomUUID(), p_operation_id: randomUUID() }],
