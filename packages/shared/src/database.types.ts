@@ -132,6 +132,26 @@ export type Database = {
           user_id: string;
         }[];
       };
+      list_persons: {
+        Args: {
+          p_after_first_name?: string;
+          p_after_id?: string;
+          p_after_last_name?: string;
+          p_tree_id: string;
+        };
+        Returns: {
+          birth_last_name: string;
+          birth_year: number;
+          death_year: number;
+          father_name: string;
+          first_name: string;
+          gender: string;
+          is_masked: boolean;
+          last_name: string;
+          llagap: string;
+          person_id: string;
+        }[];
+      };
       my_profile: {
         Args: Record<PropertyKey, never>;
         Returns: {

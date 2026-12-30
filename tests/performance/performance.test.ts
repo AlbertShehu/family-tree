@@ -60,6 +60,7 @@ test.each<[label: string, name: string, args: (index: number) => object, limit: 
   ['get_person', 'get_person', (i) => ({ p_person_id: person(i) }), 1000],
   ['siblings', 'siblings', (i) => ({ p_person_id: person(i) }), 1000],
   ['search_persons', 'search_persons', (i) => ({ p_query: queries[i % queries.length] }), 500],
+  ['list_persons', 'list_persons', () => ({}), 1000],
   ['history, trungu', 'history', () => ({}), 1000],
   ['history, një person', 'history', (i) => ({ p_item_id: person(i) }), 1000],
   ['changes_since', 'changes_since', (i) => ({ p_item_id: person(i), p_version: 0 }), 1000],

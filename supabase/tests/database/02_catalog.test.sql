@@ -110,6 +110,7 @@ select is(
     'api.leave_tree(uuid)',
     'api.link_parent(uuid,uuid,uuid,text,text,uuid)',
     'api.list_members(uuid)',
+    'api.list_persons(uuid,text,text,uuid)',
     'api.my_profile()',
     'api.my_trees()',
     'api.rename_tree(uuid,text)',
