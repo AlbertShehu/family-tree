@@ -63,6 +63,10 @@ export type Database = {
       };
       downgrade_self: { Args: { p_tree_id: string }; Returns: undefined };
       get_person: { Args: { p_person_id: string; p_tree_id: string }; Returns: Json };
+      get_tree: {
+        Args: { p_person_id: string; p_steps?: number; p_tree_id: string };
+        Returns: Json;
+      };
       leave_tree: { Args: { p_tree_id: string }; Returns: undefined };
       link_parent: {
         Args: {

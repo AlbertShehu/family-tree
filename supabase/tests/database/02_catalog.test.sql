@@ -103,6 +103,7 @@ select is(
     'api.delete_union(uuid,uuid,integer,integer)',
     'api.downgrade_self(uuid)',
     'api.get_person(uuid,uuid)',
+    'api.get_tree(uuid,uuid,integer)',
     'api.leave_tree(uuid)',
     'api.link_parent(uuid,uuid,uuid,text,text,uuid)',
     'api.list_members(uuid)',
