@@ -33,6 +33,7 @@
     "gen:types": "supabase gen types --schema api > packages/shared/src/database.types.ts && prettier --write packages/shared/src/database.types.ts",
     "test:e2e": "tsc -p tests/e2e && playwright test --config tests/e2e/playwright.config.ts",
     "test:integration": "tsc -p tests/integration && vitest run --config tests/integration/vitest.config.mts",
+    "test:performance": "tsc -p tests/performance && vitest run --config tests/performance/vitest.config.mts",
     "test:unit": "tsc -p packages/shared && vitest run"
   }
 }
