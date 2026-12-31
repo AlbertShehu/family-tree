@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { BackLink } from '../components/back-link.tsx';
 import { ButtonLink } from '../components/button-link.tsx';
 import { LoadPerson } from '../components/load-person.tsx';
@@ -13,6 +14,7 @@ import {
   type PersonProfile,
 } from '../lib/persons.ts';
 import { personRefusal, restrictRefusal } from '../lib/edit-person.ts';
+import type { Relation } from '../lib/relatives.ts';
 import { personWarnings } from '../lib/person-warnings.ts';
 import type { Tree } from '../lib/trees.ts';
 
@@ -109,12 +111,15 @@ function Relatives({
   empty,
   treeId,
   items,
+  add,
 }: {
   title: string;
   /** Teksti kur nuk ka askënd. Pa të, seksioni bosh nuk shfaqet. */
   empty?: string;
   treeId: string;
   items: PersonListItem[];
+  /** Ku shtohet një i afërm, kur lejohet. */
+  add?: { path: string; label: string } | undefined;
 }) {
   if (items.length === 0 && !empty) {
     return null;
@@ -127,16 +132,32 @@ function Relatives({
       ) : (
         <p className="mt-2 text-stone-600">{empty}</p>
       )}
+      {add && (
+        <p className="mt-3">
+          <Link to={add.path} className="font-medium text-emerald-800 underline">
+            {add.label}
+          </Link>
+        </p>
+      )}
     </section>
   );
 }
 
-function AllRelatives({ treeId, profile }: { treeId: string; profile: PersonProfile }) {
+function AllRelatives({ tree, profile }: { tree: Tree; profile: PersonProfile }) {
   const { t } = useTranslation();
   const none = t('persons.relatives.none');
+  const treeId = tree.id;
+  const path = `/trees/${treeId}/persons/${profile.person.id}`;
+  const canChange = !personRefusal(tree, profile.person);
 
-  const linked = ({ person, type, certainty }: LinkedPerson): PersonListItem => ({
+  const add = (relation: Relation) =>
+    canChange
+      ? { path: `${path}/add/${relation}`, label: t(`persons.addRelative.${relation}`) }
+      : undefined;
+
+  const linked = ({ person, linkId, type, certainty }: LinkedPerson): PersonListItem => ({
     person,
+    changePath: canChange ? `${path}/links/${linkId}` : undefined,
     note:
       type &&
       certainty &&
@@ -154,21 +175,25 @@ function AllRelatives({ treeId, profile }: { treeId: string; profile: PersonProf
         title={t('persons.relatives.parents')}
         empty={profile.person.areParentsHidden ? t('persons.relatives.parentsHidden') : none}
         items={profile.parents.map(linked)}
+        add={add('parent')}
       />
       <Relatives
         treeId={treeId}
         title={t('persons.relatives.partners')}
         empty={none}
-        items={profile.partners.map(({ person, type }) => ({
+        items={profile.partners.map(({ person, unionId, type }) => ({
           person,
+          changePath: canChange ? `${path}/unions/${unionId}` : undefined,
           note: type && t(`persons.unionTypes.${type}`),
         }))}
+        add={add('partner')}
       />
       <Relatives
         treeId={treeId}
         title={t('persons.relatives.children')}
         empty={none}
         items={profile.children.map(linked)}
+        add={add('child')}
       />
       <Relatives
         treeId={treeId}
@@ -210,7 +235,7 @@ export function PersonView({ tree, profile }: { tree: Tree; profile: PersonProfi
       {tree.role === 'OWNER' && <Warnings profile={profile} />}
       <Facts person={profile.person} />
       <PersonActions tree={tree} person={profile.person} />
-      <AllRelatives treeId={tree.id} profile={profile} />
+      <AllRelatives tree={tree} profile={profile} />
     </>
   );
 }

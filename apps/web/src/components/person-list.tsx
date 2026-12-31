@@ -30,25 +30,52 @@ export interface PersonListItem {
   person: Person;
   /** P.sh. lloji i lidhjes, poshtë emrit. */
   note?: ReactNode;
+  /** Ku ndryshohet lidhja me këtë person. */
+  changePath?: string | undefined;
 }
 
-export function PersonList({ treeId, items }: { treeId: string; items: PersonListItem[] }) {
+interface PersonListProps {
+  treeId: string;
+  items: PersonListItem[];
+  /** Pa të, një klikim hap profilin. */
+  onSelect?: (person: Person) => void;
+}
+
+export function PersonList({ treeId, items, onSelect }: PersonListProps) {
   const { t } = useTranslation();
+  const style = 'block min-w-0 flex-1 px-4 py-3 text-left hover:bg-stone-100';
 
   return (
     <ul className="mt-3 divide-y divide-stone-200 rounded-lg border border-stone-300 bg-white">
-      {items.map(({ person, note }) => {
+      {items.map(({ person, note, changePath }) => {
         const text = details(t, person);
+        const content = (
+          <>
+            <p className="font-semibold break-words">{fullName(person)}</p>
+            {text && <p className="text-sm break-words text-stone-600">{text}</p>}
+            {note && <p className="text-sm text-stone-600">{note}</p>}
+          </>
+        );
         return (
-          <li key={person.id}>
-            <Link
-              to={`/trees/${treeId}/persons/${person.id}`}
-              className="block px-4 py-3 hover:bg-stone-100"
-            >
-              <p className="font-semibold break-words">{fullName(person)}</p>
-              {text && <p className="text-sm break-words text-stone-600">{text}</p>}
-              {note && <p className="text-sm text-stone-600">{note}</p>}
-            </Link>
+          <li key={person.id} className="flex items-stretch">
+            {onSelect ? (
+              <button type="button" onClick={() => onSelect(person)} className={style}>
+                {content}
+              </button>
+            ) : (
+              <Link to={`/trees/${treeId}/persons/${person.id}`} className={style}>
+                {content}
+              </Link>
+            )}
+            {changePath && (
+              <Link
+                to={changePath}
+                aria-label={t('persons.relatives.changeFor', { name: fullName(person) })}
+                className="flex items-center px-4 text-sm font-medium text-emerald-800 underline"
+              >
+                {t('persons.relatives.change')}
+              </Link>
+            )}
           </li>
         );
       })}

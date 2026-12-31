@@ -99,7 +99,7 @@ test('dy pronarë ndryshojnë të njëjtin person: i dyti sheh çfarë ndryshoi,
   await press(page, persons.edit.submit);
   await expect(page.getByText(sq.errors.version_conflict)).toBeVisible();
 
-  await press(page, persons.edit.reload);
+  await press(page, sq.conflict.reload);
   await expect(field(page, fields.llagap)).toHaveValue('Guri');
   await expect(field(page, fields.birthPlace)).toHaveValue('');
   await field(page, fields.birthPlace).fill('Fshati im');

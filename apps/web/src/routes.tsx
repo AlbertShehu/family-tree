@@ -1,12 +1,16 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { Layout } from './layout.tsx';
 import type { SessionStage } from './lib/session.ts';
+import { AddRelativePage } from './pages/add-relative.tsx';
 import { BecomeViewerPage } from './pages/become-viewer.tsx';
 import { CompleteProfilePage } from './pages/complete-profile.tsx';
 import { ConfirmPage } from './pages/confirm.tsx';
+import { DeleteLinkPage } from './pages/delete-link.tsx';
+import { DeleteUnionPage } from './pages/delete-union.tsx';
 import { EditPersonPage } from './pages/edit-person.tsx';
 import { ForgotPasswordPage } from './pages/forgot-password.tsx';
 import { LeaveTreePage } from './pages/leave-tree.tsx';
+import { LinkPage } from './pages/link.tsx';
 import { LoginPage } from './pages/login.tsx';
 import { MembersPage } from './pages/members.tsx';
 import { NewPersonPage } from './pages/new-person.tsx';
@@ -21,6 +25,7 @@ import { RenameTreePage } from './pages/rename-tree.tsx';
 import { RestrictPersonPage } from './pages/restrict-person.tsx';
 import { SetPasswordPage } from './pages/set-password.tsx';
 import { TreePage } from './pages/tree.tsx';
+import { UnionPage } from './pages/union.tsx';
 import { TreesPage } from './pages/trees.tsx';
 
 /** Gjendjet e hyrjes, dhe needsProfile: hyri me fjalëkalim, por nuk e ka plotësuar profilin. */
@@ -56,6 +61,14 @@ const pages: Record<AppStage, RouteObject[]> = {
     { path: '/trees/:id/persons/:personId', element: <PersonPage /> },
     { path: '/trees/:id/persons/:personId/edit', element: <EditPersonPage /> },
     { path: '/trees/:id/persons/:personId/restrict', element: <RestrictPersonPage /> },
+    { path: '/trees/:id/persons/:personId/add/:relation', element: <AddRelativePage /> },
+    { path: '/trees/:id/persons/:personId/links/:relationId', element: <LinkPage /> },
+    { path: '/trees/:id/persons/:personId/links/:relationId/delete', element: <DeleteLinkPage /> },
+    { path: '/trees/:id/persons/:personId/unions/:relationId', element: <UnionPage /> },
+    {
+      path: '/trees/:id/persons/:personId/unions/:relationId/delete',
+      element: <DeleteUnionPage />,
+    },
     { path: '/trees/:id/members', element: <MembersPage /> },
     { path: '/trees/:id/members/:userId/remove', element: <RemoveMemberPage /> },
     { path: '/trees/:id/become-viewer', element: <BecomeViewerPage /> },

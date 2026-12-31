@@ -5,24 +5,25 @@ import { describeChange, readChangesSince } from '../lib/history.ts';
 import { useLoad } from '../lib/use-load.ts';
 import { FormError } from './form.tsx';
 
-interface PersonConflictProps {
+interface ConflictProps {
   treeId: string;
-  personId: string;
+  /** Personi, lidhja ose bashkimi. */
+  itemId: string;
   /** Versioni me të cilin u hap formulari. */
   version: number;
-  onReload: () => void;
+  onReload: () => Promise<void>;
 }
 
 /** Pas një version_conflict: çfarë ndryshoi, kush dhe kur. Nuk ka "ruaj gjithsesi" (FR-18). */
-export function PersonConflict({ treeId, personId, version, onReload }: PersonConflictProps) {
+export function Conflict({ treeId, itemId, version, onReload }: ConflictProps) {
   const { t } = useTranslation();
   const { state } = useLoad(
-    useCallback(() => readChangesSince(treeId, personId, version), [treeId, personId, version]),
+    useCallback(() => readChangesSince(treeId, itemId, version), [treeId, itemId, version]),
   );
 
   return (
     <section className="rounded-lg border border-amber-400 bg-amber-50 p-4">
-      <h2 className="font-semibold">{t('persons.edit.conflict')}</h2>
+      <h2 className="font-semibold">{t('conflict.title')}</h2>
       {state.status === 'loading' && <p className="mt-2">{t('app.loading')}</p>}
       {state.status === 'failed' && <FormError error={state.error} />}
       {state.status === 'ready' && (
@@ -34,20 +35,20 @@ export function PersonConflict({ treeId, personId, version, onReload }: PersonCo
               </p>
               {change.fields.map((field) => (
                 <p key={field.field} className="break-words whitespace-pre-line">
-                  {describeChange(t, field)}
+                  {describeChange(t, change.itemType, field)}
                 </p>
               ))}
             </li>
           ))}
         </ul>
       )}
-      <p className="mt-3 text-sm">{t('persons.edit.keepText')}</p>
+      <p className="mt-3 text-sm">{t('conflict.keepText')}</p>
       <button
         type="button"
-        onClick={onReload}
+        onClick={() => void onReload().then(() => window.scrollTo(0, 0))}
         className="mt-3 h-11 rounded-lg border border-stone-400 bg-white px-4 font-semibold"
       >
-        {t('persons.edit.reload')}
+        {t('conflict.reload')}
       </button>
     </section>
   );

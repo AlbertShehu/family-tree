@@ -3,17 +3,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '../components/back-link.tsx';
 import { ButtonLink } from '../components/button-link.tsx';
-import { Field, FormError } from '../components/form.tsx';
+import { FormError } from '../components/form.tsx';
 import { LoadTree } from '../components/load-tree.tsx';
 import { PageTitle } from '../components/page-title.tsx';
 import { PersonList } from '../components/person-list.tsx';
+import { PersonSearchBox } from '../components/person-search-box.tsx';
 import { PersonSearch } from '../components/person-search.tsx';
 import { listPersons, PAGE_SIZE, readTreePersons, type TreePersons } from '../lib/persons.ts';
 import { writeRefusal } from '../lib/trees.ts';
-import { useDebounced } from '../lib/use-debounced.ts';
-
-/** Kërkimi fillon nga dy shkronja, si te search_persons. */
-const canSearch = (query: string) => (query.match(/[\p{L}\p{N}]/gu)?.length ?? 0) >= 2;
 
 function AllPersons({ tree, persons: firstPage }: TreePersons) {
   const { t } = useTranslation();
@@ -58,9 +55,6 @@ function AllPersons({ tree, persons: firstPage }: TreePersons) {
 
 export function Persons({ tree, persons }: TreePersons) {
   const { t } = useTranslation();
-  // Teksti nuk hyn në adresë, që emrat të mos mbeten te historiku i shfletuesit
-  const [text, setText] = useState('');
-  const query = useDebounced(text.trim());
 
   return (
     <>
@@ -69,23 +63,15 @@ export function Persons({ tree, persons }: TreePersons) {
       {!writeRefusal(tree) && (
         <ButtonLink to={`/trees/${tree.id}/persons/new`}>{t('persons.new.title')}</ButtonLink>
       )}
-      <search className="mt-6 block">
-        <Field
-          name="query"
-          type="search"
-          autoComplete="off"
-          maxLength={100}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          label={t('persons.search.label')}
-          hint={t('persons.search.hint')}
-        />
-      </search>
-      {canSearch(query) ? (
-        <PersonSearch treeId={tree.id} query={query} />
-      ) : (
-        <AllPersons tree={tree} persons={persons} />
-      )}
+      <PersonSearchBox>
+        {(query) =>
+          query ? (
+            <PersonSearch treeId={tree.id} query={query} />
+          ) : (
+            <AllPersons tree={tree} persons={persons} />
+          )
+        }
+      </PersonSearchBox>
     </>
   );
 }

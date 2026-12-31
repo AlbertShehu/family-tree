@@ -4,7 +4,11 @@ import { readTreePerson, type TreePerson } from '../lib/persons.ts';
 import { LoadTree } from './load-tree.tsx';
 
 /** Lexon trungun dhe personin e adresës (:id dhe :personId). */
-export function LoadPerson({ children }: { children: (data: TreePerson) => ReactNode }) {
+export function LoadPerson({
+  children,
+}: {
+  children: (data: TreePerson, reload: () => Promise<void>) => ReactNode;
+}) {
   const { personId = '' } = useParams();
   const read = useCallback((treeId: string) => readTreePerson(treeId, personId), [personId]);
 
