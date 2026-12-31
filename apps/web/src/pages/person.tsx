@@ -1,8 +1,8 @@
-import { type ReactNode, useCallback } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router';
 import { BackLink } from '../components/back-link.tsx';
-import { LoadTree } from '../components/load-tree.tsx';
+import { ButtonLink } from '../components/button-link.tsx';
+import { LoadPerson } from '../components/load-person.tsx';
 import { PageTitle } from '../components/page-title.tsx';
 import { PersonList, type PersonListItem } from '../components/person-list.tsx';
 import { formatPartialDate } from '../lib/partial-date.ts';
@@ -11,9 +11,9 @@ import {
   type LinkedPerson,
   type PersonDetails,
   type PersonProfile,
-  readTreePerson,
-  type TreePerson,
 } from '../lib/persons.ts';
+import { personRefusal, restrictRefusal } from '../lib/edit-person.ts';
+import { personWarnings } from '../lib/person-warnings.ts';
 import type { Tree } from '../lib/trees.ts';
 
 /** Të dhënat e personit. Një fushë bosh nuk shfaqet fare. */
@@ -67,6 +67,41 @@ function PrivacyNotes({ person }: { person: PersonDetails }) {
       {note}
     </p>
   ));
+}
+
+/** Paralajmërime për pronarin. Asnjëra nuk e bllokon ruajtjen (FR-16, FR-26). */
+function Warnings({ profile }: { profile: PersonProfile }) {
+  const { t } = useTranslation();
+
+  return personWarnings(t, profile, new Date()).map((warning) => (
+    <p
+      key={warning}
+      className="mt-3 rounded-lg border border-amber-400 bg-amber-50 px-4 py-3 text-sm"
+    >
+      {warning}
+    </p>
+  ));
+}
+
+/** Butonat e pronarit. Një veprim që nuk lejohet nuk shfaqet. */
+function PersonActions({ tree, person }: { tree: Tree; person: PersonDetails }) {
+  const { t } = useTranslation();
+  const path = `/trees/${tree.id}/persons/${person.id}`;
+
+  return (
+    <>
+      {!personRefusal(tree, person) && (
+        <ButtonLink to={`${path}/edit`} variant="secondary">
+          {t('persons.edit.open')}
+        </ButtonLink>
+      )}
+      {!restrictRefusal(tree, person) && (
+        <ButtonLink to={`${path}/restrict`} variant="secondary">
+          {person.restrictedByOwner ? t('persons.unrestrict.open') : t('persons.restrict.open')}
+        </ButtonLink>
+      )}
+    </>
+  );
 }
 
 function Relatives({
@@ -149,34 +184,37 @@ function AllRelatives({ treeId, profile }: { treeId: string; profile: PersonProf
   );
 }
 
-export function PersonView({ tree, profile }: { tree: Tree; profile: PersonProfile | null }) {
+/** Faqja kur personi nuk ekziston, është në kosh ose adresa është e gabuar. */
+export function PersonNotFound({ tree }: { tree: Tree }) {
   const { t } = useTranslation();
 
   return (
     <>
       <BackLink to={`/trees/${tree.id}/persons`}>{t('persons.title')}</BackLink>
-      {profile ? (
-        <>
-          <PageTitle title={fullName(profile.person)} />
-          <PrivacyNotes person={profile.person} />
-          <Facts person={profile.person} />
-          <AllRelatives treeId={tree.id} profile={profile} />
-        </>
-      ) : (
-        <PageTitle title={t('persons.notFound.title')}>{t('persons.notFound.text')}</PageTitle>
-      )}
+      <PageTitle title={t('persons.notFound.title')}>{t('persons.notFound.text')}</PageTitle>
+    </>
+  );
+}
+
+export function PersonView({ tree, profile }: { tree: Tree; profile: PersonProfile | null }) {
+  const { t } = useTranslation();
+  if (!profile) {
+    return <PersonNotFound tree={tree} />;
+  }
+
+  return (
+    <>
+      <BackLink to={`/trees/${tree.id}/persons`}>{t('persons.title')}</BackLink>
+      <PageTitle title={fullName(profile.person)} />
+      <PrivacyNotes person={profile.person} />
+      {tree.role === 'OWNER' && <Warnings profile={profile} />}
+      <Facts person={profile.person} />
+      <PersonActions tree={tree} person={profile.person} />
+      <AllRelatives treeId={tree.id} profile={profile} />
     </>
   );
 }
 
 export function PersonPage() {
-  const { personId = '' } = useParams();
-  const read = useCallback((treeId: string) => readTreePerson(treeId, personId), [personId]);
-
-  // Me key, një person tjetër nuk shfaqet kurrë me të dhënat e të mëparshmit
-  return (
-    <LoadTree<TreePerson> key={personId} read={read}>
-      {(data) => <PersonView {...data} />}
-    </LoadTree>
-  );
+  return <LoadPerson>{(data) => <PersonView {...data} />}</LoadPerson>;
 }

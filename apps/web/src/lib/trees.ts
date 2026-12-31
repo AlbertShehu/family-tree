@@ -54,10 +54,10 @@ export const renameTree = async (id: string, name: string): Promise<TranslationK
   null;
 
 /**
- * Pse nuk ndryshohet dot emri, ose null kur lejohet. Shërben vetëm për faqen:
- * mbrojtja e vërtetë është te rename_tree në databazë.
+ * Pse nuk ndryshohet dot trungu ose një person i tij, ose null kur lejohet.
+ * Shërben vetëm për faqen: mbrojtja e vërtetë është te funksionet e databazës.
  */
-export function renameRefusal({ role, deletionDueAt }: Tree): TranslationKey | null {
+export function writeRefusal({ role, deletionDueAt }: Tree): TranslationKey | null {
   if (role !== 'OWNER') {
     return 'errors.not_owner';
   }

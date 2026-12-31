@@ -27,7 +27,7 @@ describe('përkthimet', () => {
 
   test('çdo gabim i skemave ka tekst, edhe kur mungojnë fushat', () => {
     const { emailFormSchema, setPasswordSchema, signInSchema } = shared;
-    const { displayNameFormSchema, profileSchema, treeSchema } = shared;
+    const { displayNameFormSchema, personSchema, profileSchema, treeSchema } = shared;
     const long = 'a'.repeat(200);
 
     const messages = [
@@ -35,6 +35,7 @@ describe('përkthimet', () => {
       setPasswordSchema,
       signInSchema,
       displayNameFormSchema,
+      personSchema,
       profileSchema,
       treeSchema,
     ].flatMap((schema) =>
@@ -66,6 +67,9 @@ describe('përputhja me databazën', () => {
   test.each([
     ['display_name', shared.DISPLAY_NAME_MAX],
     ['name', shared.TREE_NAME_MAX],
+    ['first_name', shared.PERSON_NAME_MAX],
+    ['birth_place', shared.PERSON_PLACE_MAX],
+    ['biography', shared.PERSON_TEXT_MAX],
   ])('kufiri i %s është i njëjtë me CHECK constraint-in', (column, max) => {
     const check = new RegExp(`char_length\\(${column}\\) between 1 and (\\d+)`).exec(migrations);
     expect(Number(check?.[1])).toBe(max);
