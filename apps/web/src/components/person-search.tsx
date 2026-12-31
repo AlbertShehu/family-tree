@@ -1,13 +1,25 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { searchPersons } from '../lib/persons.ts';
+import { type Person, searchPersons } from '../lib/persons.ts';
 import { useLoad } from '../lib/use-load.ts';
 import { FormError } from './form.tsx';
 import { PersonList } from './person-list.tsx';
 import { RetryButton } from './retry-button.tsx';
 
 /** Rezultatet e një kërkimi. Të mëparshmet mbeten derisa të vijnë të rejat. */
-export function PersonSearch({ treeId, query }: { treeId: string; query: string }) {
+export function PersonSearch({
+  treeId,
+  query,
+  excludedId,
+  onSelect,
+}: {
+  treeId: string;
+  query: string;
+  /** Një person që nuk duhet të dalë, p.sh. ai të cilit i kërkohet një i afërm. */
+  excludedId?: string;
+  /** Pa të, një klikim hap profilin. */
+  onSelect?: (person: Person) => void;
+}) {
   const { t } = useTranslation();
   const { state, reload } = useLoad(
     useCallback(() => searchPersons(treeId, query), [treeId, query]),
@@ -24,8 +36,13 @@ export function PersonSearch({ treeId, query }: { treeId: string; query: string 
       </div>
     );
   }
-  return state.data.length ? (
-    <PersonList treeId={treeId} items={state.data.map((person) => ({ person }))} />
+  const persons = state.data.filter(({ id }) => id !== excludedId);
+  return persons.length ? (
+    <PersonList
+      treeId={treeId}
+      items={persons.map((person) => ({ person }))}
+      {...(onSelect && { onSelect })}
+    />
   ) : (
     <p className="mt-6 text-stone-600">{t('persons.search.none')}</p>
   );

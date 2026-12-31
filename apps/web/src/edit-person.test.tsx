@@ -69,6 +69,7 @@ const profileOf = (changes: Partial<PersonDetails>, relatives: Partial<PersonPro
   ...relatives,
 });
 
+const reload = () => Promise.resolve();
 const render = (page: ReactNode) => renderToStaticMarkup(<MemoryRouter>{page}</MemoryRouter>);
 const date = (year: number, changes: Partial<PartialDate> = {}): PartialDate => ({
   ...{ year, month: null, day: null, approximate: false },
@@ -109,7 +110,9 @@ describe('kush ndryshon çfarë', () => {
     expect(view.includes('/persons/gjon/restrict"')).toBe(!restrict);
 
     // Adresa e drejtpërdrejtë shpjegon pse, pa formular dhe pa buton
-    expect(render(<EditPerson tree={tree} profile={profile} />).includes('<form')).toBe(!edit);
+    expect(
+      render(<EditPerson tree={tree} profile={profile} onReload={reload} />).includes('<form'),
+    ).toBe(!edit);
     expect(render(<RestrictPerson tree={tree} profile={profile} />).includes('<button')).toBe(
       !restrict,
     );
@@ -179,7 +182,9 @@ describe('formulari', () => {
       personalHistory: 'Historia',
       notes: 'Shënim',
     });
-    const html = render(<EditPerson tree={owned} profile={{ ...profileOf({}), person: full }} />);
+    const html = render(
+      <EditPerson tree={owned} profile={{ ...profileOf({}), person: full }} onReload={reload} />,
+    );
     const { data, errors } = validate(personSchema, fieldsOf(html));
     expect(errors).toBeUndefined();
 
@@ -250,13 +255,29 @@ describe('ndryshimet e dikujt tjetër', () => {
   test('lexohen me autorin, kohën dhe fushat', async () => {
     const changes = [{ field: 'llagap', old: null, new: 'Guri' }];
     rpc.mockResolvedValue({
-      data: [{ id: 'c', at: '2026-12-31T10:00:00+00:00', actor_name: 'Besa', changes }],
+      data: [
+        {
+          id: 'c',
+          item_type: 'PERSON',
+          at: '2026-12-31T10:00:00+00:00',
+          actor_name: 'Besa',
+          changes,
+        },
+      ],
       error: null,
       status: 200,
     });
 
     expect(await readChangesSince('1', 'gjon', 3)).toEqual({
-      data: [{ id: 'c', at: new Date('2026-12-31T10:00:00Z'), actorName: 'Besa', fields: changes }],
+      data: [
+        {
+          id: 'c',
+          itemType: 'PERSON',
+          at: new Date('2026-12-31T10:00:00Z'),
+          actorName: 'Besa',
+          fields: changes,
+        },
+      ],
     });
     expect(rpc.mock.calls).toEqual([
       ['changes_since', { p_tree_id: '1', p_item_id: 'gjon', p_version: 3 }],
@@ -274,7 +295,7 @@ describe('ndryshimet e dikujt tjetër', () => {
     ['restricted_by_owner', false, true, 'I kufizuar nga një pronar: jo → po'],
     ['notes', null, 'A & B {{field}}', 'Shënimet: bosh → A & B {{field}}'],
   ])('%s përshkruhet në shqip', (field, old, value, expected) => {
-    expect(describeChange(i18next.t, { field, old, new: value })).toBe(expected);
+    expect(describeChange(i18next.t, 'PERSON', { field, old, new: value })).toBe(expected);
   });
 });
 
@@ -292,6 +313,8 @@ describe('paralajmërimet', () => {
   ): LinkedPerson => ({
     person: relative(firstName, birthYear),
     linkId: firstName,
+    version: 1,
+    unionId: null,
     type,
     certainty: 'CONFIRMED',
   });

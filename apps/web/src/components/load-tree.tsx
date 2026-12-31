@@ -10,7 +10,8 @@ import { RetryButton } from './retry-button.tsx';
 interface LoadTreeProps<T> {
   /** Lexon trungun, vetëm ose bashkë me të dhëna të tjera. Është funksion i një skedari lib/. */
   read: (id: string) => Promise<ApiResult<T>>;
-  children: (data: T) => ReactNode;
+  /** reload lexon përsëri, p.sh. kur dikush tjetër i ka ndryshuar të dhënat. */
+  children: (data: T, reload: () => Promise<void>) => ReactNode;
 }
 
 function LoadTreeById<T>({ id, read, children }: LoadTreeProps<T> & { id: string }) {
@@ -21,7 +22,7 @@ function LoadTreeById<T>({ id, read, children }: LoadTreeProps<T> & { id: string
     return <p className="text-stone-600">{t('app.loading')}</p>;
   }
   if (state.status === 'ready') {
-    return children(state.data);
+    return children(state.data, reload);
   }
   return (
     <>

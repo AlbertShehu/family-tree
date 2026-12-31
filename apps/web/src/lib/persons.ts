@@ -1,4 +1,4 @@
-import type { Gender, LifeStatus } from '@family-tree/shared';
+import type { Certainty, Gender, LifeStatus, LinkType, UnionType } from '@family-tree/shared';
 import { type ApiResult, callApi } from './api.ts';
 import type { PartialDate } from './partial-date.ts';
 import { connectedSupabase } from './supabase.ts';
@@ -6,10 +6,6 @@ import { readTree, type Tree } from './trees.ts';
 
 /** Sa persona kthen list_persons për faqe. */
 export const PAGE_SIZE = 50;
-
-export type LinkType = 'GENETIC' | 'GESTATIONAL' | 'ADOPTIVE' | 'STEP';
-export type Certainty = 'CONFIRMED' | 'POSSIBLE' | 'CONTESTED';
-export type UnionType = 'MARRIAGE' | 'PARTNERSHIP' | 'UNKNOWN';
 
 /** Një person te një listë. Një vlerë null mungon, ose përdoruesi nuk e sheh dot. */
 export interface Person {
@@ -48,13 +44,19 @@ export interface PersonDetails extends Person {
 export interface LinkedPerson {
   person: Person;
   linkId: string;
+  /** Vetëm për pronarin. */
+  version: number | null;
   type: LinkType | null;
   certainty: Certainty | null;
+  /** Çifti nga i cili është fëmija. Mund të jetë edhe një çift në kosh. */
+  unionId: string | null;
 }
 
 export interface Partner {
   person: Person;
   unionId: string;
+  /** Vetëm për pronarin. */
+  version: number | null;
   type: UnionType | null;
 }
 
@@ -107,14 +109,20 @@ interface RelativeRow<Connection> {
   connection: Connection;
 }
 
-type LinkRow = RelativeRow<{ id: string; type: string | null; certainty: string | null }>;
+type LinkRow = RelativeRow<{
+  id: string;
+  version: number | null;
+  type: string | null;
+  certainty: string | null;
+  union_id: string | null;
+}>;
 
 /** Çfarë kthen get_person. Gjeneratori i tipeve e njeh vetëm si Json. */
 interface ProfileRow {
   person: PersonDetailsRow;
   parents: LinkRow[];
   children: LinkRow[];
-  partners: RelativeRow<{ id: string; type: string | null }>[];
+  partners: RelativeRow<{ id: string; version: number | null; type: string | null }>[];
 }
 
 const toPerson = (id: string, row: PersonRow): Person => ({
@@ -157,8 +165,10 @@ const toDetails = (row: PersonDetailsRow): PersonDetails => ({
 const toLinked = ({ person, connection }: LinkRow): LinkedPerson => ({
   person: toPerson(person.id, person),
   linkId: connection.id,
+  version: connection.version,
   type: connection.type as LinkType | null,
   certainty: connection.certainty as Certainty | null,
+  unionId: connection.union_id,
 });
 
 /** Më i vjetri i pari. Kush nuk ka vit del në fund, në renditjen që dha databaza. */
@@ -252,6 +262,7 @@ export async function readTreePerson(
         partners: row.partners.map(({ person, connection }) => ({
           person: toPerson(person.id, person),
           unionId: connection.id,
+          version: connection.version,
           type: connection.type as UnionType | null,
         })),
         children: row.children.map(toLinked).sort(byBirthYear),

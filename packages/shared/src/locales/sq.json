@@ -203,7 +203,56 @@
       "possibleSiblings": "Me një prind të përbashkët",
       "none": "Asnjë i regjistruar.",
       "parentsHidden": "Prindërit e këtij personi nuk shfaqen.",
-      "link": "{{type}}, {{certainty}}"
+      "link": "{{type}}, {{certainty}}",
+      "change": "Ndrysho",
+      "changeFor": "Ndrysho lidhjen me {{name}}"
+    },
+    "addRelative": {
+      "parent": "Shto një prind",
+      "partner": "Shto një partner",
+      "child": "Shto një fëmijë",
+      "for": "Për {{name}}. Kërko personin, ose shtoje si person të ri.",
+      "new": "Shto një person të ri",
+      "existing": "Kërko te personat e trungut",
+      "created": "{{name}} u shtua te trungu. Mbetet vetëm lidhja.",
+      "chosen": "Personi i zgjedhur",
+      "chooseAnother": "Zgjidh dikë tjetër",
+      "submit": "Ruaj lidhjen"
+    },
+    "link": {
+      "title": "Lidhja prind-fëmijë",
+      "between": "<strong>{{parent}}</strong> është prind i <strong>{{child}}</strong>.",
+      "type": "Lloji i lidhjes",
+      "chooseType": "Zgjidh",
+      "typeHint": "Për nënën dhe babanë e zakonshëm zgjidh “Lidhje gjenetike”.",
+      "certainty": "Siguria",
+      "union": "Çifti",
+      "unionHint": "Tregon nga cila martesë ose partneritet është fëmija.",
+      "noUnion": "Pa çift",
+      "withPartner": "Me {{name}}",
+      "deletedUnion": "Një çift që është në kosh",
+      "submit": "Ruaj ndryshimet",
+      "notFoundTitle": "Lidhja nuk u gjet",
+      "notFoundText": "Mund të jetë fshirë, ose adresa është e gabuar.",
+      "delete": {
+        "open": "Fshije lidhjen",
+        "title": "Fshije lidhjen",
+        "question": "<strong>{{parent}}</strong> nuk do të jetë më prind i <strong>{{child}}</strong>. Të dy personat mbeten te trungu, dhe lidhja shkon në kosh.",
+        "submit": "Fshije lidhjen"
+      }
+    },
+    "union": {
+      "title": "Lidhja e çiftit",
+      "between": "<strong>{{first}}</strong> dhe <strong>{{second}}</strong>.",
+      "type": "Lloji",
+      "submit": "Ruaj ndryshimet",
+      "delete": {
+        "open": "Fshije lidhjen e çiftit",
+        "title": "Fshije lidhjen e çiftit",
+        "question": "<strong>{{first}}</strong> dhe <strong>{{second}}</strong> nuk do të jenë më çift te trungu. Të dy personat dhe fëmijët e tyre mbeten, dhe lidhja shkon në kosh.",
+        "grouping": "Lidhje me fëmijët që humbasin grupimin sipas këtij çifti: {{links}}. Grupimi nuk kthehet kur e rikthen çiftin nga koshi.",
+        "submit": "Fshije lidhjen e çiftit"
+      }
     },
     "privacy": {
       "masked": "Disa të dhëna të këtij personi nuk shfaqen, për të mbrojtur privatësinë.",
@@ -238,10 +287,7 @@
     "edit": {
       "open": "Ndrysho të dhënat",
       "title": "Ndrysho të dhënat",
-      "submit": "Ruaj ndryshimet",
-      "conflict": "Çfarë ndryshoi ndërkohë",
-      "keepText": "Teksti yt është ende në formular. Kopjo çfarë të duhet, pastaj ngarko versionin e ri.",
-      "reload": "Ngarko versionin e ri"
+      "submit": "Ruaj ndryshimet"
     },
     "restrict": {
       "open": "Kufizo personin",
@@ -280,8 +326,18 @@
       "name": "Varianti i emrit",
       "notes": "Shënimet",
       "restricted_by_owner": "I kufizuar nga një pronar",
-      "restricted_by_operator": "I kufizuar nga operatori"
-    }
+      "restricted_by_operator": "I kufizuar nga operatori",
+      "certainty": "Siguria",
+      "type": "Lloji",
+      "union_id": "Çifti"
+    },
+    "noUnion": "pa çift",
+    "aUnion": "një çift"
+  },
+  "conflict": {
+    "title": "Çfarë ndryshoi ndërkohë",
+    "keepText": "Teksti yt është ende në formular. Kopjo çfarë të duhet, pastaj ngarko versionin e ri.",
+    "reload": "Ngarko versionin e ri"
   },
   "members": {
     "title": "Anëtarët",
@@ -347,6 +403,10 @@
         "approximate": "“I përafërt” vlen vetëm kur dihet vetëm viti.",
         "future": "Data është në të ardhmen."
       }
+    },
+    "relation": {
+      "linkType": "Zgjidh llojin e lidhjes.",
+      "choose": "Zgjidh një vlerë nga lista."
     }
   },
   "errors": {
