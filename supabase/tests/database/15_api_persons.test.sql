@@ -180,9 +180,10 @@ select matches(
 );
 
 -- 4. Datat në të ardhmen
+-- Dy vjet, sepse më 31 dhjetor viti tjetër fillon nesër, dhe nesër lejohet
 select is(
-  pg_temp.krijo(jsonb_build_object('birth_year', extract(year from current_date)::int + 1)),
-  'invalid_person_date', 'Viti i ardhshëm refuzohet'
+  pg_temp.krijo(jsonb_build_object('birth_year', extract(year from current_date)::int + 2)),
+  'invalid_person_date', 'Një vit në të ardhmen refuzohet'
 );
 select matches(
   pg_temp.krijo(jsonb_build_object(
