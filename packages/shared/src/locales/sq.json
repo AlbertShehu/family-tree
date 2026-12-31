@@ -91,6 +91,7 @@
     "long": "{{day}} {{month}} {{year}}",
     "monthYear": "{{month}} {{year}}",
     "approximate": "rreth vitit {{year}}",
+    "withTime": "{{date}}, ora {{time}}",
     "months": {
       "1": "janar",
       "2": "shkurt",
@@ -152,6 +153,8 @@
       "none": "Nuk u gjet askush me këtë emër."
     },
     "fields": {
+      "firstName": "Emri",
+      "lastName": "Mbiemri",
       "birthLastName": "Mbiemri i lindjes",
       "fatherName": "Emri i babait",
       "llagap": "Llagapi",
@@ -216,6 +219,68 @@
     "notFound": {
       "title": "Personi nuk u gjet",
       "text": "Mund të jetë fshirë, ose adresa është e gabuar."
+    },
+    "form": {
+      "nameHint": "Shkruaj të paktën emrin ose mbiemrin.",
+      "lastNameHint": "Për një të vdekur, mbiemri i fundit që njihet.",
+      "nameVariantsHint": "Shkrime të tjera të emrit, të ndara me presje.",
+      "dateHint": "Mjafton viti. Lëri bosh ato që nuk i di.",
+      "year": "Viti",
+      "month": "Muaji",
+      "day": "Dita",
+      "approximate": "Viti është i përafërt",
+      "unknownMonth": "Nuk dihet"
+    },
+    "new": {
+      "title": "Shto një person",
+      "submit": "Shto personin"
+    },
+    "edit": {
+      "open": "Ndrysho të dhënat",
+      "title": "Ndrysho të dhënat",
+      "submit": "Ruaj ndryshimet",
+      "conflict": "Çfarë ndryshoi ndërkohë",
+      "keepText": "Teksti yt është ende në formular. Kopjo çfarë të duhet, pastaj ngarko versionin e ri.",
+      "reload": "Ngarko versionin e ri"
+    },
+    "restrict": {
+      "open": "Kufizo personin",
+      "title": "Kufizo personin",
+      "question": "Shikuesit do të shohin vetëm emrin, fëmijët dhe partnerët e <strong>{{name}}</strong>. Pronarët i shohin dhe i ndryshojnë të dhënat si më parë.",
+      "submit": "Kufizo"
+    },
+    "unrestrict": {
+      "open": "Hiq kufizimin",
+      "title": "Hiq kufizimin",
+      "question": "Shikuesit do t’i shohin përsëri të dhënat e <strong>{{name}}</strong>, sipas moshës dhe statusit të jetës.",
+      "submit": "Hiq kufizimin"
+    },
+    "warnings": {
+      "deathBeforeBirth": "Datat nuk përputhen: vdekja është para lindjes.",
+      "childBeforeParent": "Datat nuk përputhen: {{child}} nuk ka lindur pas prindit {{parent}}.",
+      "veryOld": "Ky person ka lindur para më shumë se 110 vjetësh. Nëse ka vdekur, ndrysho statusin e jetës.",
+      "manyParents": "Shikuesit shohin që ky person ka më shumë se dy prindër, edhe pse lloji i lidhjes nuk u shfaqet. Nëse duhet mbrojtur, kufizoje personin."
+    }
+  },
+  "history": {
+    "bySystem": "Sistemi",
+    "empty": "bosh",
+    "yes": "po",
+    "no": "jo",
+    "change": "{{field}}: {{old}} → {{new}}",
+    "fields": {
+      "birth_approximate": "Lindja e përafërt",
+      "birth_day": "Dita e lindjes",
+      "birth_month": "Muaji i lindjes",
+      "birth_year": "Viti i lindjes",
+      "death_approximate": "Vdekja e përafërt",
+      "death_day": "Dita e vdekjes",
+      "death_month": "Muaji i vdekjes",
+      "death_year": "Viti i vdekjes",
+      "name": "Varianti i emrit",
+      "notes": "Shënimet",
+      "restricted_by_owner": "I kufizuar nga një pronar",
+      "restricted_by_operator": "I kufizuar nga operatori"
     }
   },
   "members": {
@@ -268,6 +333,20 @@
     "treeName": {
       "required": "Shkruaj emrin e trungut.",
       "tooLong": "Emri i trungut mund të ketë deri në 100 karaktere."
+    },
+    "person": {
+      "nameRequired": "Shkruaj të paktën emrin ose mbiemrin.",
+      "tooLong": "Ky tekst është shumë i gjatë.",
+      "tooManyVariants": "Mund të shkruash deri në 20 variante.",
+      "choose": "Zgjidh një vlerë nga lista.",
+      "deceasedRequired": "Ke shkruar një datë vdekjeje. Zgjidh “Ka vdekur”, ose hiqe datën.",
+      "date": {
+        "invalid": "Kjo datë nuk ekziston. Përdor vetëm shifra.",
+        "needsYear": "Shkruaj edhe vitin.",
+        "needsMonth": "Zgjidh edhe muajin.",
+        "approximate": "“I përafërt” vlen vetëm kur dihet vetëm viti.",
+        "future": "Data është në të ardhmen."
+      }
     }
   },
   "errors": {

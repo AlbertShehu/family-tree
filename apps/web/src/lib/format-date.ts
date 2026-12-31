@@ -17,3 +17,12 @@ export const formatDate = (t: TFunction, date: Date) =>
     month: monthName(t, date.getMonth() + 1),
     year: date.getFullYear(),
   });
+
+/** Data dhe ora, p.sh. "24 dhjetor 2026, ora 09:05". */
+export const formatDateTime = (t: TFunction, date: Date) => {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return t('date.withTime', {
+    date: formatDate(t, date),
+    time: `${pad(date.getHours())}:${pad(date.getMinutes())}`,
+  });
+};

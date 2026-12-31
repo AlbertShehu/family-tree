@@ -1,3 +1,4 @@
+import type { Gender, LifeStatus } from '@family-tree/shared';
 import { type ApiResult, callApi } from './api.ts';
 import type { PartialDate } from './partial-date.ts';
 import { connectedSupabase } from './supabase.ts';
@@ -6,8 +7,6 @@ import { readTree, type Tree } from './trees.ts';
 /** Sa persona kthen list_persons për faqe. */
 export const PAGE_SIZE = 50;
 
-export type Gender = 'MALE' | 'FEMALE' | 'OTHER' | 'UNKNOWN';
-export type LifeStatus = 'ALIVE' | 'DECEASED' | 'UNKNOWN';
 export type LinkType = 'GENETIC' | 'GESTATIONAL' | 'ADOPTIVE' | 'STEP';
 export type Certainty = 'CONFIRMED' | 'POSSIBLE' | 'CONTESTED';
 export type UnionType = 'MARRIAGE' | 'PARTNERSHIP' | 'UNKNOWN';
@@ -26,6 +25,8 @@ export interface Person {
 }
 
 export interface PersonDetails extends Person {
+  /** Vetëm për pronarin. Me të, një ruajtje nuk e mbishkruan ndryshimin e dikujt tjetër. */
+  version: number | null;
   nameVariants: string[];
   lifeStatus: LifeStatus | null;
   birth: PartialDate | null;
@@ -81,6 +82,7 @@ interface PersonRow {
 
 interface PersonDetailsRow extends PersonRow {
   id: string;
+  version: number | null;
   name_variants: string[] | null;
   life_status: string | null;
   birth_month: number | null;
@@ -136,6 +138,7 @@ const toDate = (
 
 const toDetails = (row: PersonDetailsRow): PersonDetails => ({
   ...toPerson(row.id, row),
+  version: row.version,
   nameVariants: row.name_variants ?? [],
   lifeStatus: row.life_status as LifeStatus | null,
   birth: toDate(row.birth_year, row.birth_month, row.birth_day, row.birth_approximate),

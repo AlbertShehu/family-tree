@@ -2,12 +2,14 @@ import type { TranslationKey } from '@family-tree/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '../components/back-link.tsx';
+import { ButtonLink } from '../components/button-link.tsx';
 import { Field, FormError } from '../components/form.tsx';
 import { LoadTree } from '../components/load-tree.tsx';
 import { PageTitle } from '../components/page-title.tsx';
 import { PersonList } from '../components/person-list.tsx';
 import { PersonSearch } from '../components/person-search.tsx';
 import { listPersons, PAGE_SIZE, readTreePersons, type TreePersons } from '../lib/persons.ts';
+import { writeRefusal } from '../lib/trees.ts';
 import { useDebounced } from '../lib/use-debounced.ts';
 
 /** Kërkimi fillon nga dy shkronja, si te search_persons. */
@@ -64,6 +66,9 @@ export function Persons({ tree, persons }: TreePersons) {
     <>
       <BackLink to={`/trees/${tree.id}`}>{tree.name}</BackLink>
       <PageTitle title={t('persons.title')} />
+      {!writeRefusal(tree) && (
+        <ButtonLink to={`/trees/${tree.id}/persons/new`}>{t('persons.new.title')}</ButtonLink>
+      )}
       <search className="mt-6 block">
         <Field
           name="query"
