@@ -81,4 +81,15 @@ describe('përputhja me databazën', () => {
     const names = Object.keys(sq.roles).map((role) => `'${role}'`);
     expect(check?.[1]).toBe(names.join(', '));
   });
+
+  test.each([
+    ['gender', sq.persons.genders],
+    ['life_status', sq.persons.lifeStatuses],
+    ['certainty', sq.persons.certainties],
+    ['type', sq.persons.linkTypes],
+    ['type', sq.persons.unionTypes],
+  ])('çdo vlerë e %s ka një emër në shqip: %o', (column, names) => {
+    const values = Object.keys(names).map((value) => `'${value}'`);
+    expect(migrations).toContain(`check (${column} in (${values.join(', ')}))`);
+  });
 });

@@ -89,6 +89,8 @@
   },
   "date": {
     "long": "{{day}} {{month}} {{year}}",
+    "monthYear": "{{month}} {{year}}",
+    "approximate": "rreth vitit {{year}}",
     "months": {
       "1": "janar",
       "2": "shkurt",
@@ -119,7 +121,7 @@
       "OWNER": "Je pronar i këtij trungu.",
       "VIEWER": "Je shikues i këtij trungu."
     },
-    "comingSoon": "Personat dhe lidhjet familjare vijnë në fazën tjetër.",
+    "comingSoon": "Pamja e trungut vjen së shpejti.",
     "rename": {
       "open": "Ndrysho emrin",
       "title": "Ndrysho emrin e trungut",
@@ -130,6 +132,90 @@
       "title": "Krijo një trung",
       "nameHint": "E shohin vetëm anëtarët e trungut. Mund ta ndryshosh më vonë.",
       "submit": "Krijo trungun"
+    }
+  },
+  "persons": {
+    "title": "Personat",
+    "empty": "Ky trung nuk ka ende asnjë person.",
+    "showMore": "Shfaq më shumë",
+    "father": "babai {{name}}",
+    "bornAs": "mbiemri i lindjes {{name}}",
+    "llagapIs": "llagapi {{name}}",
+    "years": {
+      "both": "{{birthYear}} – {{deathYear}}",
+      "birth": "lindur {{birthYear}}",
+      "death": "vdekur {{deathYear}}"
+    },
+    "search": {
+      "label": "Kërko një person",
+      "hint": "Shkruaj të paktën dy shkronja. Kërkohet edhe te llagapi dhe emri i babait.",
+      "none": "Nuk u gjet askush me këtë emër."
+    },
+    "fields": {
+      "birthLastName": "Mbiemri i lindjes",
+      "fatherName": "Emri i babait",
+      "llagap": "Llagapi",
+      "nameVariants": "Variante të emrit",
+      "gender": "Gjinia",
+      "lifeStatus": "Statusi i jetës",
+      "birth": "Lindja",
+      "birthPlace": "Vendi i lindjes",
+      "death": "Vdekja",
+      "biography": "Biografia",
+      "personalHistory": "Historia personale",
+      "notes": "Shënime, vetëm për pronarët"
+    },
+    "genders": {
+      "MALE": "Mashkull",
+      "FEMALE": "Femër",
+      "OTHER": "Tjetër",
+      "UNKNOWN": "Nuk dihet"
+    },
+    "lifeStatuses": {
+      "ALIVE": "Gjallë",
+      "DECEASED": "Ka vdekur",
+      "UNKNOWN": "Nuk dihet"
+    },
+    "linkTypes": {
+      "GENETIC": "Lidhje gjenetike",
+      "GESTATIONAL": "E ka lindur, pa lidhje gjenetike",
+      "ADOPTIVE": "Birësim",
+      "STEP": "Lidhje përmes martesës (njerk ose njerkë)"
+    },
+    "certainties": {
+      "CONFIRMED": "e konfirmuar",
+      "POSSIBLE": "e mundshme",
+      "CONTESTED": "e kontestuar"
+    },
+    "unionTypes": {
+      "MARRIAGE": "Martesë",
+      "PARTNERSHIP": "Partneritet",
+      "UNKNOWN": "Lloji nuk dihet"
+    },
+    "relatives": {
+      "parents": "Prindërit",
+      "partners": "Partnerët",
+      "children": "Fëmijët",
+      "siblings": "Vëllezërit dhe motrat",
+      "possibleSiblings": "Me një prind të përbashkët",
+      "none": "Asnjë i regjistruar.",
+      "parentsHidden": "Prindërit e këtij personi nuk shfaqen.",
+      "link": "{{type}}, {{certainty}}"
+    },
+    "privacy": {
+      "masked": "Disa të dhëna të këtij personi nuk shfaqen, për të mbrojtur privatësinë.",
+      "restrictedByOwner": "Ky person është i kufizuar nga një pronar.",
+      "restrictedByOperator": "Ky person është i kufizuar nga operatori dhe nuk ndryshohet dot.",
+      "viewerAccess": {
+        "FULL": "Shikuesit i shohin të gjitha të dhënat, përveç shënimeve.",
+        "PARTIAL": "Shikuesit shohin emrin, gjininë, vitin e lindjes dhe lidhjet.",
+        "MINIMAL": "Shikuesit shohin vetëm emrin dhe lidhjet.",
+        "RESTRICTED": "Shikuesit shohin vetëm emrin, fëmijët dhe partnerët."
+      }
+    },
+    "notFound": {
+      "title": "Personi nuk u gjet",
+      "text": "Mund të jetë fshirë, ose adresa është e gabuar."
     }
   },
   "members": {
